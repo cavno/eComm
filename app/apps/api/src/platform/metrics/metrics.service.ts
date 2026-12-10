@@ -80,6 +80,11 @@ export class MetricsService {
     return this.registry.facts ? this.registry.facts.periods() : [];
   }
 
+  /** 指标口径（列映射、滚动窗口），供提成等模块与指标中心保持同一口径。 */
+  async factCaliber() {
+    return this.caliber(await this.defs());
+  }
+
   private caliber(defs: MetricDef[]) {
     const d = new Map(defs.map((x) => [x.code, x.params]));
     const p = (code: string) => {

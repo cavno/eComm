@@ -45,6 +45,39 @@ export class OrgService {
     );
   }
 
+  /**
+   * 期间内在职员工的主任职（岗位、提成方案编码、组织单元、职级）与月薪，供提成核算使用。
+   * 期间内有多段主任职时取期末那一段。月薪属敏感字段，只在服务内部使用，不经此方法对外返回。
+   */
+  async incentiveRoster(from: string, to: string) {
+    return this.db.query<{
+      id: string;
+      empNo: string;
+      name: string;
+      positionName: string;
+      unitCode: string;
+      grade: string;
+      salary: number | null;
+      incentiveCode: string | null;
+    }>(
+      `SELECT DISTINCT ON (e.id) e.id, e.emp_no AS "empNo", e.name, p.name AS "positionName", a.unit_code AS "unitCode",
+              coalesce(a.grade, p.grade) AS grade, c.monthly_salary::float8 AS salary, p.incentive_code AS "incentiveCode"
+         FROM platform_org.employees e
+         JOIN platform_org.assignments a ON a.employee_id = e.id AND a.is_primary
+              AND a.valid_from <= $2::date AND (a.valid_to IS NULL OR a.valid_to >= $1::date)
+         JOIN platform_org.positions p ON p.code = a.position_code
+         LEFT JOIN platform_org.employee_comp c ON c.employee_id = e.id
+        ORDER BY e.id, a.valid_from DESC`,
+      [from, to],
+    );
+  }
+
+  /** 组织单元的上级映射（当前生效组织版本）。 */
+  async unitParents(): Promise<Map<string, string | null>> {
+    const rows = (await this.units()) as { code: string; parentCode: string | null }[];
+    return new Map(rows.map((r) => [r.code, r.parentCode]));
+  }
+
   /** 部门及其全部下级（当前生效组织版本）。 */
   async unitSubtree(codes: string[]): Promise<string[]> {
     const v = (await this.activeVersion())?.code;

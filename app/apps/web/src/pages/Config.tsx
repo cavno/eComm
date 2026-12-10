@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import { useSession } from '../lib/session';
 
@@ -39,6 +40,8 @@ export function Config() {
   const [locks, setLocks] = useState<Lock[]>([]);
   const [lockForm, setLockForm] = useState({ period: '', reason: '' });
   const [msg, setMsg] = useState('');
+  const [search, setSearch] = useSearchParams();
+  const typeFilter = search.get('type');
 
   const loadSchemes = () => api<Scheme[]>('/api/config/schemes').then(setSchemes, (e) => setMsg(e.message));
   const loadLocks = () => api<Lock[]>('/api/config/period-locks').then(setLocks);
@@ -95,12 +98,18 @@ export function Config() {
         配置人与审批人分离；同一方案同一时点只有一个生效版本；已锁定期间不可追溯。
       </p>
       {msg && <p className="notice">{msg}</p>}
+      {typeFilter && (
+        <p className="small">
+          只显示类型 <b>{schemes.find((s) => s.type === typeFilter)?.typeName ?? typeFilter}</b>{' '}
+          <button onClick={() => setSearch({})}>显示全部类型</button>
+        </p>
+      )}
       <div className="split">
         <div>
           <table className="clickable">
             <thead><tr><th>类型</th><th>方案</th><th>版本</th></tr></thead>
             <tbody>
-              {schemes.map((s) => (
+              {schemes.filter((s) => !typeFilter || s.type === typeFilter).map((s) => (
                 <tr key={s.id}>
                   <td>{s.typeName}</td>
                   <td><b>{s.code}</b><div className="muted small">{s.name}</div></td>

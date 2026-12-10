@@ -5,6 +5,8 @@ import { commit, prepare } from '../platform/ingest/engine';
 import { Importer } from '../platform/ingest/importer';
 import { salesImporter } from '../l2/sales/sales.importer';
 import { targetsImporter } from '../l3/planning/targets.importer';
+import { gradesImporter } from '../l3/performance/grades.importer';
+import { eventsImporter, metricInputsImporter } from '../l3/incentive/inputs.importer';
 import { readCsv } from './csv';
 
 /**
@@ -23,6 +25,9 @@ const PARAMS_FILE = '09_提成方案参数（DEMO）.json';
 export const DEMO_SALES_FILE = '04_销售明细_2026-09至2026-11.csv';
 export const DEMO_TARGET_FILE = '05_年度目标规划_2026（Demo 版本 V1）.csv';
 export const DEMO_TARGET_VERSION = '2026 Demo 版本 V1';
+export const DEMO_GRADES_FILE = '06_考核结果_绩效等级.csv';
+export const DEMO_EVENTS_FILE = '07_扣减与事件输入.csv';
+export const DEMO_METRICS_FILE = '08_专项指标与费用输入.csv';
 
 interface Anchor {
   type: 'process' | 'metric' | 'qualitative';
@@ -175,11 +180,49 @@ async function seedM3(c: PoolClient, paths: SeedPaths, log: (m: string) => void)
   for (const [asin, ym] of Object.entries(products.launch_month)) {
     await c.query(`UPDATE platform_mdm.parent_asins SET launch_month = $2 WHERE asin = $1 AND launch_month IS NULL`, [asin, ym]);
   }
-  const params = JSON.parse(readFileSync(join(paths.demoDir, PARAMS_FILE), 'utf8')) as { attribution: unknown };
+  const params = JSON.parse(readFileSync(join(paths.demoDir, PARAMS_FILE), 'utf8')) as Record<string, Record<string, unknown>>;
   if (await seedConfig(c, 'attribution_rule', 'DEMO-ATTR-01', 'Demo 业绩分配规则', params.attribution, `04_demo_data/${PARAMS_FILE} → attribution`)) {
     log('[seed] 已发布业绩归属规则 DEMO-ATTR-01 v1');
   }
+  const settings = { basis: params.basis, perf_coef: params.perf_coef, target_version: DEMO_TARGET_VERSION, fact_columns: { longterm_storage: '长期仓储' } };
+  if (await seedConfig(c, 'incentive_settings', 'DEMO-COMMON', '提成通用设置', settings, `04_demo_data/${PARAMS_FILE} → basis / perf_coef`)) {
+    log('[seed] 已发布提成通用设置 DEMO-COMMON v1');
+  }
+  let n = 0;
+  for (const [code, name, extra] of DEMO_SCHEMES) {
+    const p = { ...extra, ...params[code] } as Record<string, unknown>;
+    // 09 号以事业部名称为键的参数，换成组织单元编码
+    if (p.tacos_target) p.tacos_target = Object.fromEntries(Object.entries(p.tacos_target as Record<string, unknown>).map(([k, v]) => [BU_UNIT[k] ?? k, v]));
+    if (await seedConfig(c, 'commission_scheme', code, name, p, `04_demo_data/${PARAMS_FILE} → ${code}`)) n++;
+  }
+  if (n) log(`[seed] 已发布 ${n} 个 Demo 提成方案`);
 }
+
+const BU_UNIT: Record<string, string> = { 事业部一: 'ORG-OPS-BU1', 事业部二: 'ORG-OPS-BU2' };
+
+/** Demo 提成方案：编码、名称、模板与 09 号之外的参数（发放时点、输入映射）。适用对象由岗位的提成方案编码决定。 */
+const DEMO_SCHEMES: [string, string, Record<string, unknown>][] = [
+  ['DEMO-OPS-01', '运营毛利提成', { template: 'ops_gross', release: 'quarter_end', inputs: { aging_event: '库龄>180天货值', red_event: '账户健康红色事件' } }],
+  ['DEMO-OPS-02', '事业部利润提成', { template: 'bu_profit', release: 'year_end', release_note: '（年终）' }],
+  ['DEMO-OPS-03', '运营部利润提成', { template: 'dept_profit', release: 'year_end', release_note: '（年终）' }],
+  [
+    'DEMO-ADS-01',
+    '广告效率提成',
+    { template: 'ads_efficiency', role: '广告投放', over_band_pp: 0.02, release: 'quarter_end', inputs: { type: '广告门槛指标', acos: '长尾词ACOS', pre_margin: '广告前毛利率', violations: '熔断后强行执行次数' } },
+  ],
+  ['DEMO-DEV-01', '新品分成', { template: 'dev_share', role: '开发人', release: 'quarter_end', inputs: { event_type: '开发事件' } }],
+  [
+    'DEMO-SCM-01',
+    '计划绩效奖',
+    { template: 'plan_matrix', payout_current: 1, release: 'current', inputs: { type: '计划指标', turnover: '年化库存周转次数', stockout: '断货率', accuracy: '预测准确率' } },
+  ],
+  [
+    'DEMO-PUR-01',
+    '采购降本奖',
+    { template: 'saving_bonus', payout_current: 0, release: 'quarter_end', release_note: '（季度发放）', inputs: { type: '采购指标', saving: '降本额', on_time: '准时交付率', pass_rate: '质检合格率' } },
+  ],
+  ['DEMO-BONUS-01', '支持岗奖金池', { template: 'support_pool', payout_current: 1, release: 'current' }],
+];
 
 /** 种子配置：直接写入“已发布”的 v1（生效自 DEMO_CONFIG_EFFECTIVE），已存在则跳过。 */
 export const DEMO_CONFIG_EFFECTIVE = '2026-01-01';
@@ -197,11 +240,14 @@ async function seedConfig(c: PoolClient, type: string, code: string, name: strin
   return true;
 }
 
-/** 通过导入中心的同一套引擎导入 Demo 04 销售明细与 05 年度目标（同一文件已导入则跳过）。 */
+/** 通过导入中心的同一套引擎导入 Demo 04 销售明细、05 年度目标、06 考核结果、07 扣减与事件、08 专项指标（同一文件已导入则跳过）。 */
 export async function importDemoFacts(pool: Pool, demoDir: string, log: (m: string) => void = console.log) {
   const jobs: [Importer, string, string][] = [
     [salesImporter, DEMO_SALES_FILE, ''],
     [targetsImporter, DEMO_TARGET_FILE, DEMO_TARGET_VERSION],
+    [gradesImporter, DEMO_GRADES_FILE, ''],
+    [eventsImporter, DEMO_EVENTS_FILE, ''],
+    [metricInputsImporter, DEMO_METRICS_FILE, ''],
   ];
   for (const [importer, file, label] of jobs) {
     const content = readFileSync(join(demoDir, file));
