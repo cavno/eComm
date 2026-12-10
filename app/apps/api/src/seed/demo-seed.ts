@@ -196,6 +196,13 @@ async function seedM3(c: PoolClient, paths: SeedPaths, log: (m: string) => void)
     if (await seedConfig(c, 'commission_scheme', code, name, p, `04_demo_data/${PARAMS_FILE} → ${code}`)) n++;
   }
   if (n) log(`[seed] 已发布 ${n} 个 Demo 提成方案`);
+  const appraisal = JSON.parse(readFileSync(join(paths.orgSeed, '..', 'appraisal_v1.json'), 'utf8')) as {
+    source: string;
+    schemes: { code: string; name: string; params: unknown }[];
+  };
+  let k = 0;
+  for (const sc of appraisal.schemes) if (await seedConfig(c, 'appraisal_scheme', sc.code, sc.name, sc.params, appraisal.source)) k++;
+  if (k) log(`[seed] 已发布 ${k} 个岗位考核方案`);
 }
 
 const BU_UNIT: Record<string, string> = { 事业部一: 'ORG-OPS-BU1', 事业部二: 'ORG-OPS-BU2' };

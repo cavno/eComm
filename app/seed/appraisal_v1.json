@@ -1,0 +1,695 @@
+{
+ "source": "eComm-OS-handoff/02_config 配置基线 V1.1 第 2 节（岗位考核模板），按 PRD v2.0 §6.2 补护栏",
+ "schemes": [
+  {
+   "code": "KPI-POS-20",
+   "name": "运营总监 KPI",
+   "params": {
+    "positions": [
+     "POS-20"
+    ],
+    "intent": {
+     "encourages": "运营部整体的资金效率与利润达成，跨事业部协同",
+     "risks": "为守 ROI 门槛压缩旺季投入；为利润达成压库存导致断货（以库存周转、毛利率门槛和滚动 3 个月口径对冲）"
+    },
+    "items": [
+     {
+      "code": "roi",
+      "name": "运营部 ROI（滚动 3 个月）",
+      "source": "metric",
+      "metric": "ROI_R3",
+      "grain": "unit",
+      "rule": "higher",
+      "weight": 25,
+      "target": 2.0,
+      "gate": 2.0,
+      "format": "multiple"
+     },
+     {
+      "code": "contrib_ach",
+      "name": "运营部贡献利润达成率",
+      "source": "manual",
+      "rule": "higher",
+      "weight": 30,
+      "target": 1.0,
+      "format": "ratio",
+      "guards": [
+       "turnover_days"
+      ]
+     },
+     {
+      "code": "sales_ach",
+      "name": "运营部销售额达成率",
+      "source": "metric",
+      "metric": "SALES_ACH",
+      "grain": "unit",
+      "rule": "higher",
+      "weight": 15,
+      "target": 1.0,
+      "format": "ratio",
+      "guards": [
+       "gross_margin_gate"
+      ]
+     },
+     {
+      "code": "gross_margin_gate",
+      "name": "运营部毛利率下限（护栏）",
+      "source": "metric",
+      "metric": "GROSS_MARGIN",
+      "grain": "unit",
+      "rule": "gate",
+      "weight": 0,
+      "target": 0.1,
+      "format": "ratio"
+     },
+     {
+      "code": "g3_rate",
+      "name": "新品 G3 毕业率",
+      "source": "manual",
+      "rule": "higher",
+      "weight": 10,
+      "target": 0.5,
+      "format": "ratio"
+     },
+     {
+      "code": "turnover_days",
+      "name": "库存周转天数",
+      "source": "manual",
+      "rule": "lower",
+      "weight": 10,
+      "target": 45,
+      "format": "number"
+     },
+     {
+      "code": "team",
+      "name": "团队建设与跨部门协同",
+      "source": "qualitative",
+      "rule": "qualitative",
+      "weight": 10
+     }
+    ],
+    "grade_bands": [
+     [
+      110,
+      null,
+      "S"
+     ],
+     [
+      100,
+      110,
+      "A"
+     ],
+     [
+      85,
+      100,
+      "B"
+     ],
+     [
+      70,
+      85,
+      "C"
+     ],
+     [
+      null,
+      70,
+      "D"
+     ]
+    ],
+    "cap": 1.2
+   }
+  },
+  {
+   "code": "KPI-POS-01",
+   "name": "运营部门经理 KPI",
+   "params": {
+    "positions": [
+     "POS-01"
+    ],
+    "intent": {
+     "encourages": "所辖事业部的利润达成与资金效率",
+     "risks": "砍广告保毛利导致份额流失；低价冲量（以库存周转、毛利率门槛对冲）"
+    },
+    "items": [
+     {
+      "code": "roi",
+      "name": "事业部 ROI（滚动 3 个月）",
+      "source": "metric",
+      "metric": "ROI_R3",
+      "grain": "unit",
+      "rule": "higher",
+      "weight": 25,
+      "target": 2.0,
+      "gate": 2.0,
+      "format": "multiple"
+     },
+     {
+      "code": "gross_ach",
+      "name": "事业部毛利额达成率",
+      "source": "metric",
+      "metric": "GROSS_ACH",
+      "grain": "unit",
+      "rule": "higher",
+      "weight": 30,
+      "target": 1.0,
+      "format": "ratio",
+      "guards": [
+       "turnover_days"
+      ]
+     },
+     {
+      "code": "sales_ach",
+      "name": "事业部销售额达成率",
+      "source": "metric",
+      "metric": "SALES_ACH",
+      "grain": "unit",
+      "rule": "higher",
+      "weight": 15,
+      "target": 1.0,
+      "format": "ratio",
+      "guards": [
+       "gross_margin_gate"
+      ]
+     },
+     {
+      "code": "gross_margin_gate",
+      "name": "事业部毛利率下限（护栏）",
+      "source": "metric",
+      "metric": "GROSS_MARGIN",
+      "grain": "unit",
+      "rule": "gate",
+      "weight": 0,
+      "target": 0.1,
+      "format": "ratio"
+     },
+     {
+      "code": "turnover_days",
+      "name": "库存周转天数",
+      "source": "manual",
+      "rule": "lower",
+      "weight": 10,
+      "target": 45,
+      "format": "number"
+     },
+     {
+      "code": "g3_rate",
+      "name": "新品 G3 毕业率",
+      "source": "manual",
+      "rule": "higher",
+      "weight": 10,
+      "target": 0.5,
+      "format": "ratio"
+     },
+     {
+      "code": "team",
+      "name": "团队管理与跨部门推动",
+      "source": "qualitative",
+      "rule": "qualitative",
+      "weight": 10
+     }
+    ],
+    "grade_bands": [
+     [
+      110,
+      null,
+      "S"
+     ],
+     [
+      100,
+      110,
+      "A"
+     ],
+     [
+      85,
+      100,
+      "B"
+     ],
+     [
+      70,
+      85,
+      "C"
+     ],
+     [
+      null,
+      70,
+      "D"
+     ]
+    ],
+    "cap": 1.2
+   }
+  },
+  {
+   "code": "KPI-POS-02",
+   "name": "运营主管/专员 KPI",
+   "params": {
+    "positions": [
+     "POS-02"
+    ],
+    "intent": {
+     "encourages": "负责父 ASIN 的销售与毛利达成、资金回笼",
+     "risks": "为毛利砍广告或压价清货；为不断货过量备货（以断货率、库龄占比、毛利率门槛对冲）"
+    },
+    "items": [
+     {
+      "code": "sales_ach",
+      "name": "销售目标完成率",
+      "source": "metric",
+      "metric": "SALES_ACH",
+      "grain": "person",
+      "rule": "higher",
+      "weight": 25,
+      "target": 1.0,
+      "gate": 0.8,
+      "format": "ratio",
+      "guards": [
+       "gross_margin_gate"
+      ]
+     },
+     {
+      "code": "gross_margin_gate",
+      "name": "毛利率下限（护栏）",
+      "source": "metric",
+      "metric": "GROSS_MARGIN",
+      "grain": "person",
+      "rule": "gate",
+      "weight": 0,
+      "target": 0.1,
+      "format": "ratio"
+     },
+     {
+      "code": "payback_rate",
+      "name": "回款率（滚动 3 个月）",
+      "source": "metric",
+      "metric": "PAYBACK_RATE_R3",
+      "grain": "person",
+      "rule": "gate",
+      "weight": 10,
+      "target": 0.2,
+      "format": "ratio"
+     },
+     {
+      "code": "gross_ach",
+      "name": "毛利额达成率",
+      "source": "metric",
+      "metric": "GROSS_ACH",
+      "grain": "person",
+      "rule": "higher",
+      "weight": 30,
+      "target": 1.0,
+      "format": "ratio",
+      "guards": [
+       "stockout",
+       "aging180"
+      ]
+     },
+     {
+      "code": "tacos",
+      "name": "TACOS（所在事业部）",
+      "source": "metric",
+      "metric": "TACOS",
+      "grain": "unit",
+      "rule": "band",
+      "weight": 10,
+      "band_by_unit": {
+       "ORG-OPS-BU1": [
+        0.08,
+        0.13
+       ],
+       "ORG-OPS-BU2": [
+        0.07,
+        0.12
+       ]
+      },
+      "format": "ratio"
+     },
+     {
+      "code": "stockout",
+      "name": "断货率",
+      "source": "manual",
+      "rule": "lower",
+      "weight": 10,
+      "target": 0.03,
+      "format": "ratio"
+     },
+     {
+      "code": "aging180",
+      "name": "库龄 > 180 天货值占比",
+      "source": "manual",
+      "rule": "lower",
+      "weight": 10,
+      "target": 0.1,
+      "format": "ratio"
+     },
+     {
+      "code": "manager",
+      "name": "上级评价",
+      "source": "qualitative",
+      "rule": "qualitative",
+      "weight": 5
+     }
+    ],
+    "grade_bands": [
+     [
+      110,
+      null,
+      "S"
+     ],
+     [
+      100,
+      110,
+      "A"
+     ],
+     [
+      85,
+      100,
+      "B"
+     ],
+     [
+      70,
+      85,
+      "C"
+     ],
+     [
+      null,
+      70,
+      "D"
+     ]
+    ],
+    "cap": 1.2
+   }
+  },
+  {
+   "code": "KPI-POS-03",
+   "name": "订单与计划管理专家 KPI",
+   "params": {
+    "positions": [
+     "POS-03"
+    ],
+    "intent": {
+     "encourages": "库存周转与供应稳定、预测质量",
+     "risks": "为周转少备货导致断货；为不断货过量备货（周转与断货率、冗余库存互为护栏）"
+    },
+    "items": [
+     {
+      "code": "turnover",
+      "name": "年化库存周转次数",
+      "source": "input",
+      "input": {
+       "type": "计划指标",
+       "key": "年化库存周转次数"
+      },
+      "rule": "higher",
+      "weight": 30,
+      "target": 8,
+      "format": "number",
+      "guards": [
+       "stockout"
+      ]
+     },
+     {
+      "code": "stockout",
+      "name": "断货率",
+      "source": "input",
+      "input": {
+       "type": "计划指标",
+       "key": "断货率"
+      },
+      "rule": "lower",
+      "weight": 25,
+      "target": 0.03,
+      "format": "ratio",
+      "guards": [
+       "redundant"
+      ]
+     },
+     {
+      "code": "accuracy",
+      "name": "预测准确率（1 − WAPE）",
+      "source": "input",
+      "input": {
+       "type": "计划指标",
+       "key": "预测准确率"
+      },
+      "rule": "higher",
+      "weight": 25,
+      "target": 0.7,
+      "format": "ratio",
+      "guards": [
+       "stockout"
+      ]
+     },
+     {
+      "code": "redundant",
+      "name": "冗余库存货值占比",
+      "source": "manual",
+      "rule": "lower",
+      "weight": 10,
+      "target": 0.1,
+      "format": "ratio"
+     },
+     {
+      "code": "sop",
+      "name": "S&OP 月会决议执行率",
+      "source": "manual",
+      "rule": "higher",
+      "weight": 10,
+      "target": 1.0,
+      "format": "ratio"
+     }
+    ],
+    "grade_bands": [
+     [
+      110,
+      null,
+      "S"
+     ],
+     [
+      100,
+      110,
+      "A"
+     ],
+     [
+      85,
+      100,
+      "B"
+     ],
+     [
+      70,
+      85,
+      "C"
+     ],
+     [
+      null,
+      70,
+      "D"
+     ]
+    ],
+    "cap": 1.2
+   }
+  },
+  {
+   "code": "KPI-POS-08",
+   "name": "广告投放专员 KPI",
+   "params": {
+    "positions": [
+     "POS-08"
+    ],
+    "intent": {
+     "encourages": "广告投放在盈利边界内放量",
+     "risks": "只投品牌词美化 ACOS / TACOS（以广告销售额同比对冲）；熔断后强行执行（门槛）"
+    },
+    "items": [
+     {
+      "code": "acos_gate",
+      "name": "长尾词 ACOS ≤ 广告前毛利率",
+      "source": "input",
+      "input": {
+       "type": "广告门槛指标",
+       "key": "长尾词ACOS",
+       "target_key": "广告前毛利率"
+      },
+      "rule": "gate",
+      "weight": 30,
+      "direction": "down",
+      "format": "ratio"
+     },
+     {
+      "code": "tacos",
+      "name": "TACOS（所服务事业部）",
+      "source": "manual",
+      "rule": "band",
+      "weight": 20,
+      "band": [
+       0.07,
+       0.13
+      ],
+      "format": "ratio",
+      "guards": [
+       "ad_sales_yoy"
+      ]
+     },
+     {
+      "code": "ad_sales_yoy",
+      "name": "广告销售额同比增长",
+      "source": "manual",
+      "rule": "higher",
+      "weight": 15,
+      "target": 0.1,
+      "format": "ratio",
+      "guards": [
+       "tacos"
+      ]
+     },
+     {
+      "code": "compliance",
+      "name": "策略合规（熔断后强行执行次数）",
+      "source": "input",
+      "input": {
+       "type": "广告门槛指标",
+       "key": "熔断后强行执行次数"
+      },
+      "rule": "gate",
+      "weight": 15,
+      "target": 0,
+      "direction": "down",
+      "format": "number"
+     },
+     {
+      "code": "budget",
+      "name": "预算利用率",
+      "source": "manual",
+      "rule": "band",
+      "weight": 10,
+      "band": [
+       0.85,
+       1.0
+      ],
+      "format": "ratio"
+     },
+     {
+      "code": "manager",
+      "name": "上级评价",
+      "source": "qualitative",
+      "rule": "qualitative",
+      "weight": 10
+     }
+    ],
+    "grade_bands": [
+     [
+      110,
+      null,
+      "S"
+     ],
+     [
+      100,
+      110,
+      "A"
+     ],
+     [
+      85,
+      100,
+      "B"
+     ],
+     [
+      70,
+      85,
+      "C"
+     ],
+     [
+      null,
+      70,
+      "D"
+     ]
+    ],
+    "cap": 1.2
+   }
+  },
+  {
+   "code": "KPI-POS-10",
+   "name": "英语客服 KPI",
+   "params": {
+    "positions": [
+     "POS-10"
+    ],
+    "intent": {
+     "encourages": "及时、有效地响应客户",
+     "risks": "快速但无效的回复（以负面反馈率对冲）"
+    },
+    "items": [
+     {
+      "code": "msg_reply",
+      "name": "消息及时回复率",
+      "source": "manual",
+      "rule": "gate",
+      "weight": 25,
+      "target": 1.0,
+      "format": "ratio"
+     },
+     {
+      "code": "review_handle",
+      "name": "Review 及时处理率",
+      "source": "manual",
+      "rule": "higher",
+      "weight": 25,
+      "target": 0.95,
+      "format": "ratio",
+      "guards": [
+       "negative"
+      ]
+     },
+     {
+      "code": "email_reply",
+      "name": "邮件及时回复率",
+      "source": "manual",
+      "rule": "higher",
+      "weight": 25,
+      "target": 0.95,
+      "format": "ratio",
+      "guards": [
+       "negative"
+      ]
+     },
+     {
+      "code": "negative",
+      "name": "负面反馈率",
+      "source": "manual",
+      "rule": "lower",
+      "weight": 25,
+      "target": 0.01,
+      "format": "ratio",
+      "guards": [
+       "msg_reply"
+      ]
+     }
+    ],
+    "grade_bands": [
+     [
+      110,
+      null,
+      "S"
+     ],
+     [
+      100,
+      110,
+      "A"
+     ],
+     [
+      85,
+      100,
+      "B"
+     ],
+     [
+      70,
+      85,
+      "C"
+     ],
+     [
+      null,
+      70,
+      "D"
+     ]
+    ],
+    "cap": 1.2
+   }
+  }
+ ]
+}

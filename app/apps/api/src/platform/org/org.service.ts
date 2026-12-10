@@ -54,13 +54,14 @@ export class OrgService {
       id: string;
       empNo: string;
       name: string;
+      positionCode: string;
       positionName: string;
       unitCode: string;
       grade: string;
       salary: number | null;
       incentiveCode: string | null;
     }>(
-      `SELECT DISTINCT ON (e.id) e.id, e.emp_no AS "empNo", e.name, p.name AS "positionName", a.unit_code AS "unitCode",
+      `SELECT DISTINCT ON (e.id) e.id, e.emp_no AS "empNo", e.name, p.code AS "positionCode", p.name AS "positionName", a.unit_code AS "unitCode",
               coalesce(a.grade, p.grade) AS grade, c.monthly_salary::float8 AS salary, p.incentive_code AS "incentiveCode"
          FROM platform_org.employees e
          JOIN platform_org.assignments a ON a.employee_id = e.id AND a.is_primary
