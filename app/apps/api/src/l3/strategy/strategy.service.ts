@@ -210,6 +210,57 @@ export class StrategyService implements OnModuleInit {
     };
   }
 
+  // ───────── 复盘回路（§4.6）─────────
+  /**
+   * 战略假设检验：category_sales_growth = 品类当月销售额 ÷ 两个月前 − 1（季度内增速）；
+   * category_ad_ratio = 品类当月广告费 ÷ 销售额。数据不足时标“无法检验”。
+   */
+  async hypotheses(period: string) {
+    const intent = await this.intent(period);
+    if (!intent) return [];
+    const base = addMonths(period, -2);
+    const facts = await this.parentFacts([base, period]);
+    const parents = await this.mdm.parentList();
+    const cat = (c: string, m: string) =>
+      parents.filter((p) => p.category === c).reduce((t, p) => {
+        const f = facts.get(`${p.asin}|${m}`);
+        return f ? { sales: t.sales + f.sales, ad: t.ad + f.ad, n: t.n + 1 } : t;
+      }, { sales: 0, ad: 0, n: 0 });
+    return intent.params.hypotheses.map((h) => {
+      const now = cat(h.category, period);
+      let actual: number | null = null;
+      let basis = '';
+      if (h.metric === 'category_sales_growth') {
+        const b = cat(h.category, base);
+        actual = b.sales && now.n ? now.sales / b.sales - 1 : null;
+        basis = `${h.category} ${period} 销售额 ${Math.round(now.sales)} ÷ ${base} ${Math.round(b.sales)} − 1`;
+      } else {
+        actual = now.sales ? now.ad / now.sales : null;
+        basis = `${h.category} ${period} 广告费 ${Math.round(now.ad)} ÷ 销售额 ${Math.round(now.sales)}`;
+      }
+      const pass = actual == null ? null : h.op === '>=' ? actual >= h.value : actual <= h.value;
+      return { ...h, actual, basis, verdict: pass == null ? '无法检验' : pass ? '支持' : '不支持' };
+    });
+  }
+
+  /**
+   * 角色执行偏差：广告费超出额度；“增长”角色没拿到预算（消耗 < 80%）；“收割 / 退出”仍在投广告（消耗 > 50% 额度）；
+   * 建议角色与现角色不一致（提示进入下次组合评审）。
+   */
+  async deviations(period: string) {
+    const p = await this.portfolio(period);
+    const out: { parentAsin: string; name: string; role: string | null; kind: string; text: string }[] = [];
+    for (const r of p.rows) {
+      const used = r.adBudget ? r.adSpend / r.adBudget : null;
+      const pct = (v: number) => `${(v * 100).toFixed(0)}%`;
+      if (r.adOver) out.push({ parentAsin: r.parentAsin, name: r.name, role: r.role, kind: '超预算', text: `广告费 ${Math.round(r.adSpend)} 超出月度额度 ${r.adBudget}（${pct(used!)}）` });
+      if (r.role === '增长' && used != null && used < 0.8) out.push({ parentAsin: r.parentAsin, name: r.name, role: r.role, kind: '增长未拿到预算', text: `增长角色广告预算只用了 ${pct(used)}` });
+      if ((r.role === '收割' || r.role === '退出') && used != null && used > 0.5) out.push({ parentAsin: r.parentAsin, name: r.name, role: r.role, kind: '收割仍在投入', text: `${r.role}角色广告消耗 ${pct(used)} 额度` });
+      if (r.suggested && r.role && r.suggested.role !== r.role) out.push({ parentAsin: r.parentAsin, name: r.name, role: r.role, kind: '建议角色不一致', text: `建议「${r.suggested.role}」（${r.suggested.rule}），提交下次组合评审确认` });
+    }
+    return out;
+  }
+
   // ───────── 组合评审 ─────────
   private async review(id: number): Promise<ReviewRow> {
     const [r] = await this.db.query<ReviewRow>(

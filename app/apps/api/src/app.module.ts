@@ -17,6 +17,7 @@ import { StrategyModule } from './l3/strategy/strategy.module';
 import { AttributionModule } from './l3/attribution/attribution.module';
 import { PerformanceModule } from './l3/performance/performance.module';
 import { IncentiveModule } from './l3/incentive/incentive.module';
+import { ReviewModule } from './l3/review/review.module';
 
 /**
  * 模块化单体根模块。L1 平台模块在此装配；后续 L2 业务域、L3 经营管理域
@@ -45,6 +46,7 @@ export class AppModule {
         AttributionModule,
         PerformanceModule,
         IncentiveModule,
+        ReviewModule,
       ],
       controllers: [HealthController],
       providers: [{ provide: APP_CONFIG, useValue: config }],

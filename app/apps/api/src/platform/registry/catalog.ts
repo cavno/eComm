@@ -125,11 +125,12 @@ export const CATALOG: DomainManifest[] = [
     code: 'review',
     name: '经营复盘',
     layer: 'L3',
-    description: '经营驾驶舱、月度复盘包、行动项追踪',
-    prdRef: '7.5',
+    description: '经营驾驶舱、激励健康度、月度复盘包、行动项追踪',
+    prdRef: 'v2.0 §4.6、§6.4',
     apps: [
-      planned('cockpit', '经营驾驶舱', 'M5', '目标达成、毛利趋势、事业部排名'),
-      planned('monthly-review', '月度复盘包', 'M5', '差异分析与行动项'),
+      { code: 'cockpit', name: '经营驾驶舱', kind: 'native', route: '/review/cockpit', phase: 'M6', description: '目标达成、毛利与资金效率、事业部与父 ASIN 排名、趋势；战略边界与假设检验；角色执行偏差；激励健康度信号', permission: 'l3.review.view' },
+      { code: 'incentive-health', name: '激励健康度', kind: 'native', route: '/review/incentive-health', phase: 'M6', description: '提成成本率、分布与零发放（原因）、封顶触发率、月末异常动作、口径差异、申诉率与改判率；阈值即假设', permission: 'l3.review.incentive_health' },
+      planned('monthly-review', '月度复盘包', '阶段 2', '差异分析、战略假设检验、角色执行偏差与行动项追踪'),
     ],
   },
 

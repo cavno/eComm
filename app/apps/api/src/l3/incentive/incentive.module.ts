@@ -12,10 +12,12 @@ import { StrategyModule } from '../strategy/strategy.module';
 import { IncentiveController } from './incentive.controller';
 import { IncentiveService } from './incentive.service';
 import { PayoutService } from './payout.service';
+import { IncentiveHealthService } from './health.service';
 
 @Module({
   imports: [IngestModule, ConfigModule, AttributionModule, SalesModule, MetricsModule, PerformanceModule, StrategyModule, OrgModule, MdmModule, AuditModule],
   controllers: [IncentiveController],
-  providers: [IncentiveService, PayoutService],
+  providers: [IncentiveService, PayoutService, IncentiveHealthService],
+  exports: [IncentiveHealthService],
 })
 export class IncentiveModule {}

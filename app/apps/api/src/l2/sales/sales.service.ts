@@ -57,6 +57,21 @@ export class SalesService implements OnModuleInit {
     );
   }
 
+  /**
+   * 日粒度广告费（只取单日行：date_from = date_to），供激励健康度的“月末异常动作”检查。
+   * totalRows 为当月全部有效行数，日粒度行为 0 时说明数据是区间汇总，无法判断月末动作。
+   */
+  async dailyAd(period: string, adColumn: string) {
+    const [{ total }] = await this.db.query<{ total: number }>(`SELECT count(*)::int AS total FROM l2_sales.sales_rows WHERE active AND period = $1`, [period]);
+    const days = await this.db.query<{ parentAsin: string; day: string; ad: number }>(
+      `SELECT parent_asin AS "parentAsin", date_from::text AS day, sum(${numericColumn(adColumn)})::float8 AS ad
+         FROM l2_sales.sales_rows WHERE active AND period = $1 AND date_from = date_to AND parent_asin <> ''
+        GROUP BY 1, 2 ORDER BY 1, 2`,
+      [period],
+    );
+    return { totalRows: total, days };
+  }
+
   /** 单行销售明细（42 列，按中文列名返回），供提成明细下钻到费用项。 */
   async rowById(id: number) {
     const cols = [...DIM_COLUMNS, ...NUM_COLUMNS].map(([h, c], i) => `${c}${NUM_COLUMNS.some(([, n]) => n === c) ? '::float8' : ''} AS c${i}`);
