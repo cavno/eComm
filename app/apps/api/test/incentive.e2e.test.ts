@@ -124,12 +124,14 @@ describe('M4 提成引擎（与 10 号预期结果逐行核对）', () => {
     const id = runs.find((r: { status: string }) => r.status === 'computed').id;
     // 核算人（admin）不能自己确认
     await request(server()).post(`/api/incentive/runs/${id}/confirm`).set(admin).expect(403);
-    await request(server()).post('/api/org/employees/E951/account').set(admin).send({ username: 'hua', password: 'hua-pw-123' }).expect(201);
-    await request(server()).post('/api/platform/identity/users/hua/roles').set(admin).send({ role: 'config_approver' }).expect(201);
-    const hua = await login('hua', 'hua-pw-123');
+    // 配置审批人先由运营总监岗位担任（岗位权限包授予）
+    await request(server()).post('/api/org/employees/E001/account').set(admin).send({ username: 'zhou', password: 'zhou-pw-123' }).expect(201);
+    const zhou = await login('zhou', 'zhou-pw-123');
+    const me = (await request(server()).get('/api/auth/me').set(zhou).expect(200)).body;
+    assert.ok(me.roles.includes('config_approver'), JSON.stringify(me.roles));
     const ten = (await request(server()).get('/api/incentive/runs?period=2026-10').set(admin).expect(200)).body[0].id;
-    await request(server()).post(`/api/incentive/runs/${ten}/confirm`).set(hua).expect(400); // 9 月未确认
-    const ok = (await request(server()).post(`/api/incentive/runs/${id}/confirm`).set(hua).expect(201)).body;
+    await request(server()).post(`/api/incentive/runs/${ten}/confirm`).set(zhou).expect(400); // 9 月未确认
+    const ok = (await request(server()).post(`/api/incentive/runs/${id}/confirm`).set(zhou).expect(201)).body;
     assert.equal(ok.locked, true);
     await request(server()).post('/api/incentive/runs').set(admin).send({ period: '2026-09' }).expect(400);
     await request(server()).post('/api/attribution/runs').set(admin).send({ period: '2026-09' }).expect(400);
