@@ -2,7 +2,7 @@ import { Injectable, OnModuleInit } from '@nestjs/common';
 import { DbService } from '../../platform/db/db.service';
 import { IngestRegistry } from '../../platform/ingest/ingest.registry';
 import { FactRow, MetricsRegistry, ParentMonthFacts } from '../../platform/metrics/metrics.registry';
-import { numericColumn } from './columns';
+import { DIM_COLUMNS, NUM_COLUMNS, numericColumn } from './columns';
 import { salesImporter } from './sales.importer';
 
 /**
@@ -55,6 +55,25 @@ export class SalesService implements OnModuleInit {
          FROM l2_sales.sales_rows WHERE active AND period = $1 AND parent_asin <> '' ORDER BY id`,
       [period],
     );
+  }
+
+  /** 单行销售明细（42 列，按中文列名返回），供提成明细下钻到费用项。 */
+  async rowById(id: number) {
+    const cols = [...DIM_COLUMNS, ...NUM_COLUMNS].map(([h, c], i) => `${c}${NUM_COLUMNS.some(([, n]) => n === c) ? '::float8' : ''} AS c${i}`);
+    const [r] = await this.db.query<Record<string, unknown>>(
+      `SELECT id::int, period, active, ${cols.join(', ')} FROM l2_sales.sales_rows WHERE id = $1`,
+      [id],
+    );
+    if (!r) return null;
+    const all = [...DIM_COLUMNS, ...NUM_COLUMNS];
+    return {
+      id: r.id as number,
+      period: r.period as string,
+      active: r.active as boolean,
+      dims: Object.fromEntries(DIM_COLUMNS.map(([h], i) => [h, r[`c${i}`]])),
+      values: Object.fromEntries(NUM_COLUMNS.map(([h], i) => [h, r[`c${i + DIM_COLUMNS.length}`]])),
+      columns: all.map(([h]) => h),
+    };
   }
 
   async rows(periods: string[], sales: string, gross: string): Promise<FactRow[]> {

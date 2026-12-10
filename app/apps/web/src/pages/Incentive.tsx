@@ -15,8 +15,9 @@ interface Run {
   confirmedAt: string | null;
   confirmedBy: string | null;
 }
+interface Appeal { id: number; empNo: string; name: string; schemeCode: string; reason: string; status: string; adjustment: number; resolution: string | null; resolvedBy: string | null }
 interface Row {
-  empNo: string; name: string; position: string; schemeCode: string; scheme: string; versionNo: number;
+  id: number; empNo: string; name: string; position: string; schemeCode: string; scheme: string; versionNo: number;
   base: number; gate: string; calc: number; coefs: string; deduct: number; cap: number | null; poolOut: number; poolIn: number;
   final: number; current: number; deferred: number; releaseAt: string; note: string; trace: string[];
 }
@@ -34,6 +35,8 @@ export function Incentive() {
   const [scheme, setScheme] = useState('');
   const [open, setOpen] = useState<number | null>(null);
   const [msg, setMsg] = useState('');
+  const [appeals, setAppeals] = useState<Appeal[]>([]);
+  const [res, setRes] = useState<Record<number, { adjustment: string; note: string }>>({});
 
   useEffect(() => {
     void api<string[]>('/api/metrics/periods').then((p) => {
@@ -46,6 +49,7 @@ export function Incentive() {
     if (!period) return;
     void api<Run[]>(`/api/incentive/runs?period=${period}`).then(setRuns);
     api<{ rows: Row[] }>(`/api/incentive/results?period=${period}`).then((r) => setRows(r.rows), () => setRows([]));
+    if (has('l3.incentive.run')) api<Appeal[]>(`/api/incentive/appeals?period=${period}`).then(setAppeals, () => setAppeals([]));
   };
   useEffect(load, [period]);
 
@@ -69,6 +73,15 @@ export function Incentive() {
       return `${period} 核算结果已确认，期间已锁定（业绩归属与配置版本不可再追溯修改）`;
     });
 
+  const resolve = (a: Appeal, accept: boolean) =>
+    act(async () => {
+      const f = res[a.id] ?? { adjustment: '', note: '' };
+      await api(`/api/incentive/appeals/${a.id}/resolve`, { method: 'POST', body: JSON.stringify({ accept, adjustment: Number(f.adjustment || 0), note: f.note }) });
+      return accept ? `已改判 ${a.name} 的申诉，调整金额进入发放批次` : `已驳回 ${a.name} 的申诉`;
+    });
+  const field = (id: number, k: 'adjustment' | 'note', v: string) => setRes({ ...res, [id]: { ...(res[id] ?? { adjustment: '', note: '' }), [k]: v } });
+  const openAppeals = appeals.filter((a) => a.status === 'open').length;
+
   const run = runs.find((r) => r.status !== 'superseded');
   const schemes = [...new Map(rows.map((r) => [r.schemeCode, r.scheme])).entries()];
   const shown = rows.filter((r) => !scheme || r.schemeCode === scheme);
@@ -84,7 +97,9 @@ export function Incentive() {
       <div className="form-row">
         月份 <select value={period} onChange={(e) => setPeriod(e.target.value)}>{periods.map((p) => <option key={p}>{p}</option>)}</select>
         {has('l3.incentive.run') && run?.status !== 'confirmed' && <button className="primary" onClick={compute}>{run ? '重算' : '核算'}</button>}
-        {has('l3.incentive.confirm') && run?.status === 'computed' && <button onClick={() => confirm(run.id)}>确认并锁定期间</button>}
+        {has('l3.incentive.confirm') && run?.status === 'computed' && <button disabled={openAppeals > 0} title={openAppeals ? '有未处理的申诉' : ''} onClick={() => confirm(run.id)}>确认并锁定期间</button>}
+        <Link to={`/incentive/detail?period=${period}`}>员工提成明细</Link>
+        <Link to="/incentive/payouts">提成发放</Link>
       </div>
       {msg && <p className="notice">{msg}</p>}
       {run && (
@@ -104,6 +119,34 @@ export function Incentive() {
           <div className="small muted">方案版本：{run.versions.map((v) => `${v.code} v${v.versionNo}`).join('、')}</div>
           {!!run.warnings.length && <ul className="small">{run.warnings.map((w, i) => <li key={i}>{w}</li>)}</ul>}
         </div>
+      )}
+      {!!appeals.length && (
+        <>
+          <h3>提成申诉 {openAppeals > 0 && <span className="warn small">{openAppeals} 条待处理，处理完才能确认</span>}</h3>
+          <table className="compact">
+            <thead><tr><th>员工</th><th>方案</th><th>理由</th><th>状态</th><th>处理</th></tr></thead>
+            <tbody>
+              {appeals.map((a) => (
+                <tr key={a.id} className={a.status === 'open' ? 'warn' : ''}>
+                  <td>{a.name} <span className="muted">{a.empNo}</span></td><td>{a.schemeCode}</td><td>{a.reason}</td>
+                  <td>{{ open: '待处理', accepted: '已改判', rejected: '已驳回' }[a.status]}</td>
+                  <td>
+                    {a.status === 'open' ? (
+                      <div className="form-row">
+                        <input className="narrow" placeholder="调整金额" value={res[a.id]?.adjustment ?? ''} onChange={(e) => field(a.id, 'adjustment', e.target.value)} />
+                        <input placeholder="处理意见" value={res[a.id]?.note ?? ''} onChange={(e) => field(a.id, 'note', e.target.value)} />
+                        <button className="primary" onClick={() => resolve(a, true)}>改判</button>
+                        <button onClick={() => resolve(a, false)}>驳回</button>
+                      </div>
+                    ) : (
+                      <span className="small">{a.adjustment ? `调整 ${money(a.adjustment)}；` : ''}{a.resolution}（{a.resolvedBy}）</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
       )}
       {!!schemes.length && (
         <div className="form-row">
@@ -128,7 +171,7 @@ export function Incentive() {
             {shown.map((r, i) => (
               <Fragment key={i}>
                 <tr className={open === i ? 'selected' : ''} onClick={() => setOpen(open === i ? null : i)}>
-                  <td>{r.name} <span className="muted">{r.empNo}</span></td><td>{r.position}</td><td>{r.scheme} <span className="muted small">v{r.versionNo}</span></td>
+                  <td>{r.name} <span className="muted">{r.empNo}</span> <Link onClick={(e) => e.stopPropagation()} to={`/incentive/detail?period=${period}&empNo=${r.empNo}`}>明细</Link></td><td>{r.position}</td><td>{r.scheme} <span className="muted small">v{r.versionNo}</span></td>
                   <td className="num">{money(r.base)}</td><td className="small wrap">{r.gate}</td><td className="num">{money(r.calc)}</td><td className="small wrap">{r.coefs}</td>
                   <td className="num">{r.deduct ? money(r.deduct) : ''}</td><td className="num">{r.cap != null ? money(r.cap) : '—'}</td>
                   <td className="num">{r.poolOut ? money(r.poolOut) : ''}</td><td className="num">{r.poolIn ? money(r.poolIn) : ''}</td>

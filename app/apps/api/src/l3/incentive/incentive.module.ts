@@ -10,10 +10,11 @@ import { AttributionModule } from '../attribution/attribution.module';
 import { PerformanceModule } from '../performance/performance.module';
 import { IncentiveController } from './incentive.controller';
 import { IncentiveService } from './incentive.service';
+import { PayoutService } from './payout.service';
 
 @Module({
   imports: [IngestModule, ConfigModule, AttributionModule, SalesModule, MetricsModule, PerformanceModule, OrgModule, MdmModule, AuditModule],
   controllers: [IncentiveController],
-  providers: [IncentiveService],
+  providers: [IncentiveService, PayoutService],
 })
 export class IncentiveModule {}
