@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import { INestApplication } from '@nestjs/common';
 import { Pool } from 'pg';
 import request from 'supertest';
+import { resetDb } from './helpers';
 import { createApp } from '../src/bootstrap';
 import { loadConfig } from '../src/config';
 import { seedDemo } from '../src/seed/demo-seed';
@@ -21,9 +22,7 @@ describe('M2 组织 · 岗位 · 职责 · 主数据 · 责任归属', () => {
     (await request(server()).post('/api/auth/login').send({ username, password }).expect(200)).body.token as string;
 
   before(async () => {
-    const pool = new Pool({ connectionString: DB_URL });
-    await pool.query(`DROP SCHEMA IF EXISTS platform_meta, platform_identity, platform_registry, platform_audit, platform_org, platform_mdm CASCADE`);
-    await pool.end();
+    await resetDb(DB_URL);
     app = await createApp({ ...loadConfig({ DATABASE_URL: DB_URL, JWT_SECRET: 'test', ADMIN_PASSWORD: 'pw-test' }), toolsDir: REPO }, { logger: false });
     await app.init();
     const seedPool = new Pool({ connectionString: DB_URL });

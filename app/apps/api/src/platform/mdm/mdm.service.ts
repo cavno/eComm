@@ -28,7 +28,7 @@ export interface HandoverInput {
 }
 
 /** 数据范围：all = 全部；否则 = 本人当前负责的对象 ∪ 所在部门（含下级）的对象。 */
-interface Scope {
+export interface Scope {
   all: boolean;
   employeeId: string | null;
   units: string[];
@@ -44,13 +44,20 @@ export class MdmService {
     private readonly audit: AuditService,
   ) {}
 
-  async scopeFor(user: AuthUser): Promise<Scope> {
-    if (hasPermission(user.permissions, 'platform.mdm.view_all')) return { all: true, employeeId: null, units: [] };
+  async scopeFor(user: AuthUser, viewAllPermission = 'platform.mdm.view_all'): Promise<Scope> {
+    if (hasPermission(user.permissions, viewAllPermission)) return { all: true, employeeId: null, units: [] };
     const ctx = await this.org.contextForUser(user.id);
     if (!ctx) return { all: false, employeeId: null, units: [] };
     if (ctx.assignments.some((a) => a.dataScope === 'all')) return { all: true, employeeId: ctx.employeeId, units: [] };
     const deptUnits = ctx.assignments.filter((a) => a.dataScope === 'dept').map((a) => a.unitCode);
     return { all: false, employeeId: ctx.employeeId, units: await this.org.unitSubtree(deptUnits) };
+  }
+
+  /** 父 ASIN 主数据（名称、类目、所属事业部）。 */
+  async parentList() {
+    return this.db.query<{ asin: string; name: string; category: string | null; buUnit: string | null }>(
+      `SELECT asin, name, category, bu_unit AS "buUnit" FROM platform_mdm.parent_asins ORDER BY asin`,
+    );
   }
 
   async shops() {
@@ -87,6 +94,27 @@ export class MdmService {
         .filter((o) => o.objectId === r.asin)
         .map((o) => ({ role: o.role, empNo: names.get(o.employeeId)?.empNo, name: names.get(o.employeeId)?.name, ratio: Number(o.ratio) })),
     }));
+  }
+
+  /** 父 ASIN 上架月份（生命周期阶段的起点）；未登记时取最早的责任归属生效月。 */
+  async launchMonths(): Promise<Map<string, string>> {
+    const rows = await this.db.query<{ asin: string; launch: string | null }>(
+      `SELECT p.asin, coalesce(p.launch_month,
+              (SELECT to_char(min(o.valid_from), 'YYYY-MM') FROM platform_mdm.ownerships o
+                WHERE o.object_type = 'parent_asin' AND o.object_id = p.asin)) AS launch
+         FROM platform_mdm.parent_asins p`,
+    );
+    return new Map(rows.filter((r) => r.launch).map((r) => [r.asin, r.launch!]));
+  }
+
+  /** 父 ASIN 层的全部责任归属区间（含历史），供业绩归属按日计算。 */
+  async parentOwnershipSpans() {
+    const rows = await this.db.query<{ parentAsin: string; role: string; employeeId: string; ratio: string; validFrom: string; validTo: string | null }>(
+      `SELECT object_id AS "parentAsin", role_code AS role, employee_id AS "employeeId", ratio::text,
+              valid_from::text AS "validFrom", valid_to::text AS "validTo"
+         FROM platform_mdm.ownerships WHERE object_type = 'parent_asin' ORDER BY object_id, role_code, valid_from`,
+    );
+    return rows.map((r) => ({ ...r, ratio: Number(r.ratio) }));
   }
 
   async listings(parentAsin?: string) {

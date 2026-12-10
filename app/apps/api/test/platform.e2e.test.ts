@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { INestApplication } from '@nestjs/common';
 import { Pool } from 'pg';
 import request from 'supertest';
+import { resetDb } from './helpers';
 import { createApp } from '../src/bootstrap';
 import { loadConfig } from '../src/config';
 import { CATALOG, resolveCatalog } from '../src/platform/registry/catalog';
@@ -19,9 +20,7 @@ describe('M1 平台内核', () => {
 
   before(async () => {
     // 每次测试从空库开始
-    const pool = new Pool({ connectionString: DB_URL });
-    await pool.query(`DROP SCHEMA IF EXISTS platform_meta, platform_identity, platform_registry, platform_audit, platform_org, platform_mdm CASCADE`);
-    await pool.end();
+    await resetDb(DB_URL);
     // 临时工具目录：一个已注册工具 + 一个工具目录外的“敏感”文件
     const root = mkdtempSync(join(tmpdir(), 'ecomm-tools-'));
     mkdirSync(join(root, 'ad_logic_lab'));

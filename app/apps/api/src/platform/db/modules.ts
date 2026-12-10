@@ -16,6 +16,7 @@ function packageRoot(from: string): string {
 /**
  * 已注册的模块迁移目录：SQL 文件随模块源码存放（src/<层>/<模块>/migrations），
  * 新增域模块时在此登记即可。
+ * 约定：module 名即该模块的 PostgreSQL schema 名。
  */
 export function migrationModules(): ModuleMigrations[] {
   const src = join(packageRoot(__dirname), 'src');
@@ -25,5 +26,10 @@ export function migrationModules(): ModuleMigrations[] {
     { module: 'platform_audit', dir: join(src, 'platform', 'audit', 'migrations') },
     { module: 'platform_org', dir: join(src, 'platform', 'org', 'migrations') },
     { module: 'platform_mdm', dir: join(src, 'platform', 'mdm', 'migrations') },
+    { module: 'platform_ingest', dir: join(src, 'platform', 'ingest', 'migrations') },
+    { module: 'platform_metrics', dir: join(src, 'platform', 'metrics', 'migrations') },
+    { module: 'l2_sales', dir: join(src, 'l2', 'sales', 'migrations') },
+    { module: 'l3_planning', dir: join(src, 'l3', 'planning', 'migrations') },
+    { module: 'l3_attribution', dir: join(src, 'l3', 'attribution', 'migrations') },
   ];
 }
