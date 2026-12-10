@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Get, HttpCode, Post, Req, Res } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, HttpCode, Param, Post, Req, Res } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { IdentityService } from './identity.service';
 import { TOKEN_COOKIE } from './auth.guard';
@@ -47,5 +47,19 @@ export class IdentityAdminController {
   @RequirePermission('platform.identity.view')
   roles() {
     return this.identity.listRoles();
+  }
+
+  /** 直接授予角色（岗位权限包之外的补充授权，如“配置审批人”）。 */
+  @Post('users/:username/roles')
+  @RequirePermission('platform.identity.edit')
+  grant(@Param('username') username: string, @Body() body: { role?: string }, @Req() req: Request & { user: AuthUser }) {
+    if (!body?.role) throw new BadRequestException('请指定角色');
+    return this.identity.grantRole(username, body.role, req.user);
+  }
+
+  @Delete('users/:username/roles/:role')
+  @RequirePermission('platform.identity.edit')
+  revoke(@Param('username') username: string, @Param('role') role: string, @Req() req: Request & { user: AuthUser }) {
+    return this.identity.revokeRole(username, role, req.user);
   }
 }

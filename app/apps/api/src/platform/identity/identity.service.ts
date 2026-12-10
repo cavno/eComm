@@ -1,4 +1,4 @@
-import { ConflictException, Inject, Injectable, Logger, OnModuleInit, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, Inject, Injectable, Logger, NotFoundException, OnModuleInit, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { DbService } from '../db/db.service';
 import { APP_CONFIG, AppConfig } from '../../config';
@@ -112,5 +112,24 @@ export class IdentityService implements OnModuleInit {
          FROM platform_identity.roles r LEFT JOIN platform_identity.role_permissions rp ON rp.role_code = r.code
         GROUP BY r.code ORDER BY r.is_system DESC, r.code`,
     );
+  }
+
+  async grantRole(username: string, role: string, actor: AuthUser) {
+    const [u] = await this.db.query<{ id: string }>(`SELECT id FROM platform_identity.users WHERE username = $1`, [username]);
+    if (!u) throw new NotFoundException('用户不存在');
+    const [r] = await this.db.query(`SELECT 1 FROM platform_identity.roles WHERE code = $1`, [role]);
+    if (!r) throw new BadRequestException(`角色不存在：${role}`);
+    if (role === 'super_admin') throw new BadRequestException('超级管理员角色不能在此授予');
+    await this.db.query(`INSERT INTO platform_identity.user_roles(user_id, role_code) VALUES ($1, $2) ON CONFLICT DO NOTHING`, [u.id, role]);
+    await this.audit.record({ action: 'identity.role_granted', actorId: actor.id, actorName: actor.username, objectType: 'user', objectId: username, detail: { role } });
+    return { username, role };
+  }
+
+  async revokeRole(username: string, role: string, actor: AuthUser) {
+    const [u] = await this.db.query<{ id: string }>(`SELECT id FROM platform_identity.users WHERE username = $1`, [username]);
+    if (!u) throw new NotFoundException('用户不存在');
+    await this.db.query(`DELETE FROM platform_identity.user_roles WHERE user_id = $1 AND role_code = $2`, [u.id, role]);
+    await this.audit.record({ action: 'identity.role_revoked', actorId: actor.id, actorName: actor.username, objectType: 'user', objectId: username, detail: { role } });
+    return { username, role };
   }
 }

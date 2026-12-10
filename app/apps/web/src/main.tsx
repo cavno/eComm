@@ -18,6 +18,8 @@ import { Shops } from './pages/Shops';
 import { Ingest } from './pages/Ingest';
 import { Metrics } from './pages/Metrics';
 import { Targets } from './pages/Targets';
+import { Config } from './pages/Config';
+import { Attribution } from './pages/Attribution';
 import './styles.css';
 
 function App() {
@@ -41,6 +43,8 @@ function App() {
         <Route path="platform/ingest" element={<Ingest />} />
         <Route path="platform/metrics" element={<Metrics />} />
         <Route path="planning/targets" element={<Targets />} />
+        <Route path="platform/config" element={<Config />} />
+        <Route path="incentive/attribution" element={<Attribution />} />
         <Route path="finance/profit" element={<Metrics key="profit" initialTab="parents" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

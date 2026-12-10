@@ -167,7 +167,7 @@ async function seedOwnership(c: PoolClient, employees: Map<string, string>, file
   }
 }
 
-/** M3：父 ASIN 上架月份、默认业绩归属规则集（取自 09 号参数的 attribution 部分）。幂等。 */
+/** M3 / M4：父 ASIN 上架月份；业绩归属规则（取自 09 号参数的 attribution 部分，以已发布配置版本写入）。幂等。 */
 async function seedM3(c: PoolClient, paths: SeedPaths, log: (m: string) => void) {
   const products = JSON.parse(readFileSync(paths.products ?? join(paths.orgSeed, '..', 'demo_products.json'), 'utf8')) as {
     launch_month: Record<string, string>;
@@ -176,13 +176,25 @@ async function seedM3(c: PoolClient, paths: SeedPaths, log: (m: string) => void)
     await c.query(`UPDATE platform_mdm.parent_asins SET launch_month = $2 WHERE asin = $1 AND launch_month IS NULL`, [asin, ym]);
   }
   const params = JSON.parse(readFileSync(join(paths.demoDir, PARAMS_FILE), 'utf8')) as { attribution: unknown };
-  const r = await c.query(
-    `INSERT INTO l3_attribution.rule_sets(code, name, params, is_default, source)
-     SELECT 'DEMO-ATTR-01', 'Demo 业绩分配规则', $1, NOT EXISTS (SELECT 1 FROM l3_attribution.rule_sets WHERE is_default), $2
-     ON CONFLICT (code) DO NOTHING`,
-    [JSON.stringify(params.attribution), `04_demo_data/${PARAMS_FILE}`],
+  if (await seedConfig(c, 'attribution_rule', 'DEMO-ATTR-01', 'Demo 业绩分配规则', params.attribution, `04_demo_data/${PARAMS_FILE} → attribution`)) {
+    log('[seed] 已发布业绩归属规则 DEMO-ATTR-01 v1');
+  }
+}
+
+/** 种子配置：直接写入“已发布”的 v1（生效自 DEMO_CONFIG_EFFECTIVE），已存在则跳过。 */
+export const DEMO_CONFIG_EFFECTIVE = '2026-01-01';
+async function seedConfig(c: PoolClient, type: string, code: string, name: string, params: unknown, source: string): Promise<boolean> {
+  const s = await c.query<{ id: string }>(
+    `INSERT INTO platform_config.schemes(type, code, name, description) VALUES ($1,$2,$3,$4) ON CONFLICT (type, code) DO NOTHING RETURNING id`,
+    [type, code, name, `Demo 种子，来源：${source}`],
   );
-  if (r.rowCount) log('[seed] 已登记业绩归属规则集 DEMO-ATTR-01');
+  if (!s.rowCount) return false;
+  const v = await c.query<{ id: string }>(
+    `INSERT INTO platform_config.versions(scheme_id, version_no, status, params, effective_from, note) VALUES ($1, 1, 'published', $2, $3, $4) RETURNING id`,
+    [s.rows[0].id, JSON.stringify(params), DEMO_CONFIG_EFFECTIVE, `Demo 种子：${source}`],
+  );
+  await c.query(`INSERT INTO platform_config.change_log(version_id, action, actor_name, reason) VALUES ($1, 'seeded', 'system', $2)`, [v.rows[0].id, source]);
+  return true;
 }
 
 /** 通过导入中心的同一套引擎导入 Demo 04 销售明细与 05 年度目标（同一文件已导入则跳过）。 */

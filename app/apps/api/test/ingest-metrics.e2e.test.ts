@@ -109,7 +109,7 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
     assert.deepEqual(preview.compare.sameFileBatches, [s.batchId]);
   });
 
-  it('运营人员月度指标与 13 号预期结果逐项一致（12 行 × 9 项）', async () => {
+  it('运营人员月度指标与 13 号预期结果逐项一致（12 行 × 11 项，含滚动口径）', async () => {
     const asinOf = Object.fromEntries(
       parseCsvText(readFileSync(join(DEMO, '02_责任归属.csv'), 'utf8'))
         .slice(1)
@@ -129,7 +129,7 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
       .filter((r) => r.length > 1);
     assert.equal(expected.length, 12);
     const boards = new Map<string, Awaited<ReturnType<typeof board>>>();
-    for (const [month, name, scope, sales, gross, margin, salesAch, grossAch, paybackRate, roi] of expected) {
+    for (const [month, name, scope, sales, gross, margin, salesAch, grossAch, paybackRate, roi, paybackRateR3, roiR3] of expected) {
       if (!boards.has(month)) boards.set(month, await board(month));
       const b = boards.get(month)!;
       assert.equal(b.ruleSet, 'DEMO-ATTR-01');
@@ -145,23 +145,25 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
         ['销售目标完成率', p.salesAch, pct(salesAch)],
         ['毛利达成率', p.grossAch, pct(grossAch)],
         ['回款率', p.paybackRate, pct(paybackRate)],
+        ['滚动回款率', p.paybackRateR3, pct(paybackRateR3)],
       ] as const) {
-        assert.ok(Math.abs(got - want) <= 0.00005 + 1e-9, `${tag} ${label} ${(got * 100).toFixed(4)}% ≠ ${margin}`);
+        assert.ok(Math.abs(got - want) <= 0.00005 + 1e-9, `${tag} ${label} ${(got * 100).toFixed(4)}%`);
       }
       assert.ok(Math.abs(p.roi - Number(roi)) <= 0.005 + 1e-9, `${tag} ROI ${p.roi} ≠ ${roi}`);
+      assert.ok(Math.abs(p.roiR3 - Number(roiR3)) <= 0.005 + 1e-9, `${tag} 滚动 ROI ${p.roiR3} ≠ ${roiR3}`);
     }
     assert.equal(boards.get('2026-11')!.people.length, 4);
   });
 
-  it('事业部 / 运营部当月 ROI 与 10 号门槛判定一致；滚动 3 个月口径下 11 月三者均 ≥ 2', async () => {
+  it('事业部 / 运营部滚动 ROI 与 10 号门槛判定一致（V1.2 滚动口径）；11 月当月 < 2、滚动 ≥ 2', async () => {
     const results = parseCsvText(readFileSync(join(DEMO, '10_预期结果_提成与奖金汇总.csv'), 'utf8')).filter((r) => r.length > 1);
     const gate = (month: string, who: string) => Number(/ROI ([\d.]+)/.exec(results.find((r) => r[0] === month && r[1] === who)![6])![1]);
     for (const month of ['2026-09', '2026-10', '2026-11']) {
       const b = await board(month);
       const unit = (name: string) => b.units.find((u: { name: string }) => u.name.startsWith(name));
-      assert.equal(round2(unit('事业部一').roi), gate(month, '王经理'), `${month} 事业部一`);
-      assert.equal(round2(unit('事业部二').roi), gate(month, '陈经理'), `${month} 事业部二`);
-      assert.equal(round2(unit('运营部').roi), gate(month, '周总监'), `${month} 运营部`);
+      assert.equal(round2(unit('事业部一').roiR3), gate(month, '王经理'), `${month} 事业部一`);
+      assert.equal(round2(unit('事业部二').roiR3), gate(month, '陈经理'), `${month} 事业部二`);
+      assert.equal(round2(unit('运营部').roiR3), gate(month, '周总监'), `${month} 运营部`);
     }
     const nov = await board('2026-11');
     for (const u of nov.units) {

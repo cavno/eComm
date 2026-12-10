@@ -68,6 +68,13 @@ export class MetricsService {
     );
   }
 
+  /** 求和类指标引用的事实列（如 GROSS → “毛利”），供其他模块保持口径一致。 */
+  async measureColumn(code: string): Promise<string> {
+    const [d] = await this.db.query<{ column: string | null }>(`SELECT params->>'column' AS column FROM platform_metrics.metric_defs WHERE code = $1`, [code]);
+    if (!d?.column) throw new ServiceUnavailableException(`指标 ${code} 未注册或不是求和类指标`);
+    return d.column;
+  }
+
   /** 有销售数据的月份（供页面选择）。 */
   async periods(): Promise<string[]> {
     return this.registry.facts ? this.registry.facts.periods() : [];

@@ -84,3 +84,13 @@ td.warn { color: #b45309; font-weight: 600; }
 .filters { margin-left: auto; display: flex; gap: 6px; align-items: center; color: var(--muted); }
 code.params { white-space: pre-wrap; word-break: break-all; }
 table.ledger th { white-space: nowrap; }
+/* M4 配置治理 · 业绩归属 */
+.vchip { display: block; margin: 2px 0; font-size: 12px; text-align: left; }
+.vchip.on { border-color: var(--accent); background: #e8f0fe; }
+.vchip.active { border-left: 3px solid #22c55e; } .vchip.pending { border-left: 3px solid #f59e0b; } .vchip.draft { border-left: 3px solid #9ca3af; }
+.vchip.retired { color: var(--muted); } .vchip.scheduled { border-left: 3px solid #38bdf8; }
+.badge { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: #f3f4f6; color: #4b5563; font-weight: 400; }
+.badge.active { background: #dcfce7; color: #166534; } .badge.pending { background: #fef3c7; color: #92400e; } .badge.scheduled { background: #e0f2fe; color: #075985; }
+textarea.json, pre.json { width: 100%; min-height: 240px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; box-sizing: border-box; background: #f8fafc; border: 1px solid var(--line); border-radius: 4px; padding: 8px; overflow: auto; max-height: 420px; }
+td.hl { background: #fef9c3; }
+.panel .form-row { margin: 6px 0; align-items: center; }

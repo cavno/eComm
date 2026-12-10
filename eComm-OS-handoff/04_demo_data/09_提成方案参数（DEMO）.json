@@ -101,6 +101,7 @@
     "payback_rate_threshold": 0.2,
     "payback_coef_pass": 1.0,
     "payback_coef_fail": 0.9,
+    "payback_rate_window_months": 3,
     "ded_aging_rate": 0.01,
     "ded_longterm_rate": 0.5,
     "ded_refund_excess_gross_rate": 0.5,
@@ -121,6 +122,7 @@
   "DEMO-OPS-02": {
     "bu_fixed_cost_alloc": 30000,
     "gate_min_roi": 2.0,
+    "roi_window_months": 3,
     "rate": 0.015,
     "roi_coef": [
       [
@@ -145,6 +147,7 @@
   "DEMO-OPS-03": {
     "dept_fixed_cost_alloc": 20000,
     "gate_min_roi": 2.0,
+    "roi_window_months": 3,
     "rate": 0.008,
     "roi_coef": [
       [
