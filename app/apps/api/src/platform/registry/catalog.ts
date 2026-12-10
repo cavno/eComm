@@ -1,0 +1,290 @@
+/**
+ * 应用目录（PRD 第 3、5、6、7、12 章）。
+ *
+ * 每个域在这里以清单（manifest）形式声明自己的应用；启动时同步进 platform_registry，
+ * 平台壳据此生成菜单。新增应用 = 在对应域的清单里加一项，无需改平台壳。
+ *
+ * kind:  native  平台原生页面（已实现）
+ *        tool    现有 HTML 工具挂载（迁移三步法第 ① 步：直接挂载）
+ *        planned 规划中，页面展示范围与所属阶段
+ */
+export type Layer = 'L1' | 'L2' | 'L3' | 'L4';
+export type AppKind = 'native' | 'tool' | 'planned';
+
+export interface AppManifest {
+  code: string;
+  name: string;
+  kind: AppKind;
+  /** 前端路由；tool 类固定为 /tools/<code> */
+  route?: string;
+  /** tool 类：仓库内工具目录名 */
+  toolPath?: string;
+  permission?: string;
+  /** 所属里程碑 / 阶段（HANDOFF 第 5 节、PRD 第 15 章） */
+  phase: string;
+  description: string;
+}
+
+export interface DomainManifest {
+  code: string;
+  name: string;
+  layer: Layer;
+  description: string;
+  prdRef: string;
+  apps: AppManifest[];
+}
+
+const planned = (code: string, name: string, phase: string, description: string): AppManifest => ({
+  code,
+  name,
+  kind: 'planned',
+  phase,
+  description,
+});
+
+const tool = (code: string, name: string, toolPath: string, description: string): AppManifest => ({
+  code,
+  name,
+  kind: 'tool',
+  toolPath,
+  phase: 'M1 已挂载',
+  description,
+});
+
+export const CATALOG: DomainManifest[] = [
+  // ───────────── L4 体验层 ─────────────
+  {
+    code: 'workbench',
+    name: '工作台',
+    layer: 'L4',
+    description: '岗位工作台：按岗位展示 KPI 卡片、待办与常用控制台',
+    prdRef: '第 11 章',
+    apps: [
+      { code: 'home', name: '我的工作台', kind: 'native', route: '/', phase: 'M1', description: '平台首页与建设进度总览', permission: 'platform.workbench.view' },
+      planned('todo-center', '待办中心', 'M5', '审批、补货提醒、广告异常、绩效自评、提成确认，按责任归属自动派发（P11）'),
+    ],
+  },
+
+  // ───────────── L3 经营管理域 ─────────────
+  {
+    code: 'strategy',
+    name: '战略与经营计划',
+    layer: 'L3',
+    description: '战略地图、年度经营计划版本、目标分解到事业部 / 店铺 / 人 / 父 ASIN',
+    prdRef: '7.1',
+    apps: [
+      planned('annual-plan', '年度经营计划', 'M3', '年度目标导入与版本管理（年初版、调整版）'),
+      planned('target-breakdown', '目标分解', 'M5', '公司 → 事业部 → 负责人 → 父 ASIN 按月拆解，按日拆分交接'),
+      planned('strategy-map', '战略地图', '阶段 2', '平衡计分卡四维目标与指标绑定'),
+    ],
+  },
+  {
+    code: 'organization',
+    name: '组织与岗位',
+    layer: 'L3',
+    description: '组织版本、岗位目录、员工任职、责任归属（有效期）',
+    prdRef: '7.2、17.4',
+    apps: [
+      planned('org-versions', '组织版本', 'M2', '部门制 / 职能制组织版本、定时切换与影响预演'),
+      planned('positions', '岗位目录与职责', 'M2', '19 个岗位、职责、任职要求、岗位权限包'),
+      planned('employees', '员工与任职', 'M2', '员工档案、任职历史、薪资参考（字段级权限）'),
+      planned('ownership', '责任归属', 'M2', '店铺 / 父 ASIN / ASIN 的负责人、比例与生效期'),
+    ],
+  },
+  {
+    code: 'performance',
+    name: '绩效管理',
+    layer: 'L3',
+    description: '考核方案、KPI 模板、评分规则、校准、申诉、等级系数',
+    prdRef: '7.3',
+    apps: [
+      planned('kpi-templates', 'KPI 模板', 'M5', '19 个岗位 KPI 模板，指标引用指标中心'),
+      planned('appraisal', '考核与评分', 'M5', '5 种评分规则、等级系数、确认与申诉流程'),
+    ],
+  },
+  {
+    code: 'incentive',
+    name: '提成与激励',
+    layer: 'L3',
+    description: '提成方案配置、业绩归属、月度核算、发放审批与员工明细下钻',
+    prdRef: '7.4、17.1、17.2',
+    apps: [
+      tool('sales-detail-pivot-dashboard', '销售明细透视台 · 月度提成核算', 'sales-detail-pivot-dashboard', '42 列业财明细透视、年度目标对比与提成核算（v3）'),
+      planned('commission-schemes', '提成方案', 'M4', '7 种计提方式、阶梯、门槛、扣减、封顶、团队池，全部后台可调'),
+      planned('attribution-rules', '业绩归属规则', 'M4', '角色字典、按指标 / 生命周期差异化、5 种交接策略'),
+      planned('commission-runs', '提成核算批次', 'M4', '按月顺序核算、计算轨迹、模拟预演、审批与期间锁'),
+    ],
+  },
+  {
+    code: 'review',
+    name: '经营复盘',
+    layer: 'L3',
+    description: '经营驾驶舱、月度复盘包、行动项追踪',
+    prdRef: '7.5',
+    apps: [
+      planned('cockpit', '经营驾驶舱', 'M5', '目标达成、毛利趋势、事业部排名'),
+      planned('monthly-review', '月度复盘包', 'M5', '差异分析与行动项'),
+    ],
+  },
+
+  // ───────────── L2 业务域 ─────────────
+  {
+    code: 'd1-product',
+    name: 'D1 产品与开发',
+    layer: 'L2',
+    description: '机会池、市场尽调、立项评审、开发项目、产品主数据、定价试算',
+    prdRef: 'D1',
+    apps: [
+      tool('market_diligence_scorecard', '市场尽调记分卡台（S1–S6）', 'market_diligence_scorecard', '五维加权评分与一票否决，输出立项判决书'),
+      planned('product-master', '产品主数据', 'M2', 'SPU / SKU / MSKU / ASIN / 父 ASIN 映射'),
+      planned('dev-projects', '开发项目', '阶段 3', '打样、包装、认证检测（玩具 CPC / ASTM F963）'),
+    ],
+  },
+  {
+    code: 'd2-listing',
+    name: 'D2 Listing 与销售',
+    layer: 'L2',
+    description: 'Listing、刊登、调价、促销、订单中心',
+    prdRef: 'D2',
+    apps: [planned('listings', 'Listing 管理', '阶段 3', 'Listing 同步、父子关系、Buy Box、FBA 费差异'), planned('orders', '订单中心', '阶段 3', 'FBA / FBM 订单、退货与订单利润')],
+  },
+  {
+    code: 'd3-traffic',
+    name: 'D3 流量与关键词',
+    layer: 'L2',
+    description: '全局词库、搜索词 / SQP / ABA 接入、结构分析、分组、排名与竞品监控',
+    prdRef: 'D3',
+    apps: [
+      tool('keyword_structure_lab', '关键词结构分析台（M0–M6）', 'keyword_structure_lab', '杜邦归因、贝叶斯收缩与 Wilson 区间'),
+      tool('keywordsgroup', '搜索词分组台', 'keywordsgroup', '词根聚合、语义意图分层、自动打标'),
+    ],
+  },
+  {
+    code: 'd4-ads',
+    name: 'D4 广告',
+    layer: 'L2',
+    description: '广告结构、六分舱规划、三本预算账、出价、否定词、统计熔断器、自动规则',
+    prdRef: 'D4',
+    apps: [
+      tool('toys-keyword-batch-engine', '玩具万级关键词批处理引擎', 'toys-keyword-batch-engine', '六分舱建组、三层否定、跨批次 Diff'),
+      tool('ad_logic_lab', '广告投放逻辑实验台（M0–M7）', 'ad_logic_lab', '护栏、统计检验与七步诊断'),
+      planned('ad-strategy-policy', '广告策略包', '阶段 2', '保守 / 敏捷两套预设，i.i.d. 熔断强制前置'),
+    ],
+  },
+  {
+    code: 'd5-lifecycle',
+    name: 'D5 运营生命周期',
+    layer: 'L2',
+    description: '新品发射（L0–L6）、老品资产（A0–A5）、清仓退市、运营计划',
+    prdRef: 'D5',
+    apps: [
+      tool('launch_control_console', '新品发射控制台（L0–L6）', 'launch_control_console', 'G0–G3 阶段门与三本预算账'),
+      tool('mature_asset_console', '老品资产管理台（A0–A5）', 'mature_asset_console', '生命周期档位与六路警报'),
+    ],
+  },
+  {
+    code: 'd6-planning',
+    name: 'D6 计划与预测',
+    layer: 'L2',
+    description: '月销预测、需求计划、补货建议、采购 / 发货计划、S&OP',
+    prdRef: 'D6',
+    apps: [
+      tool('forecast_workbench', '月销预测台（F0–F6）', 'forecast_workbench', '月度装配、预测与报童安全库存'),
+      planned('replenishment', '补货建议', '阶段 3', '预测误差带驱动的安全库存与补货'),
+    ],
+  },
+  {
+    code: 'd7-procurement',
+    name: 'D7 采购与供应商',
+    layer: 'L2',
+    description: '采购申请、采购单、到货质检、费用分摊、供应商绩效、对账付款',
+    prdRef: 'D7',
+    apps: [planned('purchase-orders', '采购单', '阶段 3', '多 SKU、分批交货、预付 / 尾款、变更单'), planned('suppliers', '供应商管理', '阶段 3', '档案、报价、供应商绩效评分')],
+  },
+  {
+    code: 'd8-inventory',
+    name: 'D8 仓储与库存',
+    layer: 'L2',
+    description: '仓库设置、收货质检、出入库、库存视图、海外仓、库存对账',
+    prdRef: 'D8',
+    apps: [planned('stock', '库存视图', '阶段 3', '即时库存、FBA 可售 / 预留 / 在途、批次流水'), planned('stock-moves', '出入库单据', '阶段 3', '入库、出库、调拨、盘点')],
+  },
+  {
+    code: 'd9-logistics',
+    name: 'D9 物流与关务',
+    layer: 'L2',
+    description: '头程货件、物流渠道、运费试算、轨迹、头程分摊、报关清关',
+    prdRef: 'D9',
+    apps: [planned('shipments', 'FBA 货件与头程', '阶段 3', '货件、装箱、头程分摊（计费重 / 体积 / 数量）')],
+  },
+  {
+    code: 'd10-service',
+    name: 'D10 客服与账户健康',
+    layer: 'L2',
+    description: '账户健康、评价、买家消息、售后 RMA、VOC',
+    prdRef: 'D10',
+    apps: [planned('account-health', '账户健康', '阶段 3', 'ODR、迟发率、政策合规监控')],
+  },
+  {
+    code: 'd11-finance',
+    name: 'D11 财务',
+    layer: 'L2',
+    description: '结算中心、三口径利润报表、成本核算、费用、会计引擎、结账',
+    prdRef: 'D11',
+    apps: [
+      planned('profit-report', '利润报表', 'M3', '结算口径（默认）/ 发货口径，毛利统一口径'),
+      planned('settlement', '结算中心', '阶段 3', 'Settlement / Transaction 逐项解析'),
+    ],
+  },
+  {
+    code: 'd12-bi',
+    name: 'D12 BI 与分析',
+    layer: 'L2',
+    description: '自助分析、透视、订阅报表',
+    prdRef: 'D12',
+    apps: [planned('bi-explore', '自助分析', '阶段 2', '基于指标中心的透视与订阅')],
+  },
+
+  // ───────────── L1 平台底座 ─────────────
+  {
+    code: 'platform',
+    name: '平台底座',
+    layer: 'L1',
+    description: 'eComm Platform（PaaS）：身份权限、应用注册、审计、主数据、指标、集成、配置治理',
+    prdRef: '第 5 章',
+    apps: [
+      { code: 'registry', name: '应用注册表', kind: 'native', route: '/platform/registry', phase: 'M1', description: '所有域与应用的注册清单（P10 应用框架）', permission: 'platform.registry.view' },
+      { code: 'identity', name: '用户与角色', kind: 'native', route: '/platform/identity', phase: 'M1', description: '账号、角色、功能权限（P2）', permission: 'platform.identity.view' },
+      { code: 'audit', name: '审计日志', kind: 'native', route: '/platform/audit', phase: 'M1', description: '登录与敏感操作审计（P12）', permission: 'platform.audit.view' },
+      planned('master-data', '店铺与站点', 'M2', '卖家账号 × 站点 = 店铺，法人与事业部'),
+      planned('import-center', '数据导入与批次台账', 'M3', '42 列销售明细导入、表头容错、FNV-1a 去重、批次管理'),
+      planned('metrics', '指标中心', 'M3', '毛利、回款、ROI、回款率、达成率等统一口径（P9）'),
+      planned('config-governance', '配置治理', 'M4', '配置版本、生效期、模拟预演、审批、期间锁（17.0）'),
+      planned('integrations', '集成中心', '阶段 2', 'SP-API、Ads API、领星接口连接器'),
+    ],
+  },
+];
+
+export interface ResolvedApp extends Required<Omit<AppManifest, 'toolPath'>> {
+  toolPath: string | null;
+  domainCode: string;
+  status: 'available' | 'mounted' | 'planned';
+  sort: number;
+}
+
+/** 补齐默认值：路由、权限、状态。 */
+export function resolveCatalog(catalog: DomainManifest[] = CATALOG): { domains: DomainManifest[]; apps: ResolvedApp[] } {
+  const apps: ResolvedApp[] = [];
+  const seen = new Set<string>();
+  catalog.forEach((d) =>
+    d.apps.forEach((a, i) => {
+      if (seen.has(a.code)) throw new Error(`应用编码重复: ${a.code}`);
+      seen.add(a.code);
+      const route = a.route ?? (a.kind === 'tool' ? `/tools/${a.code}` : `/apps/${a.code}`);
+      const permission = a.permission ?? (a.kind === 'tool' ? 'platform.tools.use' : 'platform.workbench.view');
+      const status = a.kind === 'native' ? 'available' : a.kind === 'tool' ? 'mounted' : 'planned';
+      apps.push({ ...a, route, permission, status, toolPath: a.toolPath ?? null, domainCode: d.code, sort: i });
+    }),
+  );
+  return { domains: catalog, apps };
+}

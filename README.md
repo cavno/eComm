@@ -17,3 +17,7 @@
 ## eComm OS 产品需求
 
 亚马逊经营管理一体化平台（ERP + 战略 · 组织 · 岗位 · 绩效）的需求文档见 [`docs/prd/`](./docs/prd/README.md)，当前有效版本为 [PRD v2.0](./docs/prd/02_eComm_OS_PRD_v2.0.md)。
+
+## eComm OS 平台代码
+
+平台代码位于 [`app/`](./app/README.md)（当前进度：M1 平台骨架，统一入口已挂载上面 9 个工具）。
