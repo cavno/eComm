@@ -1,0 +1,11 @@
+{
+  "_comment": "Demo 父 ASIN 的上架月份（取自 eComm-OS-handoff/04_demo_data/calc_demo.py 的 PARENTS.launch），用于生命周期阶段判定",
+  "launch_month": {
+    "B0TOYT0100": "2024-03",
+    "B0TOYT0200": "2026-01",
+    "B0TOYT0300": "2026-09",
+    "B0LGTL0100": "2023-06",
+    "B0LGTL0200": "2025-12",
+    "B0LGTL0300": "2026-08"
+  }
+}

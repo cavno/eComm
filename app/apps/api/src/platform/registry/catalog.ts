@@ -73,7 +73,7 @@ export const CATALOG: DomainManifest[] = [
     description: '战略地图、年度经营计划版本、目标分解到事业部 / 店铺 / 人 / 父 ASIN',
     prdRef: '7.1',
     apps: [
-      planned('annual-plan', '年度经营计划', 'M3', '年度目标导入与版本管理（年初版、调整版）'),
+      { code: 'annual-plan', name: '年度经营计划', kind: 'native', route: '/planning/targets', phase: 'M3', description: '年度目标版本（年初版、调整版并存），按父 ASIN × 月', permission: 'platform.metrics.view_all' },
       planned('target-breakdown', '目标分解', 'M5', '公司 → 事业部 → 负责人 → 父 ASIN 按月拆解，按日拆分交接'),
       planned('strategy-map', '战略地图', '阶段 2', '平衡计分卡四维目标与指标绑定'),
     ],
@@ -233,7 +233,7 @@ export const CATALOG: DomainManifest[] = [
     description: '结算中心、三口径利润报表、成本核算、费用、会计引擎、结账',
     prdRef: 'D11',
     apps: [
-      planned('profit-report', '利润报表', 'M3', '结算口径（默认）/ 发货口径，毛利统一口径'),
+      { code: 'profit-report', name: '利润报表', kind: 'native', route: '/finance/profit', phase: 'M3', description: '父 ASIN / 事业部的销售额、毛利、回款、ROI（当月与滚动 3 个月），结算口径', permission: 'platform.metrics.view' },
       planned('settlement', '结算中心', '阶段 3', 'Settlement / Transaction 逐项解析'),
     ],
   },
@@ -258,8 +258,8 @@ export const CATALOG: DomainManifest[] = [
       { code: 'identity', name: '用户与角色', kind: 'native', route: '/platform/identity', phase: 'M1', description: '账号、角色、功能权限（P2）', permission: 'platform.identity.view' },
       { code: 'audit', name: '审计日志', kind: 'native', route: '/platform/audit', phase: 'M1', description: '登录与敏感操作审计（P12）', permission: 'platform.audit.view' },
       { code: 'master-data', name: '店铺与站点', kind: 'native', route: '/mdm/shops', phase: 'M2', description: '店铺 × 站点与所属事业部', permission: 'platform.mdm.view' },
-      planned('import-center', '数据导入与批次台账', 'M3', '42 列销售明细导入、表头容错、FNV-1a 去重、批次管理'),
-      planned('metrics', '指标中心', 'M3', '毛利、回款、ROI、回款率、达成率等统一口径（P9）'),
+      { code: 'import-center', name: '数据导入与批次台账', kind: 'native', route: '/platform/ingest', phase: 'M3', description: '42 列销售明细、年度目标；表头容错、FNV-1a 指纹去重、合并 / 覆盖 / 隔离、批次回滚', permission: 'platform.ingest.view' },
+      { code: 'metrics', name: '指标中心', kind: 'native', route: '/platform/metrics', phase: 'M3', description: '指标注册（公式、口径参数、方向、护栏、Owner）与看板，含滚动 3 个月口径（P9）', permission: 'platform.metrics.view' },
       planned('config-governance', '配置治理', 'M4', '配置版本、生效期、模拟预演、审批、期间锁（17.0）'),
       planned('integrations', '集成中心', '阶段 2', 'SP-API、Ads API、领星接口连接器'),
     ],

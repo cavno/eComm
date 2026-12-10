@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { Pool, PoolClient } from 'pg';
+import { commit, prepare } from '../platform/ingest/engine';
+import { Importer } from '../platform/ingest/importer';
+import { salesImporter } from '../l2/sales/sales.importer';
+import { targetsImporter } from '../l3/planning/targets.importer';
 import { readCsv } from './csv';
 
 /**
@@ -11,7 +15,14 @@ import { readCsv } from './csv';
 export interface SeedPaths {
   orgSeed: string; // app/seed/org_v1.json
   demoDir: string; // eComm-OS-handoff/04_demo_data
+  /** app/seed/demo_products.json（默认与 orgSeed 同目录） */
+  products?: string;
 }
+
+const PARAMS_FILE = '09_提成方案参数（DEMO）.json';
+export const DEMO_SALES_FILE = '04_销售明细_2026-09至2026-11.csv';
+export const DEMO_TARGET_FILE = '05_年度目标规划_2026（Demo 版本 V1）.csv';
+export const DEMO_TARGET_VERSION = '2026 Demo 版本 V1';
 
 interface Anchor {
   type: 'process' | 'metric' | 'qualitative';
@@ -47,6 +58,7 @@ export async function seedDemo(pool: Pool, paths: SeedPaths, log: (m: string) =>
     const exists = await client.query(`SELECT 1 FROM platform_org.org_versions WHERE code = $1`, [seed.version.code]);
     if (exists.rowCount) {
       log(`[seed] 组织版本 ${seed.version.code} 已存在，跳过`);
+      await seedM3(client, paths, log);
       return false;
     }
     await client.query('BEGIN');
@@ -55,6 +67,7 @@ export async function seedDemo(pool: Pool, paths: SeedPaths, log: (m: string) =>
     await seedProducts(client, seed, join(paths.demoDir, '04_销售明细_2026-09至2026-11.csv'));
     await seedOwnership(client, employees, join(paths.demoDir, '02_责任归属.csv'));
     await client.query('COMMIT');
+    await seedM3(client, paths, log);
     log(`[seed] 已导入组织版本 ${seed.version.code}、${seed.positions.length} 个岗位、${employees.size} 名员工`);
     return true;
   } catch (e) {
@@ -151,5 +164,55 @@ async function seedOwnership(c: PoolClient, employees: Map<string, string>, file
        VALUES ('parent_asin', $1, $2, $3, $4, $5, $6, 'Demo 导入')`,
       [r['父ASIN'], r['归属角色'], emp, Number(r['比例']), r['生效起'], r['生效止'] || null],
     );
+  }
+}
+
+/** M3：父 ASIN 上架月份、默认业绩归属规则集（取自 09 号参数的 attribution 部分）。幂等。 */
+async function seedM3(c: PoolClient, paths: SeedPaths, log: (m: string) => void) {
+  const products = JSON.parse(readFileSync(paths.products ?? join(paths.orgSeed, '..', 'demo_products.json'), 'utf8')) as {
+    launch_month: Record<string, string>;
+  };
+  for (const [asin, ym] of Object.entries(products.launch_month)) {
+    await c.query(`UPDATE platform_mdm.parent_asins SET launch_month = $2 WHERE asin = $1 AND launch_month IS NULL`, [asin, ym]);
+  }
+  const params = JSON.parse(readFileSync(join(paths.demoDir, PARAMS_FILE), 'utf8')) as { attribution: unknown };
+  const r = await c.query(
+    `INSERT INTO l3_attribution.rule_sets(code, name, params, is_default, source)
+     SELECT 'DEMO-ATTR-01', 'Demo 业绩分配规则', $1, NOT EXISTS (SELECT 1 FROM l3_attribution.rule_sets WHERE is_default), $2
+     ON CONFLICT (code) DO NOTHING`,
+    [JSON.stringify(params.attribution), `04_demo_data/${PARAMS_FILE}`],
+  );
+  if (r.rowCount) log('[seed] 已登记业绩归属规则集 DEMO-ATTR-01');
+}
+
+/** 通过导入中心的同一套引擎导入 Demo 04 销售明细与 05 年度目标（同一文件已导入则跳过）。 */
+export async function importDemoFacts(pool: Pool, demoDir: string, log: (m: string) => void = console.log) {
+  const jobs: [Importer, string, string][] = [
+    [salesImporter, DEMO_SALES_FILE, ''],
+    [targetsImporter, DEMO_TARGET_FILE, DEMO_TARGET_VERSION],
+  ];
+  for (const [importer, file, label] of jobs) {
+    const content = readFileSync(join(demoDir, file));
+    const p = await prepare(importer, { fileName: basename(file), content, label });
+    const client = await pool.connect();
+    try {
+      const dup = await client.query(`SELECT id FROM platform_ingest.batches WHERE importer = $1 AND file_sha256 = $2 AND status = 'active'`, [
+        importer.code,
+        p.sha256,
+      ]);
+      if (dup.rowCount) {
+        log(`[seed] ${file} 已导入（批次 #${dup.rows[0].id}），跳过`);
+        continue;
+      }
+      await client.query('BEGIN');
+      const out = await commit(client, importer, p, { fileName: basename(file), mode: 'merge', userId: null });
+      await client.query('COMMIT');
+      log(`[seed] 已导入 ${file}：批次 #${out.batchId}，${out.stats.inserted} 行`);
+    } catch (e) {
+      await client.query('ROLLBACK');
+      throw e;
+    } finally {
+      client.release();
+    }
   }
 }

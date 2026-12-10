@@ -161,6 +161,17 @@ export class OrgService {
     return e ?? null;
   }
 
+  /** 在指定组织单元（当前任职）中的员工 id。 */
+  async employeeIdsInUnits(units: string[]): Promise<Set<string>> {
+    if (!units.length) return new Set();
+    const rows = await this.db.query<{ id: string }>(
+      `SELECT DISTINCT employee_id AS id FROM platform_org.assignments
+        WHERE unit_code = ANY($1) AND valid_from <= current_date AND (valid_to IS NULL OR valid_to >= current_date)`,
+      [units],
+    );
+    return new Set(rows.map((r) => r.id));
+  }
+
   /** 当前登录用户对应的员工及其有效任职（供数据范围计算）。 */
   async contextForUser(userId: string): Promise<EmployeeContext | null> {
     const [e] = await this.db.query<{ id: string; empNo: string; name: string }>(

@@ -67,3 +67,20 @@ select { padding: 4px 8px; }
 .anchor.process { background: #e0f2fe; color: #075985; } .anchor.metric { background: #dcfce7; color: #166534; } .anchor.qualitative { background: #f3f4f6; color: #4b5563; }
 td.raci { text-align: center; font-weight: 600; }
 .form-row { display: flex; gap: 6px; flex-wrap: wrap; } .form-row input, .form-row select { padding: 4px 6px; width: 110px; }
+/* M3 导入中心 · 指标中心 */
+.ingest-form { position: static; margin-bottom: 12px; }
+.form-row.wide { align-items: flex-end; gap: 12px; }
+.form-row.wide label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; }
+.form-row.wide input, .form-row.wide select { width: 180px; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.small { font-size: 12px; }
+.issues { margin: 4px 0 8px; padding-left: 20px; }
+.scroll-x { overflow-x: auto; }
+table.compact th, table.compact td { padding: 4px 6px; font-size: 12px; white-space: nowrap; }
+tr.dim td { color: var(--muted); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.warn { color: #b45309; font-weight: 600; }
+.filters { margin-left: auto; display: flex; gap: 6px; align-items: center; color: var(--muted); }
+code.params { white-space: pre-wrap; word-break: break-all; }
+table.ledger th { white-space: nowrap; }

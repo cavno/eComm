@@ -8,6 +8,11 @@ import { RegistryModule } from './platform/registry/registry.module';
 import { ToolsModule } from './platform/tools/tools.module';
 import { OrgModule } from './platform/org/org.module';
 import { MdmModule } from './platform/mdm/mdm.module';
+import { IngestModule } from './platform/ingest/ingest.module';
+import { MetricsModule } from './platform/metrics/metrics.module';
+import { SalesModule } from './l2/sales/sales.module';
+import { PlanningModule } from './l3/planning/planning.module';
+import { AttributionModule } from './l3/attribution/attribution.module';
 
 /**
  * 模块化单体根模块。L1 平台模块在此装配；后续 L2 业务域、L3 经营管理域
@@ -19,7 +24,20 @@ export class AppModule {
     return {
       module: AppModule,
       global: true,
-      imports: [DbModule, AuditModule, IdentityModule, RegistryModule, ToolsModule, OrgModule, MdmModule],
+      imports: [
+        DbModule,
+        AuditModule,
+        IdentityModule,
+        RegistryModule,
+        ToolsModule,
+        OrgModule,
+        MdmModule,
+        IngestModule,
+        MetricsModule,
+        SalesModule,
+        PlanningModule,
+        AttributionModule,
+      ],
       controllers: [HealthController],
       providers: [{ provide: APP_CONFIG, useValue: config }],
       exports: [APP_CONFIG],

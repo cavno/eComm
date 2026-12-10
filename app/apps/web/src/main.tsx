@@ -15,6 +15,9 @@ import { Positions } from './pages/Positions';
 import { Employees } from './pages/Employees';
 import { Products } from './pages/Products';
 import { Shops } from './pages/Shops';
+import { Ingest } from './pages/Ingest';
+import { Metrics } from './pages/Metrics';
+import { Targets } from './pages/Targets';
 import './styles.css';
 
 function App() {
@@ -35,6 +38,10 @@ function App() {
         <Route path="org/employees" element={<Employees />} />
         <Route path="mdm/products" element={<Products />} />
         <Route path="mdm/shops" element={<Shops />} />
+        <Route path="platform/ingest" element={<Ingest />} />
+        <Route path="platform/metrics" element={<Metrics />} />
+        <Route path="planning/targets" element={<Targets />} />
+        <Route path="finance/profit" element={<Metrics key="profit" initialTab="parents" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
