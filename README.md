@@ -13,3 +13,7 @@
 | [`ad_logic_lab/`](./ad_logic_lab/index.html) | 广告投放逻辑实验台 · Ad Logic Lab | `/working/amazon/ad_logic_lab/` |
 | [`sales-detail-pivot-dashboard/`](./sales-detail-pivot-dashboard/index.html) | 销售明细透视台 · 月度提成核算 | `/working/amazon/sales-detail-pivot-dashboard/` |
 | [`toys-keyword-batch-engine/`](./toys-keyword-batch-engine/index.html) | 亚马逊美国站玩具类目 · 万级关键词广告策略批处理引擎 | `/working/amazon/toys-keyword-batch-engine/` |
+
+## eComm OS 产品需求
+
+亚马逊经营管理一体化平台（ERP + 战略 · 组织 · 岗位 · 绩效）的需求文档见 [`docs/prd/`](./docs/prd/README.md)，当前有效版本为 [PRD v2.0](./docs/prd/02_eComm_OS_PRD_v2.0.md)。
