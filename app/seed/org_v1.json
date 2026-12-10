@@ -104,7 +104,8 @@
    "data_scope": "dept",
    "roles": [
     "employee",
-    "ops_manager"
+    "ops_manager",
+    "config_approver"
    ],
    "duties": [
     {
