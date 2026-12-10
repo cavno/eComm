@@ -13,6 +13,7 @@ import { IngestModule } from './platform/ingest/ingest.module';
 import { MetricsModule } from './platform/metrics/metrics.module';
 import { SalesModule } from './l2/sales/sales.module';
 import { PlanningModule } from './l3/planning/planning.module';
+import { StrategyModule } from './l3/strategy/strategy.module';
 import { AttributionModule } from './l3/attribution/attribution.module';
 import { PerformanceModule } from './l3/performance/performance.module';
 import { IncentiveModule } from './l3/incentive/incentive.module';
@@ -40,6 +41,7 @@ export class AppModule {
         MetricsModule,
         SalesModule,
         PlanningModule,
+        StrategyModule,
         AttributionModule,
         PerformanceModule,
         IncentiveModule,

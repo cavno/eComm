@@ -1,0 +1,44 @@
+{
+  "_comment": "Demo 战略意图、资源额度与初始组合角色（PRD v2.0 §4.2–4.4）。金额为虚构 Demo 数据。初始角色与上架月份、9–11 月表现一致，且保持 10 号金标准不变（新品分成适用 发射 / 增长）。",
+  "source": "app/seed/strategy_v1.json",
+  "intent": {
+    "code": "STRAT-2026",
+    "name": "2026 年度战略意图（年初版）",
+    "params": {
+      "year": 2026,
+      "themes": ["灯具做透节日装饰场景", "玩具守住 Q4 份额", "库存周转 ≥ 8 次"],
+      "bounds": { "min_net_profit": 1200000, "max_inventory_capital": 3600000, "max_ad_ratio": 0.12 },
+      "postures": { "玩具": "防守 + 选择性进攻", "灯具": "进攻" },
+      "risks": ["认证合规零容忍", "账户健康红线（一票否决）"],
+      "hypotheses": [
+        { "code": "H1", "statement": "灯具节日场景需求进入旺季：11 月灯具销售额较 9 月增长 ≥ 20%", "metric": "category_sales_growth", "category": "灯具", "op": ">=", "value": 0.2 },
+        { "code": "H2", "statement": "玩具守份额不靠砸广告：玩具广告占比 ≤ 12%", "metric": "category_ad_ratio", "category": "玩具", "op": "<=", "value": 0.12 }
+      ],
+      "role_policies": {
+        "探索": { "sales": 0, "gross": 0, "ad": 0, "note": "低成本验证，不设销售目标" },
+        "发射": { "sales": 1, "gross": 1, "ad": 1.2, "note": "按阶段门花钱买信息、评论、排名" },
+        "增长": { "sales": 1.15, "gross": 1.05, "ad": 1.3, "note": "抢份额，广告预算上浮" },
+        "现金牛": { "sales": 1, "gross": 1, "ad": 1, "note": "稳毛利、稳周转" },
+        "防御": { "sales": 1, "gross": 0.95, "ad": 1.1, "note": "守份额、控损失" },
+        "收割": { "sales": 0.8, "gross": 0.9, "ad": 0.3, "note": "回笼现金，只留收割账" },
+        "退出": { "sales": 0.5, "gross": 0, "ad": 0, "note": "清理库存，不考毛利" }
+      }
+    }
+  },
+  "quota": {
+    "code": "QUOTA-2026",
+    "name": "2026 资源额度",
+    "params": {
+      "inventory": {
+        "ORG-OPS-BU1": { "total": 1800000, "parents": { "B0TOYT0100": 800000, "B0TOYT0200": 600000, "B0TOYT0300": 300000 } },
+        "ORG-OPS-BU2": { "total": 1700000, "parents": { "B0LGTL0100": 700000, "B0LGTL0200": 500000, "B0LGTL0300": 400000 } }
+      },
+      "ad_budget": { "B0TOYT0100": 55000, "B0TOYT0200": 50000, "B0TOYT0300": 35000, "B0LGTL0100": 48000, "B0LGTL0200": 42000, "B0LGTL0300": 40000 },
+      "dev_slots": { "ORG-OPS-BU1": 2, "ORG-OPS-BU2": 2 }
+    }
+  },
+  "roles": {
+    "effective_from": "2026-01",
+    "by_parent": { "B0TOYT0100": "现金牛", "B0TOYT0200": "增长", "B0TOYT0300": "发射", "B0LGTL0100": "现金牛", "B0LGTL0200": "增长", "B0LGTL0300": "发射" }
+  }
+}

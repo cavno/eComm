@@ -3,6 +3,8 @@ import { TEMPLATE_ORDER, TEMPLATES } from './engine';
 export const COMMISSION_SCHEME = 'commission_scheme';
 export const INCENTIVE_SETTINGS = 'incentive_settings';
 
+import { isRole, ROLES } from '../strategy/strategy.config';
+
 type P = Record<string, unknown>;
 const isNum = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
 const isRate = (v: unknown) => isNum(v) && (v as number) >= 0 && (v as number) <= 1;
@@ -60,6 +62,8 @@ export function validateScheme(p: P): string[] {
       need(errors, p, ['rate', 'gate_min_margin', 'payout_current_share_component'], isRate, '0–1 之间的比例');
       need(errors, p, ['cap'], isNum, '数值');
       if (typeof p.events !== 'object' || !p.events || Object.values(p.events).some((v) => !isNum(v))) errors.push('events 应为 {事件名: 奖励金额}');
+      if (p.apply_roles != null && (!Array.isArray(p.apply_roles) || (p.apply_roles as unknown[]).some((r) => !isRole(r))))
+        errors.push(`apply_roles 应为组合角色列表（${ROLES.join('、')}）`);
       break;
     case 'plan_matrix': {
       need(errors, p, ['base'], isNum, '数值');
