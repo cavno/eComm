@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger, OnModuleInit, UnauthorizedException } from '@nestjs/common';
+import { ConflictException, Inject, Injectable, Logger, OnModuleInit, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { DbService } from '../db/db.service';
 import { APP_CONFIG, AppConfig } from '../../config';
@@ -39,14 +39,16 @@ export class IdentityService implements OnModuleInit {
     );
     const u = rows[0];
     if (!u || u.status !== 'active') return null;
-    const roles = await this.db.query<{ role_code: string }>(`SELECT role_code FROM platform_identity.user_roles WHERE user_id = $1 ORDER BY role_code`, [
-      u.id,
-    ]);
-    const perms = await this.db.query<{ permission_code: string }>(
-      `SELECT DISTINCT rp.permission_code FROM platform_identity.role_permissions rp
-         JOIN platform_identity.user_roles ur ON ur.role_code = rp.role_code
-        WHERE ur.user_id = $1 ORDER BY 1`,
+    // 角色 = 直接授予的角色 ∪ 当前任职岗位的权限包（组织模块公开视图 v_user_position_roles）
+    const roles = await this.db.query<{ role_code: string }>(
+      `SELECT role_code FROM platform_identity.user_roles WHERE user_id = $1
+        UNION SELECT role_code FROM platform_org.v_user_position_roles WHERE user_id = $1
+        ORDER BY 1`,
       [u.id],
+    );
+    const perms = await this.db.query<{ permission_code: string }>(
+      `SELECT DISTINCT permission_code FROM platform_identity.role_permissions WHERE role_code = ANY($1) ORDER BY 1`,
+      [roles.map((r) => r.role_code)],
     );
     return {
       id: u.id,
@@ -81,6 +83,17 @@ export class IdentityService implements OnModuleInit {
     } catch {
       return null;
     }
+  }
+
+  /** 公开接口：为员工开通账号（组织模块调用）。 */
+  async createUser(username: string, displayName: string, password: string): Promise<string> {
+    const exists = await this.db.query(`SELECT 1 FROM platform_identity.users WHERE username = $1`, [username]);
+    if (exists.length) throw new ConflictException(`用户名已存在：${username}`);
+    const rows = await this.db.query<{ id: string }>(
+      `INSERT INTO platform_identity.users(username, display_name, password_hash) VALUES ($1, $2, $3) RETURNING id`,
+      [username, displayName, await hashPassword(password)],
+    );
+    return rows[0].id;
   }
 
   async listUsers() {

@@ -85,10 +85,11 @@ export const CATALOG: DomainManifest[] = [
     description: '组织版本、岗位目录、员工任职、责任归属（有效期）',
     prdRef: '7.2、17.4',
     apps: [
-      planned('org-versions', '组织版本', 'M2', '部门制 / 职能制组织版本、定时切换与影响预演'),
-      planned('positions', '岗位目录与职责', 'M2', '19 个岗位、职责、任职要求、岗位权限包'),
-      planned('employees', '员工与任职', 'M2', '员工档案、任职历史、薪资参考（字段级权限）'),
-      planned('ownership', '责任归属', 'M2', '店铺 / 父 ASIN / ASIN 的负责人、比例与生效期'),
+      { code: 'org-structure', name: '组织架构', kind: 'native', route: '/org/structure', phase: 'M2', description: '组织版本（部门制 / 职能制）与组织单元、编制与在岗', permission: 'platform.org.view' },
+      { code: 'positions', name: '岗位与职责', kind: 'native', route: '/org/positions', phase: 'M2', description: '岗位、职责落点、职责覆盖矩阵与自动生成的 RACI', permission: 'platform.org.view' },
+      { code: 'employees', name: '员工与任职', kind: 'native', route: '/org/employees', phase: 'M2', description: '员工、当前任职、账号开通；薪资为字段级权限', permission: 'platform.org.view' },
+      { code: 'ownership', name: '产品与责任归属', kind: 'native', route: '/mdm/products', phase: 'M2', description: '父 ASIN 的负责人、比例、生效期与交接（按数据范围可见）', permission: 'platform.mdm.view' },
+      planned('org-switch', '组织切换预演', '阶段 2', '部门制 → 职能制切换的权限、方案、审批流影响预演'),
     ],
   },
   {
@@ -136,7 +137,7 @@ export const CATALOG: DomainManifest[] = [
     prdRef: 'D1',
     apps: [
       tool('market_diligence_scorecard', '市场尽调记分卡台（S1–S6）', 'market_diligence_scorecard', '五维加权评分与一票否决，输出立项判决书'),
-      planned('product-master', '产品主数据', 'M2', 'SPU / SKU / MSKU / ASIN / 父 ASIN 映射'),
+      planned('product-master', '产品主数据治理', '阶段 2', 'SPU / SKU 映射、父 ASIN 缺失治理、认证档案（M2 已有父 ASIN 与 Listing 镜像）'),
       planned('dev-projects', '开发项目', '阶段 3', '打样、包装、认证检测（玩具 CPC / ASTM F963）'),
     ],
   },
@@ -256,7 +257,7 @@ export const CATALOG: DomainManifest[] = [
       { code: 'registry', name: '应用注册表', kind: 'native', route: '/platform/registry', phase: 'M1', description: '所有域与应用的注册清单（P10 应用框架）', permission: 'platform.registry.view' },
       { code: 'identity', name: '用户与角色', kind: 'native', route: '/platform/identity', phase: 'M1', description: '账号、角色、功能权限（P2）', permission: 'platform.identity.view' },
       { code: 'audit', name: '审计日志', kind: 'native', route: '/platform/audit', phase: 'M1', description: '登录与敏感操作审计（P12）', permission: 'platform.audit.view' },
-      planned('master-data', '店铺与站点', 'M2', '卖家账号 × 站点 = 店铺，法人与事业部'),
+      { code: 'master-data', name: '店铺与站点', kind: 'native', route: '/mdm/shops', phase: 'M2', description: '店铺 × 站点与所属事业部', permission: 'platform.mdm.view' },
       planned('import-center', '数据导入与批次台账', 'M3', '42 列销售明细导入、表头容错、FNV-1a 去重、批次管理'),
       planned('metrics', '指标中心', 'M3', '毛利、回款、ROI、回款率、达成率等统一口径（P9）'),
       planned('config-governance', '配置治理', 'M4', '配置版本、生效期、模拟预演、审批、期间锁（17.0）'),

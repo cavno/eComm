@@ -1,0 +1,155 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { Pool, PoolClient } from 'pg';
+import { readCsv } from './csv';
+
+/**
+ * M2 种子数据：组织版本 V1（配置基线 V1.1 第 1 节）、19 个岗位与职责落点（PRD v2.0 第 5.3 节）、
+ * Demo 员工与任职（04_demo_data/01）、责任归属（02）、店铺 / 父 ASIN / Listing（取自 04 销售明细）。
+ * 幂等：组织版本 ORG-V1 已存在时跳过。
+ */
+export interface SeedPaths {
+  orgSeed: string; // app/seed/org_v1.json
+  demoDir: string; // eComm-OS-handoff/04_demo_data
+}
+
+interface Anchor {
+  type: 'process' | 'metric' | 'qualitative';
+  ref: string | null;
+  name: string;
+  freq?: string;
+}
+interface OrgSeed {
+  version: { code: string; name: string; mode: string; effective_from: string; source: string };
+  units: { code: string; name: string; parent: string | null; type: string; headcount: number }[];
+  positions: {
+    code: string;
+    name: string;
+    unit: string;
+    family: string;
+    grade: string;
+    headcount: number;
+    incentive: string;
+    data_scope: string;
+    roles: string[];
+    duties: { seq: number; text: string; source: string; anchors: Anchor[] }[];
+  }[];
+  employee_position_map: Record<string, string>;
+  employee_dept_map: Record<string, string>;
+}
+
+const RACI_RE = /[（(]([RACI])[）)]/;
+
+export async function seedDemo(pool: Pool, paths: SeedPaths, log: (m: string) => void = console.log): Promise<boolean> {
+  const seed = JSON.parse(readFileSync(paths.orgSeed, 'utf8')) as OrgSeed;
+  const client = await pool.connect();
+  try {
+    const exists = await client.query(`SELECT 1 FROM platform_org.org_versions WHERE code = $1`, [seed.version.code]);
+    if (exists.rowCount) {
+      log(`[seed] 组织版本 ${seed.version.code} 已存在，跳过`);
+      return false;
+    }
+    await client.query('BEGIN');
+    await seedOrg(client, seed);
+    const employees = await seedEmployees(client, seed, join(paths.demoDir, '01_员工与任职（含薪资参考）.csv'));
+    await seedProducts(client, seed, join(paths.demoDir, '04_销售明细_2026-09至2026-11.csv'));
+    await seedOwnership(client, employees, join(paths.demoDir, '02_责任归属.csv'));
+    await client.query('COMMIT');
+    log(`[seed] 已导入组织版本 ${seed.version.code}、${seed.positions.length} 个岗位、${employees.size} 名员工`);
+    return true;
+  } catch (e) {
+    await client.query('ROLLBACK');
+    throw e;
+  } finally {
+    client.release();
+  }
+}
+
+async function seedOrg(c: PoolClient, seed: OrgSeed) {
+  const v = seed.version;
+  await c.query(`INSERT INTO platform_org.org_versions(code, name, mode, status, effective_from, source) VALUES ($1,$2,$3,'active',$4,$5)`, [
+    v.code,
+    v.name,
+    v.mode,
+    v.effective_from,
+    v.source,
+  ]);
+  for (const [i, u] of seed.units.entries()) {
+    await c.query(
+      `INSERT INTO platform_org.org_units(version_code, code, name, parent_code, unit_type, headcount, sort) VALUES ($1,$2,$3,$4,$5,$6,$7)`,
+      [v.code, u.code, u.name, u.parent, u.type, u.headcount, i],
+    );
+  }
+  for (const p of seed.positions) {
+    await c.query(
+      `INSERT INTO platform_org.positions(code, name, family, grade, default_unit, headcount, incentive_code, data_scope) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
+      [p.code, p.name, p.family, p.grade, p.unit, p.headcount, p.incentive, p.data_scope],
+    );
+    for (const r of p.roles) await c.query(`INSERT INTO platform_org.position_roles(position_code, role_code) VALUES ($1,$2)`, [p.code, r]);
+    for (const d of p.duties) {
+      const { rows } = await c.query<{ id: string }>(
+        `INSERT INTO platform_org.duties(position_code, seq, text, source) VALUES ($1,$2,$3,$4) RETURNING id`,
+        [p.code, d.seq, d.text, d.source],
+      );
+      for (const a of d.anchors) {
+        await c.query(
+          `INSERT INTO platform_org.duty_anchors(duty_id, anchor_type, ref_code, name, raci, frequency) VALUES ($1,$2,$3,$4,$5,$6)`,
+          [rows[0].id, a.type, a.ref, a.name, a.type === 'process' ? (RACI_RE.exec(a.name)?.[1] ?? 'R') : null, a.freq ?? null],
+        );
+      }
+    }
+  }
+}
+
+async function seedEmployees(c: PoolClient, seed: OrgSeed, file: string): Promise<Map<string, string>> {
+  const ids = new Map<string, string>();
+  for (const r of readCsv(file)) {
+    const position = seed.employee_position_map[r['岗位']];
+    const unit = seed.employee_dept_map[r['部门']];
+    if (!position || !unit) throw new Error(`无法映射员工 ${r['工号']} 的岗位或部门：${r['岗位']} / ${r['部门']}`);
+    const { rows } = await c.query<{ id: string }>(`INSERT INTO platform_org.employees(emp_no, name) VALUES ($1,$2) RETURNING id`, [r['工号'], r['姓名']]);
+    ids.set(r['工号'], rows[0].id);
+    await c.query(
+      `INSERT INTO platform_org.assignments(employee_id, position_code, unit_code, grade, is_primary, valid_from) VALUES ($1,$2,$3,$4,true,$5)`,
+      [rows[0].id, position, unit, r['职级'], seed.version.effective_from],
+    );
+    const salary = r['月薪（元）'];
+    if (salary) await c.query(`INSERT INTO platform_org.employee_comp(employee_id, monthly_salary) VALUES ($1,$2)`, [rows[0].id, Number(salary)]);
+  }
+  return ids;
+}
+
+async function seedProducts(c: PoolClient, seed: OrgSeed, file: string) {
+  const buUnit: Record<string, string> = { 事业部一: 'ORG-OPS-BU1', 事业部二: 'ORG-OPS-BU2' };
+  const marketplace: Record<string, string> = { 美国: 'US', 加拿大: 'CA', 英国: 'UK', 德国: 'DE', 日本: 'JP' };
+  const rows = readCsv(file);
+  for (const r of rows) {
+    const unit = buUnit[r['部门']] ?? null;
+    await c.query(`INSERT INTO platform_mdm.shops(code, name, marketplace, bu_unit, source) VALUES ($1,$1,$2,$3,'demo') ON CONFLICT DO NOTHING`, [
+      r['店铺'],
+      marketplace[r['国家']] ?? r['国家'],
+      unit,
+    ]);
+    await c.query(
+      `INSERT INTO platform_mdm.parent_asins(asin, name, category, shop_code, bu_unit, source) VALUES ($1,$2,$3,$4,$5,'demo') ON CONFLICT DO NOTHING`,
+      [r['父ASIN'], r['父品名汇总'], r['分类'], r['店铺'], unit],
+    );
+    await c.query(
+      `INSERT INTO platform_mdm.listings(msku, shop_code, asin, parent_asin, sku, name) VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING`,
+      [r['MSKU'], r['店铺'], r['ASIN'], r['父ASIN'], r['SKU'], r['品名']],
+    );
+  }
+  void seed;
+}
+
+async function seedOwnership(c: PoolClient, employees: Map<string, string>, file: string) {
+  for (const r of readCsv(file)) {
+    const emp = employees.get(r['工号']);
+    if (!emp) throw new Error(`责任归属中的员工不存在：${r['工号']}`);
+    await c.query(
+      `INSERT INTO platform_mdm.ownerships(object_type, object_id, role_code, employee_id, ratio, valid_from, valid_to, reason)
+       VALUES ('parent_asin', $1, $2, $3, $4, $5, $6, 'Demo 导入')`,
+      [r['父ASIN'], r['归属角色'], emp, Number(r['比例']), r['生效起'], r['生效止'] || null],
+    );
+  }
+}
