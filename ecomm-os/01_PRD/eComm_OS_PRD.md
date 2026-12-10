@@ -1,6 +1,6 @@
 # eComm OS · 亚马逊经营管理一体化平台 产品需求方案（PRD v1.0）
 
-> **v1.0 更新（2026-12-10）**：已确认提成规则、业绩归属、核算口径、组织模式四项全部做成后台可配置，详细设计见 [第 17 章](#17-已确认需求四大可配置引擎详细设计)。首批配置数据（组织版本 V1、岗位考核模板、提成与业绩分配 Demo、广告策略预设、Demo 核验数据）见 [配置基线 V1.1](../02_config/eComm_OS_Config_Baseline_V1.1.md)。主营品类：玩具、灯具。
+> **v1.0 更新（2026-12-10）**：已确认提成规则、业绩归属、核算口径、组织模式四项全部做成后台可配置，详细设计见 [第 17 章](#17-已确认需求四大可配置引擎详细设计)。首批配置数据（组织版本 V1、岗位考核模板、提成与业绩分配 Demo、广告策略预设、Demo 核验数据）见 [配置基线 V1.1](file:///C:/Users/chowm/.gemini/antigravity/brain/3d5c7e43-ff43-4f54-a64b-3d1bc12f2649/eComm_OS_Config_Baseline_V1.md)。主营品类：玩具、灯具。
 
 > **定位一句话**：把领星级别的亚马逊业务 ERP、Oracle EBS / NetSuite 级别的企业管理底座、以及您在 `cavno/Working`、`cavno/eComm` 中沉淀的运营方法论工具，统一到**一个平台底座（PaaS）+ 多个可独立演进的业务域应用 + 一条“战略 → 组织 → 岗位 → 指标 → 绩效 → 激励 → 复盘”的管理主线**之上。
 >
@@ -1207,7 +1207,7 @@ flowchart LR
 |---|---|---|---|
 | D1 | **与领星的关系** | A. 全面自研替代；B. 长期并行（领星做执行、eComm 做管理）；C. 先并行后替代 | **C**：先用 5 个月做出领星做不到的管理价值，再按 ROI 替换 |
 | D2 | **自用 or 未来对外 SaaS** | 决定是否从第一天做多租户、计费、应用市场 | 若有对外可能，第一天保留租户 ID 与行级安全，其余后置 |
-| D3 | **广告规则口径冲突如何统一**（✅ 已确认：默认保守模式，备选敏捷模式；两套参数与切换规则见[配置基线 V1.1](../02_config/eComm_OS_Config_Baseline_V1.1.md) 第 4 节） | 广告实验台主张 `n ≥ 100` 点击、30 天观察、±30% 调幅、`3/n` 零单判断；关键词结构台用 DerSimonian-Laird 收缩 CVR + Wilson 区间、成熟门槛 30 点击；批处理引擎用 `clicks/40` 经验阻尼、5 单升精准、0.45–1.35 倍调幅 + 季节乘数 | 建议做成 `AdStrategyPolicy` 两套预设：**保守模式**（新品、高客单、低频词）与**敏捷模式**（成熟品、万级长尾、旺季），i.i.d. 熔断器在两种模式下都强制前置；由您确定各品类默认模式 |
+| D3 | **广告规则口径冲突如何统一**（✅ 已确认：默认保守模式，备选敏捷模式；两套参数与切换规则见[配置基线 V1](file:///C:/Users/chowm/.gemini/antigravity/brain/3d5c7e43-ff43-4f54-a64b-3d1bc12f2649/eComm_OS_Config_Baseline_V1.md) 第 4 节） | 广告实验台主张 `n ≥ 100` 点击、30 天观察、±30% 调幅、`3/n` 零单判断；关键词结构台用 DerSimonian-Laird 收缩 CVR + Wilson 区间、成熟门槛 30 点击；批处理引擎用 `clicks/40` 经验阻尼、5 单升精准、0.45–1.35 倍调幅 + 季节乘数 | 建议做成 `AdStrategyPolicy` 两套预设：**保守模式**（新品、高客单、低频词）与**敏捷模式**（成熟品、万级长尾、旺季），i.i.d. 熔断器在两种模式下都强制前置；由您确定各品类默认模式 |
 | D4 | **提成方案** | 计提基数、阶梯形式、扣减项、团队池、新老品差异 | ✅ **已确认**：计提方式、阶梯、扣项、分配全部为后台可调参数，不写死（17.0、17.1）。待办：已提供 8 套 Demo 方案与金标准核验数据（配置基线 V1.1 第 3、6 节），正式参数上线前校准 |
 | D5 | **业绩归属规则** | 主副运营、广告、开发人如何分成 | ✅ **已确认**：业绩归属与分配规则全部可配置，含角色字典、按指标 / 生命周期差异化、时间衰减、交接策略（17.2） |
 | D6 | **利润口径** | 结算口径还是发货口径 | ✅ **已确认**：默认结算口径，可选发货口径；可在全局、方案、单次核算三级选择，计提台账防止切换口径时重复计提（17.3） |
@@ -1660,6 +1660,6 @@ flowchart TB
 
 - 领星 ERP 帮助中心：https://www.lingxing.com/help/article/Homeone（本次梳理 696 篇已发布文章，其中帮助文档 22 个一级模块 662 篇）
 - GitHub：`cavno/Working`（Amazon_Tools 12 个工具）、`cavno/eComm`（9 个工具）
-- 工具源码深度分析报告（14 个工具逐一的字段、公式、阈值、实体与局限）：[amazon_tools_analysis.md](../03_research/amazon_tools_analysis.md)
-- 配置基线 V1.1（组织岗位、考核模板、提成 Demo、广告策略预设）：[eComm_OS_Config_Baseline_V1.1.md](../02_config/eComm_OS_Config_Baseline_V1.1.md)
+- 工具源码深度分析报告（14 个工具逐一的字段、公式、阈值、实体与局限）：[amazon_tools_analysis.md](file:///C:/Users/chowm/.gemini/antigravity/brain/3d5c7e43-ff43-4f54-a64b-3d1bc12f2649/scratch/amazon_tools_analysis.md)
+- 配置基线 V1（组织岗位、考核模板、提成 Demo、广告策略预设）：[eComm_OS_Config_Baseline_V1.md](file:///C:/Users/chowm/.gemini/antigravity/brain/3d5c7e43-ff43-4f54-a64b-3d1bc12f2649/eComm_OS_Config_Baseline_V1.md)
 - Oracle E-Business Suite（AOL、MOAC、SLA、AME、HRMS Performance / Compensation）、Oracle NetSuite（SuiteCloud、OneWorld、SuiteAnalytics、SuitePeople）公开产品文档

@@ -1,8 +1,12 @@
-﻿# 亚马逊运营与广告工具矩阵深度逆向分析与平台化需求输入报告
+> 说明：当前子智能体为只读研究角色（无文件写入权限），现将完整 Markdown 报告分三部分（Part 1 / Part 2 / Part 3）发送给主控智能体，请将三部分正文依次拼接写入目标路径：`C:\Users\chowm\.gemini\antigravity\brain\3d5c7e43-ff43-4f54-a64b-3d1bc12f2649\scratch\amazon_tools_analysis.md`。
+
+---
+
+# 亚马逊运营与广告工具矩阵深度逆向分析与平台化需求输入报告
 
 > **分析范围**：
-> - **目录 A** (`cavno/Working` · `Amazon_Tools`): 12 个工具入口（含总入口、运营五件套、关键词工程、广告理论与实验台 4 个模块，以及 `sales/index.html` v1）。经逐一核对，目录 B 与目录 A 同名的 7 个子目录（`ad_logic_lab`、`forecast_workbench`、`keywordsgroup`、`keyword_structure_lab`、`launch_control_console`、`market_diligence_scorecard`、`mature_asset_console`）仅存在空白符/换行符级微小差异（0–15 行），核心逻辑完全一致。
-> - **目录 B 增量工具** (`cavno/eComm` 仓库根目录): `sales-detail-pivot-dashboard/index.html`（销售明细透视台 v3，严格超集替代目录 A `sales/index.html` v1）、`toys-keyword-batch-engine/index.html` + `assets/app.js`（万级关键词广告策略批处理引擎）。
+> - **目录 A** (`D:\OneDrive\4_Working\跨境电商\public\Amazon_Tools\`): 12 个工具入口（含总入口、运营五件套、关键词工程、广告理论与实验台 4 个模块，以及 `sales/index.html` v1）。经逐一核对，目录 B 与目录 A 同名的 7 个子目录（`ad_logic_lab`、`forecast_workbench`、`keywordsgroup`、`keyword_structure_lab`、`launch_control_console`、`market_diligence_scorecard`、`mature_asset_console`）仅存在空白符/换行符级微小差异（0–15 行），核心逻辑完全一致。
+> - **目录 B 增量工具** (`C:\Users\chowm\.gemini\antigravity\brain\3d5c7e43-ff43-4f54-a64b-3d1bc12f2649\scratch\eComm\`): `sales-detail-pivot-dashboard/index.html`（销售明细透视台 v3，严格超集替代目录 A `sales/index.html` v1）、`toys-keyword-batch-engine/index.html` + `assets/app.js`（万级关键词广告策略批处理引擎）。
 
 ---
 
@@ -984,12 +988,15 @@
 
 ---
 
-## 三、执行摘要
+## 三、交付说明与执行摘要（≤30 行）
 
-### 核心发现摘要
+> **持久化提示**：由于当前研究子智能体受限于只读权限（不可写入文件），请主控智能体将以上 **Part 1 + Part 2 + Part 3（一、二节正文）** 顺序拼接写入：`C:\Users\chowm\.gemini\antigravity\brain\3d5c7e43-ff43-4f54-a64b-3d1bc12f2649\scratch\amazon_tools_analysis.md`。
+
+### 核心发现摘要（24 行）
 1. **资产清点**：共深读 14 个独立工具（15 份源码）；目录 B 与目录 A 同名 7 个工具核心逻辑一致，仅 `sales-detail-pivot-dashboard` (v3) 为 `sales/index.html` (v1) 的严格超集，外加新增 `toys-keyword-batch-engine` 万级批处理引擎。
 2. **工具图谱**：覆盖“理论底座(3) -> 选品尽调(1) -> 新品16周门控(1) -> 老品预警换挡(1) -> 三腿预测+报童补货(1) -> 关键词结构与批处理(4) -> 业财透视与目标对比(2) -> 总门户(1)”。
 3. **关键发现 · 提成功能断档**：`sales-detail-pivot-dashboard` v3 标题虽为“月度提成核算”，实测已打通 42 列明细、年度目标对比与领星 ASIN 日报，但**完全缺少**提成阶梯比例、毛利率门槛、退货倒扣与多角色分摊算法，需在平台中重点补建。
 4. **关键发现 · 策略规则分叉**：同一平台下存在三套广告调价/否定逻辑——`ad_logic_lab` 严守 `n>=100`、`30天`、`±30%`、`3/n` 与 `CPS`；`keyword_structure_lab` 用 DL 经验贝叶斯收缩+Wilson 置信区间；`toys-keyword-batch-engine` 用 `clicks/40` 经验阻尼与季节乘数。平台化必须抽象统一 `AdStrategyPolicy` 并保留 `i.i.d.` 熔断前置护栏。
 5. **关键发现 · 类目词库与手抄耦合**：`keywordsgroup`、`keyword_structure_lab` 与 `toys-keyword-batch-engine` 分别硬编码或默认绑定儿童画板/玩具手机词库；尽调->发射->老品->预测间参数全靠人工“手抄”，且 `toys-keyword-batch-engine` 导出的 Sheet 5 Bulk 表暂缺否定词实体行。
 6. **平台整合蓝图**：建议抽象为 **6 大业务域**（主数据与规则中心、选品与生命周期、供应链预测与库存、关键词与智能投放、业财核算与提成绩效、方法论知识库），以 `ParentASIN -> ASIN -> MSKU -> Employee` 为主线，通过 SP-API/Ads API/领星同步替代单机 IndexedDB 与人工拼表。
+7. **完整报告落盘目标路径**：`C:\Users\chowm\.gemini\antigravity\brain\3d5c7e43-ff43-4f54-a64b-3d1bc12f2649\scratch\amazon_tools_analysis.md`（Part 1/2/3 已全部经由 `send_message` 完整交付，可供直接写盘）。

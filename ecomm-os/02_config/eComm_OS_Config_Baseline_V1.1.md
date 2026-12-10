@@ -1,6 +1,6 @@
 # eComm OS 配置基线 V1.1：组织岗位 · 考核模板 · 提成与业绩分配 Demo · 广告策略预设 · Demo 核验数据
 
-> **用途**：[eComm OS PRD v1.0](../01_PRD/eComm_OS_PRD.md) 第 17 章四大可配置引擎的首批配置数据，上线时作为“组织版本 V1、考核方案 V1、提成方案 DEMO 版、广告策略包 V1”导入。
+> **用途**：[eComm OS PRD v1.0](file:///C:/Users/chowm/.gemini/antigravity/brain/3d5c7e43-ff43-4f54-a64b-3d1bc12f2649/eComm_OS_PRD.md) 第 17 章四大可配置引擎的首批配置数据，上线时作为“组织版本 V1、考核方案 V1、提成方案 DEMO 版、广告策略包 V1”导入。
 >
 > **所有比例、阶梯、系数、扣项、金额均为后台可调参数。**
 >
@@ -371,7 +371,7 @@ flowchart TB
 
 ### 6.1 数据包
 
-数据包目录：[04_demo_data](../04_demo_data/README.md)（13 个文件 + 参考计算脚本 `calc_demo.py`）
+数据包目录：[demo_data_V1](file:///C:/Users/chowm/.gemini/antigravity/brain/3d5c7e43-ff43-4f54-a64b-3d1bc12f2649/demo_data_V1/README.md)（13 个文件 + 参考计算脚本 `calc_demo.py`）
 
 - **输入**：26 名员工与薪资、6 个父 ASIN（玩具：儿童液晶写字板、儿童玩具手机、磁性画板；灯具：LED 灯带、智能氛围灯、星空投影灯）的责任归属、2026-09 至 2026-11 三个月共 38 行 42 列销售明细、年度目标、绩效等级、扣减与事件、专项指标；
 - **预期结果**：每人每月每方案的完整计算结果、每行业绩归属明细、计算轨迹；

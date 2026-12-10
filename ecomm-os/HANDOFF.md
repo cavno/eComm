@@ -9,9 +9,11 @@
 
 > **“根据 PRD 开始制作程序，做好后先不要部署到 VPS，先同步到 GitHub 上。”**
 
-- 尚未开始写代码，本目录内全部是需求、配置与核验数据。
-- **禁止部署到 VPS**，只推送到 GitHub。
-- 本目录已同步至 `cavno/eComm` 仓库的 `ecomm-os/` 路径下；后续实现完整应用时，可在仓库内新建独立应用目录或单独私有仓库（如涉及真实业务数据与薪资提成配置，建议使用私有仓库）。
+- 尚未开始写代码，本包内全部是需求、配置与核验数据。
+- **禁止部署到 VPS**（172.233.131.69），只推送到 GitHub。
+- GitHub 账号：`cavno`。目标仓库**尚未确认**：现有 `cavno/eComm`（公开，内含 9 个 HTML 工具，2026-12-07 推送）与 `cavno/Working`（Amazon_Tools 12 个工具）。建议新建 `cavno/ecomm-os`（或在 `cavno/eComm` 下新建 `app/` 目录），**开工前先向用户确认仓库名与公开 / 私有**（含提成、薪资逻辑，建议私有）。
+- 本机环境：Windows 11 + PowerShell 5.1；**未安装 git 命令行**（装有 GitHub Desktop，无 `gh`）；Node.js v26.13.0；Python 3.14（无 openpyxl，读 xlsx 需用标准库解析 zip/XML 或先安装）。推送 GitHub 前需安装 Git for Windows（`winget install Git.Git`）或用 GitHub Desktop，并由用户完成登录授权。
+- 建议本地项目目录：`C:\Users\chowm\.gemini\antigravity\scratch\ecomm-os\`。
 
 ---
 
@@ -25,13 +27,16 @@
 
 | 路径 | 内容 |
 |---|---|
-| [`01_PRD/eComm_OS_PRD.md`](./01_PRD/eComm_OS_PRD.md) | **主需求文档 PRD v1.0**（17 章 + 4 附录）：对标分析、四层架构、企业结构五棵树与责任归属、PaaS 14 项能力、12 个业务域、经营管理域、指标中心与毛利口径、数据模型、端到端流程、岗位工作台、工具平台化映射、非功能与合规、技术栈、分期路线图与 MVP、决策表、**第 17 章四大可配置引擎详细设计**（配置治理 / 提成引擎 / 业绩归属引擎 / 口径选择 / 组织模式切换） |
-| [`02_config/eComm_OS_Config_Baseline_V1.1.md`](./02_config/eComm_OS_Config_Baseline_V1.1.md) | **首批配置数据**：组织版本 V1（26 人、19 岗位、玩具 / 灯具两事业部）、岗位目录、薪资参考与封顶、关键指标口径、19 个岗位 KPI 模板、8 套提成 / 奖金 Demo 方案、业绩分配规则、广告策略包（保守默认 / 敏捷备选）、品类规则包、校准建议 |
-| [`03_research/amazon_tools_analysis.md`](./03_research/amazon_tools_analysis.md) | 用户 14 个 HTML 工具源码逆向分析（字段、公式、阈值、实体、局限、整合建议）——实现方法论控制台时必读 |
-| [`04_demo_data/`](./04_demo_data/README.md) | **金标准核验数据包**：01–08 输入 CSV、09 参数 JSON、10–13 预期结果、`calc_demo.py` 参考实现、README。**提成引擎实现后必须用它做回归测试**（±0.01 元） |
-| [`../`（仓库根目录）](../README.md) | 9 个原始 Amazon 运营与广告工程 HTML 工具页面（含销售明细透视台 v3、玩具关键词批处理引擎） |
+| `01_PRD/eComm_OS_PRD.md` | **主需求文档 PRD v1.0**（17 章 + 4 附录）：对标分析、四层架构、企业结构五棵树与责任归属、PaaS 14 项能力、12 个业务域、经营管理域、指标中心与毛利口径、数据模型、端到端流程、岗位工作台、工具平台化映射、非功能与合规、技术栈、分期路线图与 MVP、决策表、**第 17 章四大可配置引擎详细设计**（配置治理 / 提成引擎 / 业绩归属引擎 / 口径选择 / 组织模式切换） |
+| `02_config/eComm_OS_Config_Baseline_V1.1.md` | **首批配置数据**：组织版本 V1（26 人、19 岗位、玩具 / 灯具两事业部）、岗位目录、薪资参考与封顶、关键指标口径、19 个岗位 KPI 模板、8 套提成 / 奖金 Demo 方案、业绩分配规则、广告策略包（保守默认 / 敏捷备选）、品类规则包、校准建议 |
+| `03_research/amazon_tools_analysis.md` | 用户 14 个 HTML 工具源码逆向分析（字段、公式、阈值、实体、局限、整合建议）——实现方法论控制台时必读 |
+| `04_demo_data/` | **金标准核验数据包**：01–08 输入 CSV、09 参数 JSON、10–13 预期结果、`calc_demo.py` 参考实现、README。**提成引擎实现后必须用它做回归测试**（±0.01 元） |
+| `05_inputs/岗位职责&考核指标.xlsx` | 用户上传的部门岗位原表（另附文本版） |
+| `05_inputs/eComm_repo_tools_snapshot/` | `cavno/eComm` 仓库工具快照（含销售明细透视台 v3、玩具关键词批处理引擎） |
 
-其他参考：
+其他参考（未复制，路径供查阅）：
+- 用户工具本地仓库：`D:\OneDrive\4_Working\跨境电商\public\Amazon_Tools\`（对应 `cavno/Working`）
+- 用户 VPS 与零信任部署上下文：`D:\OneDrive\0_Private\project architecture\project_context.md`（本次**不部署**，仅供将来参考）
 - 领星 ERP 帮助中心：https://www.lingxing.com/help/article/Homeone（已梳理 22 个一级模块 662 篇，要点已写入 PRD 第 2 章）
 
 ---
