@@ -8,13 +8,16 @@ import { OrgModule } from '../../platform/org/org.module';
 import { SalesModule } from '../../l2/sales/sales.module';
 import { AttributionModule } from '../attribution/attribution.module';
 import { PerformanceModule } from '../performance/performance.module';
+import { StrategyModule } from '../strategy/strategy.module';
 import { IncentiveController } from './incentive.controller';
 import { IncentiveService } from './incentive.service';
 import { PayoutService } from './payout.service';
+import { IncentiveHealthService } from './health.service';
 
 @Module({
-  imports: [IngestModule, ConfigModule, AttributionModule, SalesModule, MetricsModule, PerformanceModule, OrgModule, MdmModule, AuditModule],
+  imports: [IngestModule, ConfigModule, AttributionModule, SalesModule, MetricsModule, PerformanceModule, StrategyModule, OrgModule, MdmModule, AuditModule],
   controllers: [IncentiveController],
-  providers: [IncentiveService, PayoutService],
+  providers: [IncentiveService, PayoutService, IncentiveHealthService],
+  exports: [IncentiveHealthService],
 })
 export class IncentiveModule {}

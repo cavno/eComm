@@ -106,3 +106,7 @@ dl.kv { display: grid; grid-template-columns: max-content 1fr max-content 1fr ma
 dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; }
 .form-row a { align-self: center; margin-left: 8px; }
 th.num { text-align: right; }
+.badge.role { background: #ede9fe; color: #5b21b6; } .badge.submitted { background: #fef3c7; color: #92400e; } .badge.rejected { background: #fee2e2; color: #991b1b; } .badge.draft { background: #f1f5f9; color: #475569; }
+.stat span.small { display: block; font-size: 12px; margin-top: 4px; max-width: 320px; }
+.cards .detail-card ol { margin: 6px 0 0; }
+td.num.warn { color: #b45309; }

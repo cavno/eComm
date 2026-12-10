@@ -203,6 +203,25 @@ async function seedM3(c: PoolClient, paths: SeedPaths, log: (m: string) => void)
   let k = 0;
   for (const sc of appraisal.schemes) if (await seedConfig(c, 'appraisal_scheme', sc.code, sc.name, sc.params, appraisal.source)) k++;
   if (k) log(`[seed] 已发布 ${k} 个岗位考核方案`);
+
+  // M6：战略意图、资源额度与初始组合角色
+  const strat = JSON.parse(readFileSync(join(paths.orgSeed, '..', 'strategy_v1.json'), 'utf8')) as {
+    source: string;
+    intent: { code: string; name: string; params: unknown };
+    quota: { code: string; name: string; params: unknown };
+    roles: { effective_from: string; by_parent: Record<string, string> };
+  };
+  if (await seedConfig(c, 'strategy_intent', strat.intent.code, strat.intent.name, strat.intent.params, strat.source)) log(`[seed] 已发布战略意图 ${strat.intent.code} v1`);
+  if (await seedConfig(c, 'resource_quota', strat.quota.code, strat.quota.name, strat.quota.params, strat.source)) log(`[seed] 已发布资源额度 ${strat.quota.code} v1`);
+  let r = 0;
+  for (const [asin, role] of Object.entries(strat.roles.by_parent)) {
+    const x = await c.query(
+      `INSERT INTO l3_strategy.portfolio_roles(parent_asin, role, effective_from, note) VALUES ($1,$2,$3,'Demo 种子') ON CONFLICT DO NOTHING`,
+      [asin, role, strat.roles.effective_from],
+    );
+    r += x.rowCount ?? 0;
+  }
+  if (r) log(`[seed] 已设定 ${r} 个父 ASIN 的初始组合角色`);
 }
 
 const BU_UNIT: Record<string, string> = { 事业部一: 'ORG-OPS-BU1', 事业部二: 'ORG-OPS-BU2' };
@@ -217,7 +236,7 @@ const DEMO_SCHEMES: [string, string, Record<string, unknown>][] = [
     '广告效率提成',
     { template: 'ads_efficiency', role: '广告投放', over_band_pp: 0.02, release: 'quarter_end', inputs: { type: '广告门槛指标', acos: '长尾词ACOS', pre_margin: '广告前毛利率', violations: '熔断后强行执行次数' } },
   ],
-  ['DEMO-DEV-01', '新品分成', { template: 'dev_share', role: '开发人', release: 'quarter_end', inputs: { event_type: '开发事件' } }],
+  ['DEMO-DEV-01', '新品分成', { template: 'dev_share', role: '开发人', apply_roles: ['发射', '增长'], release: 'quarter_end', inputs: { event_type: '开发事件' } }],
   [
     'DEMO-SCM-01',
     '计划绩效奖',

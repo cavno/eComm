@@ -26,6 +26,8 @@ export interface IncParent {
   name: string;
   buUnit: string | null;
   category: string | null;
+  /** 该月生效的组合角色（战略与组合模块） */
+  role?: string | null;
 }
 
 /** 父 ASIN × 月合计（结算口径）。ad / refund / longterm 为原始符号（费用为负）。 */
@@ -559,7 +561,13 @@ const RUNNERS: Record<string, Runner> = {
       let comp1Base = 0;
       const gateParts: string[] = [];
       const trace: string[] = [];
+      const applyRoles: string[] | null = Array.isArray(p.apply_roles) && p.apply_roles.length ? p.apply_roles : null;
       for (const par of ctx.parents) {
+        if (applyRoles && !applyRoles.includes(par.role ?? '')) {
+          if (ctx.rows.some((r) => r.parentAsin === par.asin && ctx.sharesOn(r.parentAsin, r.dateFrom).get(e.id)?.get(role) != null))
+            trace.push(`${par.asin} ${par.name}：组合角色「${par.role ?? '未设定'}」不在适用范围（${applyRoles.join('、')}），不计新品分成`);
+          continue;
+        }
         // 与 11 号归属明细一致：逐行舍入到分后求和
         let g = 0;
         let hit = false;

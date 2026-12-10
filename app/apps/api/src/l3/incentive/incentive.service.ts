@@ -14,6 +14,7 @@ import { SalesService } from '../../l2/sales/sales.service';
 import { AttributionService } from '../attribution/attribution.service';
 import { KpiInputRegistry } from '../performance/kpi-input.registry';
 import { PerformanceService } from '../performance/performance.service';
+import { StrategyService } from '../strategy/strategy.service';
 import { computeIncentives, IncomeInput, IncOutput, IncParentMonth, IncPersonMonth, IncScheme, IncSettings, TEMPLATES } from './engine';
 import { COMMISSION_SCHEME, INCENTIVE_SETTINGS, validateScheme, validateSettings } from './incentive.config';
 import { eventsImporter, metricInputsImporter } from './inputs.importer';
@@ -57,6 +58,7 @@ export class IncentiveService implements OnModuleInit {
     private readonly mdm: MdmService,
     private readonly audit: AuditService,
     private readonly kpiInputs: KpiInputRegistry,
+    private readonly strategy: StrategyService,
   ) {}
 
   onModuleInit() {
@@ -178,7 +180,8 @@ export class IncentiveService implements OnModuleInit {
 
     const roster = await this.org.incentiveRoster(`${period}-01`, lastDay(period));
     const grades = await this.performance.grades(period);
-    const parents = await this.mdm.parentList();
+    const roleMap = await this.strategy.roleMap(period);
+    const parents = (await this.mdm.parentList()).map((x) => ({ ...x, role: roleMap.get(x.asin) ?? null }));
     const unitParent = await this.org.unitParents();
     const events = await this.db.query<{ type: string; key: string; parentAsin: string; empRef: string; value: number | null; note: string }>(
       `SELECT event_type AS type, event_key AS key, parent_asin AS "parentAsin", emp_ref AS "empRef", value::float8 AS value, note

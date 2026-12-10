@@ -1,4 +1,4 @@
-import { Injectable, OnModuleInit } from '@nestjs/common';
+import { BadRequestException, Injectable, OnModuleInit } from '@nestjs/common';
 import { DbService } from '../../platform/db/db.service';
 import { IngestRegistry } from '../../platform/ingest/ingest.registry';
 import { MetricsRegistry, ParentMonthTarget } from '../../platform/metrics/metrics.registry';
@@ -27,7 +27,7 @@ export class PlanningService implements OnModuleInit {
   /** 规划版本（最近导入的在前）。 */
   async versions(): Promise<string[]> {
     const rows = await this.db.query<{ scope: string }>(
-      `SELECT t.scope FROM l3_planning.targets t WHERE t.active GROUP BY t.scope ORDER BY max(t.batch_id) DESC`,
+      `SELECT t.scope FROM l3_planning.targets t WHERE t.active GROUP BY t.scope ORDER BY max(t.batch_id) DESC NULLS LAST, max(t.id) DESC`,
     );
     return rows.map((r) => r.scope);
   }
@@ -50,10 +50,46 @@ export class PlanningService implements OnModuleInit {
     if (!v) return { version: null, versions: [], rows: [] };
     const rows = await this.db.query(
       `SELECT period, country, parent_asin AS "parentAsin", parent_name AS "parentName", owner_name AS owner,
-              units::float8, sales::float8, gross::float8, ad_spend::float8 AS "adSpend", batch_id::int AS "batchId"
+              units::float8, sales::float8, gross::float8, ad_spend::float8 AS "adSpend", batch_id::int AS "batchId",
+              role, source, inventory_quota::float8 AS "inventoryQuota"
          FROM l3_planning.targets WHERE active AND scope = $1 AND ($2::text IS NULL OR period = $2) ORDER BY period, parent_asin`,
       [v, period ?? null],
     );
     return { version: v, versions: await this.versions(), rows };
   }
+
+  /**
+   * 发布一个不经导入中心的目标版本（组合评审生成的目标草案）。版本名不可与已有版本重复；
+   * 每行记录引用的组合角色与库存资金额度。
+   */
+  async publishVersion(scope: string, rows: PublishTargetRow[]) {
+    if (!scope?.trim()) throw new BadRequestException('请提供目标版本名称');
+    if (!rows.length) throw new BadRequestException('目标草案为空');
+    return this.db.tx(async (c) => {
+      const exists = await c.query(`SELECT 1 FROM l3_planning.targets WHERE scope = $1 AND active LIMIT 1`, [scope]);
+      if (exists.rowCount) throw new BadRequestException(`目标版本已存在：${scope}`);
+      for (const r of rows) {
+        await c.query(
+          `INSERT INTO l3_planning.targets(batch_id, fp, period, scope, country, parent_asin, parent_name, owner_name, units, sales, gross, ad_spend, role, source, inventory_quota)
+           VALUES (NULL, $1, $2, $3, $4, $5, $6, $7, 0, $8, $9, $10, $11, $12, $13)`,
+          [`${r.source}|${scope}|${r.period}|${r.parentAsin}`, r.period, scope, r.country ?? '', r.parentAsin, r.parentName, r.owner ?? '', r.sales, r.gross, r.adSpend, r.role, r.source, r.inventoryQuota ?? null],
+        );
+      }
+      return { scope, rows: rows.length };
+    });
+  }
+}
+
+export interface PublishTargetRow {
+  period: string;
+  parentAsin: string;
+  parentName: string;
+  owner?: string;
+  country?: string;
+  sales: number;
+  gross: number;
+  adSpend: number;
+  role: string;
+  source: string;
+  inventoryQuota?: number | null;
 }
