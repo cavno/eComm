@@ -1,0 +1,15 @@
+{
+  "name": "ecomm-os",
+  "private": true,
+  "version": "0.1.0",
+  "description": "eComm OS · 亚马逊经营管理一体化平台（模块化单体）",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "dev:api": "pnpm --filter @ecomm/api dev",
+    "dev:web": "pnpm --filter @ecomm/web dev",
+    "db:migrate": "pnpm --filter @ecomm/api migrate"
+  }
+}

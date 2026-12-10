@@ -1,0 +1,32 @@
+# 本地一键启动：docker compose up -d --build，然后访问 http://localhost:3000
+# 仅用于本地 / 内网演示，按用户要求暂不部署到 VPS。
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ecomm
+      POSTGRES_PASSWORD: ecomm
+      POSTGRES_DB: ecomm
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ecomm"]
+      interval: 5s
+      retries: 10
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://ecomm:ecomm@db:5432/ecomm
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+    volumes:
+      # 仓库根目录下的 9 个 HTML 工具只读挂载
+      - ..:/tools:ro
+    ports:
+      - "3000:3000"
+volumes:
+  pgdata:
