@@ -97,3 +97,12 @@ td.hl { background: #fef9c3; }
 .badge.computed { background: #fef3c7; color: #92400e; } .badge.confirmed { background: #dcfce7; color: #166534; } .badge.superseded { background: #f1f5f9; color: #475569; }
 .table-wrap { overflow-x: auto; max-width: 100%; } .table-wrap td.wrap { min-width: 180px; max-width: 280px; white-space: normal; }
 input.narrow { width: 80px; text-align: right; } tr.warn td { background: #fff7ed; }
+.badge.approved { background: #e0f2fe; color: #075985; } .badge.paid { background: #dcfce7; color: #166534; } .badge.cancelled { background: #f1f5f9; color: #475569; }
+.detail-card { margin-bottom: 10px; } .detail-card:hover { border-color: var(--line); } .detail-card ol { margin: 6px 0; padding-left: 20px; }
+.detail-card span { display: inline; margin: 0; }
+.detail-card .right { float: right; font-size: 13px; color: var(--text); display: inline; margin: 0; }
+.form-row input.wide { width: 420px; }
+dl.kv { display: grid; grid-template-columns: max-content 1fr max-content 1fr max-content 1fr; gap: 4px 12px; margin: 8px 0 0; }
+dl.kv dt { color: var(--muted); } dl.kv dd { margin: 0; }
+.form-row a { align-self: center; margin-left: 8px; }
+th.num { text-align: right; }

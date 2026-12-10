@@ -239,11 +239,14 @@ export class IncentiveService implements OnModuleInit {
     if (!PERIOD_RE.test(period ?? '')) throw new BadRequestException('期间格式应为 YYYY-MM');
     if (await this.config.isLocked(period)) throw new BadRequestException(`${period} 已锁定（核算已确认），不能重算`);
     const { input, schemes, versions, targetVersion, prevRunId } = await this.assemble(period);
+    // 月度流程：归属明细先落库（明细下钻与核对用），未计算时随提成一起计算
+    const attrRuns = (await this.attribution.runs(period)) as { status: string }[];
+    if (!attrRuns.some((r) => r.status === 'current')) await this.attribution.compute(period, user);
     const out = this.run(input, schemes);
     const later = await this.db.query<{ period: string }>(`SELECT period FROM l3_incentive.runs WHERE period > $1 AND status <> 'superseded' ORDER BY period`, [period]);
     const warnings = [...new Set(out.warnings)];
     if (later.length) warnings.push(`之后的期间 ${later.map((r) => r.period).join('、')} 已有核算结果，结转可能变化，请按顺序重算`);
-    const total = (k: 'final' | 'current' | 'deferred') => round2(out.results.reduce((t, r) => t + r[k], 0));
+    const total = (k: 'final' | 'current' | 'deferred') => round2(out.results.reduce((t, r) => t + round2(r[k]), 0));
     const stats = {
       results: out.results.length,
       people: new Set(out.results.map((r) => r.employeeId)).size,
@@ -294,6 +297,8 @@ export class IncentiveService implements OnModuleInit {
     if (!run) throw new NotFoundException('核算批次不存在');
     if (run.status !== 'computed') throw new BadRequestException(`该批次状态为 ${run.status}，不能确认`);
     if (run.computedBy && run.computedBy === user.id) throw new ForbiddenException('核算人与确认人不能为同一人');
+    const [open] = await this.db.query<{ n: number }>(`SELECT count(*)::int AS n FROM l3_incentive.appeals WHERE period = $1 AND status = 'open'`, [run.period]);
+    if (open.n) throw new BadRequestException(`还有 ${open.n} 条提成申诉未处理`);
     const prev = addMonths(run.period, -1);
     const [p] = await this.db.query<{ status: string }>(`SELECT status FROM l3_incentive.runs WHERE period = $1 AND status <> 'superseded'`, [prev]);
     if (p && p.status !== 'confirmed') throw new BadRequestException(`请先确认 ${prev} 的核算结果`);
@@ -327,7 +332,7 @@ export class IncentiveService implements OnModuleInit {
       visible = set ? [...set] : null;
     }
     const rows = await this.db.query(
-      `SELECT period, emp_no AS "empNo", emp_name AS name, position_name AS position, unit_code AS "unitCode", scheme_code AS "schemeCode", scheme_label AS scheme,
+      `SELECT id::int, period, emp_no AS "empNo", emp_name AS name, position_name AS position, unit_code AS "unitCode", scheme_code AS "schemeCode", scheme_label AS scheme,
               version_no AS "versionNo", base::float8, gate, calc::float8, coefs, deduct::float8, cap::float8, pool_out::float8 AS "poolOut", pool_in::float8 AS "poolIn",
               final::float8, current_pay::float8 AS current, deferred::float8, release_at AS "releaseAt", note, trace
          FROM l3_incentive.results
