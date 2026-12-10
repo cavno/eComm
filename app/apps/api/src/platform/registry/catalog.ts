@@ -99,8 +99,8 @@ export const CATALOG: DomainManifest[] = [
     description: '考核方案、KPI 模板、评分规则、校准、申诉、等级系数',
     prdRef: '7.3',
     apps: [
-      planned('kpi-templates', 'KPI 模板', 'M5', '19 个岗位 KPI 模板，指标引用指标中心'),
-      planned('appraisal', '考核与评分', 'M5', '5 种评分规则、等级系数、确认与申诉流程'),
+      { code: 'kpi-templates', name: 'KPI 模板', kind: 'native', route: '/platform/config?type=appraisal_scheme', phase: 'M5', description: '按岗位的考核方案：指标引用指标中心，评分规则、权重、护栏（成对指标校验）、等级区间，在配置治理中按版本管理', permission: 'platform.config.view' },
+      { code: 'appraisal', name: '考核与评分', kind: 'native', route: '/performance/appraisal', phase: 'M5', description: '生成考核单（自动取数并冻结）、自评、上级评分、校准、发布、确认与申诉、归档；归档等级供提成引用', permission: 'l3.performance.view' },
     ],
   },
   {

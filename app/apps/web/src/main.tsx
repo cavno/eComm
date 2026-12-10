@@ -21,6 +21,7 @@ import { Targets } from './pages/Targets';
 import { Config } from './pages/Config';
 import { Attribution } from './pages/Attribution';
 import { Incentive } from './pages/Incentive';
+import { Performance } from './pages/Performance';
 import './styles.css';
 
 function App() {
@@ -47,6 +48,7 @@ function App() {
         <Route path="platform/config" element={<Config />} />
         <Route path="incentive/attribution" element={<Attribution />} />
         <Route path="incentive/runs" element={<Incentive />} />
+        <Route path="performance/appraisal" element={<Performance />} />
         <Route path="finance/profit" element={<Metrics key="profit" initialTab="parents" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

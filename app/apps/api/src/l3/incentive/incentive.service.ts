@@ -12,6 +12,7 @@ import { MetricsService } from '../../platform/metrics/metrics.service';
 import { OrgService } from '../../platform/org/org.service';
 import { SalesService } from '../../l2/sales/sales.service';
 import { AttributionService } from '../attribution/attribution.service';
+import { KpiInputRegistry } from '../performance/kpi-input.registry';
 import { PerformanceService } from '../performance/performance.service';
 import { computeIncentives, IncomeInput, IncOutput, IncParentMonth, IncPersonMonth, IncScheme, IncSettings, TEMPLATES } from './engine';
 import { COMMISSION_SCHEME, INCENTIVE_SETTINGS, validateScheme, validateSettings } from './incentive.config';
@@ -55,11 +56,16 @@ export class IncentiveService implements OnModuleInit {
     private readonly org: OrgService,
     private readonly mdm: MdmService,
     private readonly audit: AuditService,
+    private readonly kpiInputs: KpiInputRegistry,
   ) {}
 
   onModuleInit() {
     this.ingest.register(eventsImporter);
     this.ingest.register(metricInputsImporter);
+    // 08 专项指标同时是考核取数的来源
+    this.kpiInputs.register((period) =>
+      this.db.query(`SELECT input_type AS type, subject, metrics FROM l3_incentive.metric_inputs WHERE active AND period = $1 ORDER BY id`, [period]),
+    );
     this.configTypes.register({
       code: COMMISSION_SCHEME,
       name: '提成方案',
