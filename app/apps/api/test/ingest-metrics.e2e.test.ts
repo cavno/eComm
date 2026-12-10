@@ -61,9 +61,9 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
     assert.equal(round2(0.125), 0.13);
   });
 
-  it('导入器由各模块登记：销售明细（L2）与年度目标（L3）', async () => {
+  it('导入器由各模块登记：销售明细（L2）、年度目标 / 考核结果 / 提成输入（L3）', async () => {
     const body = (await request(server()).get('/api/ingest/importers').set(auth).expect(200)).body;
-    assert.deepEqual(body.importers.map((i: { code: string }) => i.code).sort(), ['annual_target', 'sales_detail']);
+    assert.deepEqual(body.importers.map((i: { code: string }) => i.code).sort(), ['annual_target', 'incentive_events', 'incentive_metrics', 'perf_grades', 'sales_detail']);
     assert.deepEqual(body.modes.map((m: { code: string }) => m.code), ['merge', 'replace', 'isolate']);
   });
 

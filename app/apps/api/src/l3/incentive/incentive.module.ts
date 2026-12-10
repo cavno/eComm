@@ -1,0 +1,19 @@
+import { Module } from '@nestjs/common';
+import { AuditModule } from '../../platform/audit/audit.module';
+import { ConfigModule } from '../../platform/config/config.module';
+import { IngestModule } from '../../platform/ingest/ingest.module';
+import { MdmModule } from '../../platform/mdm/mdm.module';
+import { MetricsModule } from '../../platform/metrics/metrics.module';
+import { OrgModule } from '../../platform/org/org.module';
+import { SalesModule } from '../../l2/sales/sales.module';
+import { AttributionModule } from '../attribution/attribution.module';
+import { PerformanceModule } from '../performance/performance.module';
+import { IncentiveController } from './incentive.controller';
+import { IncentiveService } from './incentive.service';
+
+@Module({
+  imports: [IngestModule, ConfigModule, AttributionModule, SalesModule, MetricsModule, PerformanceModule, OrgModule, MdmModule, AuditModule],
+  controllers: [IncentiveController],
+  providers: [IncentiveService],
+})
+export class IncentiveModule {}

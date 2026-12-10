@@ -174,6 +174,25 @@ export class AttributionEngine {
     return { gross, sales };
   }
 
+  /** 运营角色在父 ASIN 上的当月扣减分摊比例：按日在运营角色之间按份额分摊后取月平均（calc_demo.ops_fraction）。 */
+  opsFraction(parentAsin: string, ym: string): Map<string, number> {
+    const days = monthDays(ym);
+    const acc = new Map<string, number>();
+    for (const d of days) {
+      const sh = this.sharesOn(parentAsin, d);
+      let tot = 0;
+      const per = new Map<string, number>();
+      for (const [emp, roles] of sh) {
+        let v = 0;
+        for (const [role, x] of roles) if (this.opsRoles.has(role)) v += x;
+        per.set(emp, v);
+        tot += v;
+      }
+      for (const [emp, v] of per) if (v > 0 && tot > 0) acc.set(emp, (acc.get(emp) ?? 0) + v / tot / days.length);
+    }
+    return acc;
+  }
+
   /** 个人 × 月业绩事实。rows / targets 只需包含要计算的月份。 */
   personMonths(rows: AttrRow[], targets: AttrTarget[]): PersonMonth[] {
     const people = new Map<string, PersonMonth & { scopeSet: Set<string> }>();

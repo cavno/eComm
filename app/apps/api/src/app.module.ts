@@ -14,6 +14,8 @@ import { MetricsModule } from './platform/metrics/metrics.module';
 import { SalesModule } from './l2/sales/sales.module';
 import { PlanningModule } from './l3/planning/planning.module';
 import { AttributionModule } from './l3/attribution/attribution.module';
+import { PerformanceModule } from './l3/performance/performance.module';
+import { IncentiveModule } from './l3/incentive/incentive.module';
 
 /**
  * 模块化单体根模块。L1 平台模块在此装配；后续 L2 业务域、L3 经营管理域
@@ -39,6 +41,8 @@ export class AppModule {
         SalesModule,
         PlanningModule,
         AttributionModule,
+        PerformanceModule,
+        IncentiveModule,
       ],
       controllers: [HealthController],
       providers: [{ provide: APP_CONFIG, useValue: config }],

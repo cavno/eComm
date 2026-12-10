@@ -111,9 +111,9 @@ export const CATALOG: DomainManifest[] = [
     prdRef: '7.4、17.1、17.2',
     apps: [
       tool('sales-detail-pivot-dashboard', '销售明细透视台 · 月度提成核算', 'sales-detail-pivot-dashboard', '42 列业财明细透视、年度目标对比与提成核算（v3）'),
-      planned('commission-schemes', '提成方案', 'M4', '7 种计提方式、阶梯、门槛、扣减、封顶、团队池，全部后台可调'),
+      { code: 'commission-schemes', name: '提成方案', kind: 'native', route: '/platform/config?type=commission_scheme', phase: 'M4', description: '8 个模板（累进、利润、广告效率、新品分成、矩阵、降本、奖金池等），门槛、系数、扣减、封顶、团队池全部在配置治理中按版本管理', permission: 'platform.config.view' },
       { code: 'attribution-rules', name: '业绩归属', kind: 'native', route: '/incentive/attribution', phase: 'M4', description: '按责任归属与归属规则把毛利分到人和角色，逐行落库可追溯；规则在配置治理中管理', permission: 'platform.metrics.view' },
-      planned('commission-runs', '提成核算批次', 'M4', '按月顺序核算、计算轨迹、模拟预演、审批与期间锁'),
+      { code: 'commission-runs', name: '提成核算', kind: 'native', route: '/incentive/runs', phase: 'M4', description: '按月顺序核算与结转、计算轨迹、核算人与确认人分离，确认后锁定期间', permission: 'l3.incentive.view' },
     ],
   },
   {
