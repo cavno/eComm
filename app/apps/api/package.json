@@ -8,7 +8,8 @@
     "start": "node dist/main.js",
     "dev": "tsc -p tsconfig.build.json && (tsc -p tsconfig.build.json -w --preserveWatchOutput & node --env-file-if-exists=../../.env --watch dist/main.js)",
     "migrate": "tsc -p tsconfig.build.json && node --env-file-if-exists=../../.env dist/platform/db/migrate.cli.js",
-    "test": "tsc -p tsconfig.json && node --test --test-concurrency=1 \"dist-test/test/**/*.test.js\""
+    "test": "tsc -p tsconfig.json && node --test --test-concurrency=1 \"dist-test/test/**/*.test.js\"",
+    "seed:demo": "tsc -p tsconfig.build.json && node --env-file-if-exists=../../.env dist/seed/seed.cli.js"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.3",

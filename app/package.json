@@ -10,6 +10,7 @@
     "typecheck": "pnpm -r typecheck",
     "dev:api": "pnpm --filter @ecomm/api dev",
     "dev:web": "pnpm --filter @ecomm/web dev",
-    "db:migrate": "pnpm --filter @ecomm/api migrate"
+    "db:migrate": "pnpm --filter @ecomm/api migrate",
+    "seed:demo": "pnpm --filter @ecomm/api seed:demo"
   }
 }

@@ -10,6 +10,11 @@ import { Login } from './pages/Login';
 import { PlannedApp } from './pages/PlannedApp';
 import { Registry } from './pages/Registry';
 import { ToolFrame } from './pages/ToolFrame';
+import { OrgStructure } from './pages/OrgStructure';
+import { Positions } from './pages/Positions';
+import { Employees } from './pages/Employees';
+import { Products } from './pages/Products';
+import { Shops } from './pages/Shops';
 import './styles.css';
 
 function App() {
@@ -25,6 +30,11 @@ function App() {
         <Route path="platform/registry" element={<Registry />} />
         <Route path="platform/identity" element={<Identity />} />
         <Route path="platform/audit" element={<Audit />} />
+        <Route path="org/structure" element={<OrgStructure />} />
+        <Route path="org/positions" element={<Positions />} />
+        <Route path="org/employees" element={<Employees />} />
+        <Route path="mdm/products" element={<Products />} />
+        <Route path="mdm/shops" element={<Shops />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

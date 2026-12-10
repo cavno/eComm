@@ -1,0 +1,1753 @@
+{
+ "version": {
+  "code": "ORG-V1",
+  "name": "组织版本 V1（部门制）",
+  "mode": "department",
+  "effective_from": "2026-01-01",
+  "source": "配置基线 V1.1 第 1 节"
+ },
+ "units": [
+  {
+   "code": "ORG-ROOT",
+   "name": "公司",
+   "parent": null,
+   "type": "investment_center",
+   "headcount": 0
+  },
+  {
+   "code": "ORG-OPS",
+   "name": "运营部",
+   "parent": "ORG-ROOT",
+   "type": "profit_center",
+   "headcount": 8
+  },
+  {
+   "code": "ORG-OPS-BU1",
+   "name": "事业部一（玩具）",
+   "parent": "ORG-OPS",
+   "type": "profit_center",
+   "headcount": 3
+  },
+  {
+   "code": "ORG-OPS-BU2",
+   "name": "事业部二（灯具）",
+   "parent": "ORG-OPS",
+   "type": "profit_center",
+   "headcount": 3
+  },
+  {
+   "code": "ORG-OPS-PLN",
+   "name": "计划组",
+   "parent": "ORG-OPS",
+   "type": "professional_center",
+   "headcount": 1
+  },
+  {
+   "code": "ORG-MKT",
+   "name": "市场推广部",
+   "parent": "ORG-ROOT",
+   "type": "expense_center",
+   "headcount": 6
+  },
+  {
+   "code": "ORG-CS",
+   "name": "客服部",
+   "parent": "ORG-ROOT",
+   "type": "cost_center",
+   "headcount": 3
+  },
+  {
+   "code": "ORG-DSN",
+   "name": "设计部",
+   "parent": "ORG-ROOT",
+   "type": "cost_center",
+   "headcount": 3
+  },
+  {
+   "code": "ORG-WH",
+   "name": "仓库物流部",
+   "parent": "ORG-ROOT",
+   "type": "cost_center",
+   "headcount": 2
+  },
+  {
+   "code": "ORG-PUR",
+   "name": "采购部",
+   "parent": "ORG-ROOT",
+   "type": "cost_center",
+   "headcount": 2
+  },
+  {
+   "code": "ORG-FIN",
+   "name": "财务部",
+   "parent": "ORG-ROOT",
+   "type": "functional",
+   "headcount": 1
+  },
+  {
+   "code": "ORG-ADM",
+   "name": "行政部",
+   "parent": "ORG-ROOT",
+   "type": "functional",
+   "headcount": 1
+  }
+ ],
+ "positions": [
+  {
+   "code": "POS-20",
+   "name": "运营总监",
+   "unit": "ORG-OPS",
+   "family": "经营管理",
+   "grade": "M3",
+   "headcount": 1,
+   "incentive": "DEMO-OPS-03",
+   "data_scope": "dept",
+   "roles": [
+    "employee",
+    "ops_manager"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "对运营部整体经营结果负责（滚动 ROI、贡献利润）",
+     "source": "PRD v2.0 建议",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "OPS_CP_ACH",
+       "name": "运营部贡献利润达成率"
+      },
+      {
+       "type": "metric",
+       "ref": "FIN_ROI_R3M",
+       "name": "滚动 3 个月 ROI"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "主持组合评审，决定各父 ASIN 的经营角色",
+     "source": "PRD v2.0 建议",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "portfolio_review",
+       "name": "组合评审 · 批准人（A）",
+       "freq": "月"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "审批两个事业部的库存资金与广告预算额度",
+     "source": "PRD v2.0 建议",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "resource_quota",
+       "name": "资源额度审批（库存资金 / 广告预算）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-01",
+   "name": "运营部门经理",
+   "unit": "ORG-OPS-BU1",
+   "family": "经营管理",
+   "grade": "M2",
+   "headcount": 2,
+   "incentive": "DEMO-OPS-02",
+   "data_scope": "dept",
+   "roles": [
+    "employee",
+    "ops_manager"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "全面负责所管理的事业部亚马逊市场在线销售运营工作",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "BU_GP_ACH",
+       "name": "事业部毛利额达成率"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "对所管理的事业部的业绩结果负责，与产品经理一起制定整体策略并达成结果",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "BU_GP_ACH",
+       "name": "事业部毛利额达成率"
+      },
+      {
+       "type": "metric",
+       "ref": "FIN_ROI_R3M",
+       "name": "滚动 3 个月 ROI"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "整合事业部统一销售运营管理工作，以数据为驱动，提高产品在销售平台的表现",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "BU_SALES_ACH",
+       "name": "事业部销售额达成率"
+      },
+      {
+       "type": "metric",
+       "ref": "ADS_TACOS",
+       "name": "TACOS"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "负责制定产品全周期的营销推广计划，预算制定，跟marketing沟通实施，根据销售效果及时调整策略",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "portfolio_review",
+       "name": "组合评审 · 提报人（R）",
+       "freq": "月"
+      },
+      {
+       "type": "process",
+       "ref": "resource_quota",
+       "name": "广告预算额度申请"
+      }
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "代表市场端需求，负责产品roadmap的市场端需求输入，新品的ROI预估，监控市场竞争，及时调整策略，提升市场份额",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "launch_review",
+       "name": "立项评审 · 咨询（C）"
+      },
+      {
+       "type": "metric",
+       "ref": "KW_SHARE",
+       "name": "购买份额"
+      }
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "对内跟各平台部门对接，驱动公司内部的变革，达成销售目标",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "跨部门推动与变革（行为锚定评价）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-02",
+   "name": "运营主管/专员",
+   "unit": "ORG-OPS-BU1",
+   "family": "运营",
+   "grade": "P1-P3/M1",
+   "headcount": 4,
+   "incentive": "DEMO-OPS-01",
+   "data_scope": "own",
+   "roles": [
+    "employee",
+    "operator"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "操作电商平台的后台管理系统，具体执行平台上的内容发布与管理",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "Listing 内容维护（阶段 3 前由领星变更日志佐证）"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "根据平台的版面规划和商品上下架规划，负责具体的内容发布操作，对所发布的内容质量负责",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "内容发布质量（阶段 3 改为刊登流程节点）"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "销量预测和库存管理，避免产品缺货或积货，维持资金状态健康",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "SCM_OOS",
+       "name": "断货率"
+      },
+      {
+       "type": "metric",
+       "ref": "INV_AGE180",
+       "name": "库龄 > 180 天占比"
+      },
+      {
+       "type": "process",
+       "ref": "replenish_confirm",
+       "name": "补货建议确认待办（R）",
+       "freq": "周"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "其他支撑事业部发展的运营工作",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "其他支撑工作（上级评价）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-03",
+   "name": "订单与计划管理专家",
+   "unit": "ORG-OPS-PLN",
+   "family": "计划供应链",
+   "grade": "P3",
+   "headcount": 1,
+   "incentive": "DEMO-SCM-01",
+   "data_scope": "all",
+   "roles": [
+    "employee",
+    "planner"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "组织评审销售与运作计划,驱动采购 物流 品质 仓储的及时交付；对销售数据获取、审查、分析、高效对接供应环节",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "sop_meeting",
+       "name": "S&OP / 组合评审 · 组织者（R）",
+       "freq": "月"
+      },
+      {
+       "type": "metric",
+       "ref": "SOP_EXEC",
+       "name": "S&OP 决议执行率"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "分析、预测市场要货及供应形势,组织制定各产品的计划策略并监控落实,以保证销售环节的连续性和均衡性",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "SCM_FA",
+       "name": "预测准确率（1 − WAPE）"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "根据可执行的S&OP计划,协调采购、市场、品质、物流等各环节,保证市场及时齐套发货,并控制库存,提高库存周转率",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "INV_TURN",
+       "name": "年化库存周转"
+      },
+      {
+       "type": "metric",
+       "ref": "SCM_OOS",
+       "name": "断货率"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "对事业部产品上、退市切换计划、要货计划、供应计划、存货计划等进行端到端的拉通管理,实现供需平衡,在保障供应前提下,实现低成本交付,支撑BU营收目标的达成",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "INV_REDUNDANT",
+       "name": "冗余库存货值占比"
+      },
+      {
+       "type": "process",
+       "ref": "lifecycle_switch",
+       "name": "上 / 退市切换计划（R）"
+      }
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "带动建立各项有效数据流程（销售走势图、库存、在途、预售等）",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "data_flow",
+       "name": "计划数据流程建设任务"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-04",
+   "name": "数据分析师",
+   "unit": "ORG-MKT",
+   "family": "数据分析",
+   "grade": "P2",
+   "headcount": 1,
+   "incentive": "DEMO-BONUS-01",
+   "data_scope": "all",
+   "roles": [
+    "employee",
+    "analyst"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "针对特定业务问题进行分析并给出报告。如销售分析、客户分析、竞争对手分析等",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "ticket.analysis",
+       "name": "分析需求单"
+      },
+      {
+       "type": "metric",
+       "ref": "TKT_ONTIME",
+       "name": "需求交付准时率"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "从数据分析中找到规律并加以应用，提高公司业务水平。如SEO优化，广告最优投放策略，淡旺季销量预测，竞争对手销量预测等",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "ANA_ADOPT",
+       "name": "分析建议采纳落地数"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "提高公司的数据应用水平，提升团队生产力。如对业务核心指标进行规划，提高各部门的数据应用水平",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "数据应用水平提升（上级评价）"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "针对业务部门的个性化数据需求，从数据平台中导出数据给大家使用，并把常见的数据需求固化成报表形式",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "ticket.report",
+       "name": "报表固化需求单"
+      },
+      {
+       "type": "metric",
+       "ref": "ANA_REPORTS",
+       "name": "固化报表数"
+      }
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "为业务部门提供Excel模板或处理工具，提高业务部门的工作效率，为相关功能进入ERP系统进行前期验证，积累经验",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "ticket.tool",
+       "name": "工具 / 模板需求单"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-05",
+   "name": "产品开发",
+   "unit": "ORG-MKT",
+   "family": "产品开发",
+   "grade": "P3",
+   "headcount": 1,
+   "incentive": "DEMO-DEV-01",
+   "data_scope": "own",
+   "roles": [
+    "employee",
+    "developer"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "熟悉公司内部各大品类的产品，第一时间获取产品的各类信息并分发给运营经理",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "product_info",
+       "name": "新品信息分发（I → 运营经理）"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "熟悉区域内各个国家历史发货数据并能针对历史数据进行基本分析",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "历史发货数据分析能力"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "对主要市场进行调研，掌握市场特性、消费习惯、产品需求、竞品阵列等市场信息并能进行基本分析并及时反馈给各事业部运营经理",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "diligence",
+       "name": "市场尽调档案（R）"
+      },
+      {
+       "type": "metric",
+       "ref": "PLM_LAUNCHES",
+       "name": "立项数"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "根据上述的历史数据和外部数据，与运营经理规划区域主推产品队列",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "portfolio_review",
+       "name": "组合评审 · 咨询（C）"
+      },
+      {
+       "type": "metric",
+       "ref": "PLM_G3",
+       "name": "新品 G3 毕业率"
+      }
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "从运营经理处和市场调查中获取品牌推广和市场推广的基础需求",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "推广需求收集"
+      }
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "与运营经理沟通收集的各区域需求",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "区域需求沟通"
+      }
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "收集品牌及市场推广素材，汇总整理并定期推送给运营经理",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "ticket.material",
+       "name": "推广素材整理任务",
+       "freq": "月"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-06",
+   "name": "EDM邮件营销专员",
+   "unit": "ORG-MKT",
+   "family": "营销推广",
+   "grade": "P1",
+   "headcount": 1,
+   "incentive": "DEMO-BONUS-01",
+   "data_scope": "own",
+   "roles": [
+    "employee"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "负责公司网站的邮件推广工作",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "EDM_OPEN",
+       "name": "邮件打开率"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "整理用户信息数据，统计分析用户使用，实行分类电子邮件营销",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "EDM_CLICK",
+       "name": "邮件点击率"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "监控EDM推广进程，分析/阐述E-mail跟踪结果，不断优化邮件，使得邮件更加个性化并具针对性，发挥邮件营销最大效能",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "EDM_ATTR_SALES",
+       "name": "EDM 归因销售额"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "整合公司项目及其他媒体线动态，融入EDM",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "内容整合"
+      }
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "定期总结、汇报邮件营销项目的推广进度及效果",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "mkt_report",
+       "name": "营销效果汇报",
+       "freq": "月"
+      }
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "与其他部门沟通协调，获得跨部门的支持和合作",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "跨部门协作"
+      }
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "参与推广部日常推广",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "参与日常推广"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-07",
+   "name": "社区运营专员",
+   "unit": "ORG-MKT",
+   "family": "营销推广",
+   "grade": "P1",
+   "headcount": 1,
+   "incentive": "DEMO-BONUS-01",
+   "data_scope": "own",
+   "roles": [
+    "employee"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "管理并维护英语市场会员关系，扩大会员基数",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "CMTY_NET_MEMBERS",
+       "name": "会员净增长"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "策划并执行会员活动，提升品牌忠诚",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "mkt_campaign",
+       "name": "会员活动（D13 营销活动）"
+      },
+      {
+       "type": "metric",
+       "ref": "CMTY_ACTIVE",
+       "name": "会员活跃率"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "负责执行邮件营销工作并进行效果评估",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "EDM_OPEN",
+       "name": "邮件打开率"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "撰写针对会员的营销邮件提高会员品牌卷入度以及促进销售",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "CMTY_ATTR_SALES",
+       "name": "活动归因销售额"
+      }
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "发布品牌促销信息并追踪其影响",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "CMTY_ATTR_SALES",
+       "name": "活动归因销售额"
+      }
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "开发并探索科技类和促销类论坛",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "论坛渠道开拓"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-08",
+   "name": "广告投放专员",
+   "unit": "ORG-MKT",
+   "family": "广告",
+   "grade": "P2",
+   "headcount": 2,
+   "incentive": "DEMO-ADS-01",
+   "data_scope": "own",
+   "roles": [
+    "employee",
+    "advertiser"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "计划／管理／执行付费推广、PPC广告计划，从账户设立，到预算管理，效果追踪，持续优化",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "ADS_TACOS",
+       "name": "TACOS 区间"
+      },
+      {
+       "type": "metric",
+       "ref": "ADS_BUDGET_UTIL",
+       "name": "预算利用率"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "运用各种分析工具，每日管理广告效果报告，分析，改进",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "ad_suggestion_review",
+       "name": "广告建议审核待办（R）",
+       "freq": "日"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "管理PPC的趋势，发现新的投放机会，实现公司投放目标",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "ADS_LT_ACOS",
+       "name": "长尾词 ACOS ≤ 广告前毛利率"
+      },
+      {
+       "type": "metric",
+       "ref": "ADS_SALES_YOY",
+       "name": "广告销售额同比"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "调整／驱动公司设计团队，能通过投放提高公司的品牌影响力",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "ticket.design",
+       "name": "设计需求单发起人"
+      }
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "理解公司的产品策略，与渠道团队密切协作，提高PPC效果",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "与运营协作"
+      }
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "独立／自我驱动地深入研究事实和数据，推动持续改善",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "ADS_BYPASS",
+       "name": "熔断器绕开率"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-09",
+   "name": "客服经理",
+   "unit": "ORG-CS",
+   "family": "客服",
+   "grade": "M1",
+   "headcount": 1,
+   "incentive": "DEMO-BONUS-01",
+   "data_scope": "all",
+   "roles": [
+    "employee"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "制定和执行团队及全方位的服务提升方案；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "服务提升方案"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "负责并带领客服团队的主要培训项目， 比如服务，产品，系统等；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "cs_training",
+       "name": "客服培训计划",
+       "freq": "季"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "部门工作量的监测和管理，对日常工作任务进行计划和安排，带领团队成员完成各项任务；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "CS_REPLY_ONTIME",
+       "name": "团队消息 / 邮件及时回复率"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "组织团队日常工作会议，定期为团队及成员设定发展目标和KPI，以及对部门成员表现进行季度评估；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "cs_review",
+       "name": "季度团队评估",
+       "freq": "季"
+      }
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "妥善处理客户投诉与纠纷，提高客户满意度&账户好评率，保持账号良好运行状态；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "CS_ODR",
+       "name": "订单缺陷率"
+      },
+      {
+       "type": "metric",
+       "ref": "CS_NEG_FB",
+       "name": "负面反馈率"
+      }
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "定期收集整理客户的信息反馈，对客户需求进行分析，持续提高顾客满意度；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "voc_report",
+       "name": "VOC 汇总",
+       "freq": "月"
+      }
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "负责与管理层，团队及其他相关部门沟通，推动客服部门对公司的影响力，为公司发展及业务拓展提供建议",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "跨部门沟通与建议"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-10",
+   "name": "英语客服",
+   "unit": "ORG-CS",
+   "family": "客服",
+   "grade": "P1",
+   "headcount": 2,
+   "incentive": "DEMO-BONUS-01",
+   "data_scope": "own",
+   "roles": [
+    "employee"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "提供良好的客户服务，快速处理及准确回复欧美客户的邮件，包括提供售前咨询、订单追踪信息和解答售后问题等；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "CS_REPLY_ONTIME",
+       "name": "消息及时回复率"
+      },
+      {
+       "type": "metric",
+       "ref": "CS_MAIL_ONTIME",
+       "name": "邮件及时回复率"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "妥善处理客户投诉与纠纷，提高客户满意度&账户好评率，保持账号良好运行状态；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "CS_NEG_FB",
+       "name": "负面反馈率"
+      },
+      {
+       "type": "metric",
+       "ref": "CS_REVIEW_HANDLE",
+       "name": "Review 及时处理率"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "搜集和统计客户相关数据，参与客户服务满意提升策划和推行；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "满意度提升参与"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "日常工作的流程及细则文档维护（Word/Excel/Visio等相关办公文档）；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "流程文档维护"
+      }
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "收集和总结问题，反馈给上级，与相关部门沟通，提高团队的效率和整体协调度；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "问题收集与反馈"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-11",
+   "name": "美工",
+   "unit": "ORG-DSN",
+   "family": "设计内容",
+   "grade": "P2",
+   "headcount": 2,
+   "incentive": "DEMO-BONUS-01",
+   "data_scope": "own",
+   "roles": [
+    "employee"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "负责完成、参与网站、广告、海报等各种网页和平面设计工作。",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "ticket.design",
+       "name": "设计需求单（交付人）"
+      },
+      {
+       "type": "metric",
+       "ref": "TKT_ONTIME",
+       "name": "交付准时率"
+      },
+      {
+       "type": "metric",
+       "ref": "TKT_REWORK",
+       "name": "返工率"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "协助美术指导、资深设计师完成相关工作。",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "协助完成设计工作"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-12",
+   "name": "文案",
+   "unit": "ORG-DSN",
+   "family": "设计内容",
+   "grade": "P2",
+   "headcount": 1,
+   "incentive": "DEMO-BONUS-01",
+   "data_scope": "own",
+   "roles": [
+    "employee"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "负责广告、官网、产品详情页等方面的文案写作",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "ticket.copy",
+       "name": "文案需求单（交付人）"
+      },
+      {
+       "type": "metric",
+       "ref": "TKT_ONTIME",
+       "name": "交付准时率"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "深入熟悉产品，挖掘产品重要独特的卖点",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "卖点挖掘"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "较高的策略能力，用富有创意，极具感染力的文字打动目标人群",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "文案创意与策略"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "整理文案资料、梳理创意流程",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "文案资料整理"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-14",
+   "name": "仓储项目经理",
+   "unit": "ORG-WH",
+   "family": "仓储物流",
+   "grade": "M1",
+   "headcount": 1,
+   "incentive": "DEMO-BONUS-01",
+   "data_scope": "all",
+   "roles": [
+    "employee"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "深圳的保税仓和普仓的项目执行",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "仓库项目执行（阶段 3 替换后改为作业指标）"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "仓库的作业流程优化",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "WH_ERROR",
+       "name": "作业差错率"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "产品外包装和标签的优化",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "包装与标签优化"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "仓库WMS系统建设",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "wms_project",
+       "name": "WMS 建设项目"
+      }
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "第三方供应商管理",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "vendor_review",
+       "name": "第三方仓储供应商评价",
+       "freq": "季"
+      }
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "仓库运作成本优化",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "WH_UNIT_COST",
+       "name": "单位仓储成本"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-15",
+   "name": "物流助理",
+   "unit": "ORG-WH",
+   "family": "仓储物流",
+   "grade": "P1",
+   "headcount": 1,
+   "incentive": "DEMO-BONUS-01",
+   "data_scope": "own",
+   "roles": [
+    "employee"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "负责部门内日常业务数据和报表的整理",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "业务数据与报表整理"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "负责业务单据和文档的整理和归档",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "单据与文档归档"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "负责业务账单的核对和审查",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "logistics_recon",
+       "name": "物流账单对账待办（R）",
+       "freq": "月"
+      },
+      {
+       "type": "metric",
+       "ref": "LOG_RECON_TIME",
+       "name": "差异处理时效"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-16",
+   "name": "采购经理",
+   "unit": "ORG-PUR",
+   "family": "采购",
+   "grade": "M1",
+   "headcount": 1,
+   "incentive": "DEMO-PUR-01",
+   "data_scope": "all",
+   "roles": [
+    "employee",
+    "purchaser"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "供应商资源搜寻，建立行业供应商资源地图",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "供应商资源地图"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "新供应商开发及导入，包括供应商定位，筛选，评审，商务条件谈判，合同协议签订及供应商建档",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "supplier_onboard",
+       "name": "新供应商导入审批（R）"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "产品成本分析，并确保供应商提供最优产品价格",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "PUR_COST_DOWN",
+       "name": "采购降本额"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "cost-down计划的制定及实施",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "cost_down_plan",
+       "name": "Cost-down 计划（R）",
+       "freq": "季"
+      },
+      {
+       "type": "metric",
+       "ref": "PUR_COST_DOWN",
+       "name": "采购降本额"
+      }
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "重大异常的处理和协调",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "purchase_exception",
+       "name": "重大异常处理"
+      }
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "供应商关系维护及评价考核",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "SUP_SCORE",
+       "name": "供应商绩效评分"
+      }
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "竞争对手供应链调查分析",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "竞争对手供应链调查"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-17",
+   "name": "采购主管/采购员",
+   "unit": "ORG-PUR",
+   "family": "采购",
+   "grade": "P2/M1",
+   "headcount": 1,
+   "incentive": "DEMO-PUR-01",
+   "data_scope": "own",
+   "roles": [
+    "employee",
+    "purchaser"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "制定并完成采购计划",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "purchase_plan",
+       "name": "采购计划（R）",
+       "freq": "周"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "满足公司销售要求，保证公司产品的供应和合理库存",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "PUR_ONTIME",
+       "name": "准时交付率"
+      },
+      {
+       "type": "metric",
+       "ref": "SCM_OOS",
+       "name": "断货率"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "负责供应商的开发、管理与维护",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "供应商开发与维护"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "负责与供应商接洽、谈判，控制采购费用、降低采购成本",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "PUR_COST_DOWN",
+       "name": "采购降本额"
+      }
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "负责签订采购合同，保障合同正常如期的履行，并催讨所欠、退货或索赔款项及返修商品的催缴",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "po_followup",
+       "name": "采购合同与跟单待办（R）"
+      }
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "负责跟踪、监督公司所订购商品的生产、质量检验、包装、运输及交货流程，保证供货质量",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "metric",
+       "ref": "PUR_QC_PASS",
+       "name": "质检合格率"
+      }
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "负责收货、验货与办理入库手续的流程，完成最终采购任务",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "receiving",
+       "name": "收货与入库（R）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-18",
+   "name": "财务分析经理",
+   "unit": "ORG-FIN",
+   "family": "财务",
+   "grade": "M1",
+   "headcount": 1,
+   "incentive": "DEMO-BONUS-01",
+   "data_scope": "all",
+   "roles": [
+    "employee",
+    "finance"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "对不同销售渠道的运营状况进行数据分析、揭示风险、提出改进与管理意见，设计关键指标管理体系与监控",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "metric_owner",
+       "name": "指标 Owner：指标发布审批（A）"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "对业务线的利润情况生成报表并分析问题与解决方案，完成每月或者每季度KPI、收入、成本分析等报告",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "period_close",
+       "name": "关账流程（R）",
+       "freq": "月"
+      },
+      {
+       "type": "process",
+       "ref": "commission_review",
+       "name": "提成核算复核（A）",
+       "freq": "月"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "对于业务部门在业务环节的风险进行管控，如货物保险、客户信用风险、业务条款等进行审核与发表意见",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "业务风险审核"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "对于新业务线、新产品的立项相关的财务分险进行分析",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "launch_review",
+       "name": "立项评审 · 财务意见（C）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "POS-19",
+   "name": "行政专员",
+   "unit": "ORG-ADM",
+   "family": "行政",
+   "grade": "P1",
+   "headcount": 1,
+   "incentive": "DEMO-BONUS-01",
+   "data_scope": "own",
+   "roles": [
+    "employee"
+   ],
+   "duties": [
+    {
+     "seq": 1,
+     "text": "负责客人的接待工作，负责接听电话或者转接电话；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "接待与电话"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "负责协助上级领导处理企业会议或者活动的准备工作，撰写会议纪要；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "ticket.minutes",
+       "name": "会议纪要任务"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "协助公司办公文化工作落地，制定公司流程、制度并，进行员工绩效考评；",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "process",
+       "ref": "policy_publish",
+       "name": "制度发布"
+      }
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "完成领导交代的其他任务。",
+     "source": "岗位职责原表",
+     "anchors": [
+      {
+       "type": "qualitative",
+       "ref": null,
+       "name": "其他任务"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "employee_position_map": {
+  "运营总监": "POS-20",
+  "运营部门经理": "POS-01",
+  "运营主管/专员": "POS-02",
+  "订单与计划管理专家": "POS-03",
+  "数据分析师": "POS-04",
+  "产品开发": "POS-05",
+  "EDM邮件营销专员": "POS-06",
+  "社区运营专员": "POS-07",
+  "广告投放专员": "POS-08",
+  "客服经理": "POS-09",
+  "英语客服": "POS-10",
+  "美工": "POS-11",
+  "文案": "POS-12",
+  "仓储项目经理": "POS-14",
+  "物流助理": "POS-15",
+  "采购经理": "POS-16",
+  "采购主管/采购员": "POS-17",
+  "财务分析经理": "POS-18",
+  "行政专员": "POS-19"
+ },
+ "employee_dept_map": {
+  "运营部": "ORG-OPS",
+  "事业部一（玩具）": "ORG-OPS-BU1",
+  "事业部二（灯具）": "ORG-OPS-BU2",
+  "运营部·计划组": "ORG-OPS-PLN",
+  "市场推广部": "ORG-MKT",
+  "客服部": "ORG-CS",
+  "设计部": "ORG-DSN",
+  "仓库物流部": "ORG-WH",
+  "采购部": "ORG-PUR",
+  "财务部": "ORG-FIN",
+  "行政部": "ORG-ADM"
+ }
+}
