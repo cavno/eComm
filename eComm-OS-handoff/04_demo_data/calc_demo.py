@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-eComm OS 配置基线 V1.1 —— Demo 数据生成器 + 提成参考计算器（金标准）
+eComm OS 配置基线 V1.1 —— Demo 数据生成器 + 提成参考计算器（金标准，Demo 数据包 V1.2：资金效率门槛按滚动 3 个月）
 仅依赖 Python 标准库。运行：python calc_demo.py
 输出：同目录下 01~12 号 CSV / JSON 文件。
 上线后用同一批输入数据在系统中核算，结果应与 10/11/12 号预期结果一致（允许 ±0.01 元舍入差）。
@@ -59,6 +59,8 @@ PARAMS = {
         'progressive': [[0, 50000, 0.02], [50000, 100000, 0.03], [100000, None, 0.04]],
         'gross_ach_coef': [[0, 0.8, 0.6], [0.8, 1.0, 0.9], [1.0, 1.2, 1.0], [1.2, None, 1.2]],
         'payback_rate_threshold': 0.20, 'payback_coef_pass': 1.0, 'payback_coef_fail': 0.9,
+        # PRD v2.0 Q1：资金效率门槛默认按滚动 3 个月（含当月；窗口内无数据的月份不计）
+        'payback_rate_window_months': 3,
         'ded_aging_rate': 0.01, 'ded_longterm_rate': 0.50, 'ded_refund_excess_gross_rate': 0.50,
         'refund_benchmark': {'玩具': 0.04, '灯具': 0.05},
         'deductions_when_gate_failed': False,
@@ -68,12 +70,12 @@ PARAMS = {
         'payout_current': 0.80,
     },
     'DEMO-OPS-02': {
-        'bu_fixed_cost_alloc': 30000, 'gate_min_roi': 2.0, 'rate': 0.015,
+        'bu_fixed_cost_alloc': 30000, 'gate_min_roi': 2.0, 'roi_window_months': 3, 'rate': 0.015,
         'roi_coef': [[2.0, 2.5, 1.0], [2.5, 3.0, 1.1], [3.0, None, 1.2]],
         'cap_salary_multiple': 3.0, 'payout_current': 0.70,
     },
     'DEMO-OPS-03': {
-        'dept_fixed_cost_alloc': 20000, 'gate_min_roi': 2.0, 'rate': 0.008,
+        'dept_fixed_cost_alloc': 20000, 'gate_min_roi': 2.0, 'roi_window_months': 3, 'rate': 0.008,
         'roi_coef': [[2.0, 2.5, 1.0], [2.5, 3.0, 1.1], [3.0, None, 1.2]],
         'cap_salary_multiple': 3.0, 'payout_current': 0.70,
     },
@@ -481,6 +483,17 @@ def add_result(emp, ym, scheme, base, gate, calc, coefs, deduct, cap, pool_out, 
     results.append([ym, NAME[emp], emp, EMP[emp][3], scheme, r2(base), gate, r2(calc), coefs, r2(deduct), cap,
                     r2(pool_out), r2(pool_in), r2(final), r2(current), r2(deferred), release, note])
 
+def window(ym, n):
+    """含当月在内的 n 个自然月中有数据的月份（滚动口径，PRD v2.0 Q1）"""
+    i = MONTHS.index(ym)
+    return MONTHS[max(0, i - n + 1):i + 1]
+
+def scope_sum(emp, months, key):
+    return sum(PA[(c, m)][key] for m in months for c in P(emp, m)['scope'])
+
+def bu_sum(codes, months, key):
+    return sum(PA[(c, m)][key] for m in months for c in codes)
+
 def quarter_end(ym):
     y, m = map(int, ym.split('-'))
     qm = ((m - 1) // 3 + 1) * 3
@@ -505,12 +518,16 @@ for ym in MONTHS:
         margin = s_gross / s_sales if s_sales else 0
         completion = st['sales_actual'] / st['sales_target'] if st['sales_target'] else 0
         payback_rate = (s_payback - s_invest) / s_sales if s_sales else 0
+        wm = window(ym, prm['payback_rate_window_months'])
+        w_sales, w_payback, w_invest = (scope_sum(emp, wm, k) for k in ('销售额', '_payback', '_invest'))
+        payback_rate_r = (w_payback - w_invest) / w_sales if w_sales else 0
+        roi_r = w_payback / w_invest if w_invest else 0
         gross_ach = attr_g / st['attr_gross_target'] if st['attr_gross_target'] else 0
         gate_ok = margin >= prm['gate_min_margin'] and completion >= prm['gate_min_sales_completion']
         gate_txt = f"毛利率 {margin:.1%}{'✓' if margin >= prm['gate_min_margin'] else '✗'}；销售完成率 {completion:.1%}{'✓' if completion >= prm['gate_min_sales_completion'] else '✗'}"
         calc = progressive(max(0, attr_g), prm['progressive']) if gate_ok else 0.0
         c1 = tier_lookup(prm['gross_ach_coef'], gross_ach)
-        c2 = prm['payback_coef_pass'] if payback_rate >= prm['payback_rate_threshold'] else prm['payback_coef_fail']
+        c2 = prm['payback_coef_pass'] if payback_rate_r >= prm['payback_rate_threshold'] else prm['payback_coef_fail']
         c3 = pc[perf_grade(emp, ym)]
         after_coef = calc * c1 * c2 * c3
         deduct = 0.0
@@ -543,11 +560,11 @@ for ym in MONTHS:
             note = (note + '；' if note else '') + f'触发封顶 {cap}'
         pool_out = capped * prm['team_pool_rate']
         personal = capped - pool_out
-        pre_pool[emp] = (personal, pool_out, gate_txt, calc, f"毛利达成{gross_ach:.1%}→{c1}；回款率{payback_rate:.1%}→{c2}；绩效{perf_grade(emp, ym)}→{c3}",
+        pre_pool[emp] = (personal, pool_out, gate_txt, calc, f"毛利达成{gross_ach:.1%}→{c1}；滚动回款率{payback_rate_r:.1%}→{c2}；绩效{perf_grade(emp, ym)}→{c3}",
                          deduct, cap, note, attr_g)
         trace.append([ym, NAME[emp], 'DEMO-OPS-01', f"归属毛利={r2(attr_g)}；归属目标毛利={r2(st['attr_gross_target'])}；销售额(考核)={r2(st['sales_actual'])}；销售目标={r2(st['sales_target'])}；负责范围={','.join(scope)}；扣减明细={' | '.join(ded_detail) or '无'}"])
         summary_metrics.append([ym, NAME[emp], ','.join(scope), r2(s_sales), r2(s_gross), f'{margin:.2%}', f'{completion:.2%}', f'{gross_ach:.2%}', f'{payback_rate:.2%}',
-                                f'{(s_payback / s_invest if s_invest else 0):.2f}'])
+                                f'{(s_payback / s_invest if s_invest else 0):.2f}', f'{payback_rate_r:.2%}', f'{roi_r:.2f}'])
     # 团队池二次分配（按事业部）
     for bu, members in (('事业部一', ['E102', 'E103']), ('事业部二', ['E202', 'E203'])):
         pool = sum(pre_pool[e][1] for e in members)
@@ -579,7 +596,8 @@ for ym in MONTHS:
         bu_invest[bu] = sum(PA[(c, ym)]['_invest'] for c in codes)
         bu_contrib[bu] = g - PARAMS['DEMO-OPS-02']['bu_fixed_cost_alloc']
         prm2 = PARAMS['DEMO-OPS-02']
-        roi = bu_payback[bu] / bu_invest[bu]
+        wm = window(ym, prm2['roi_window_months'])
+        roi = bu_sum(codes, wm, '_payback') / bu_sum(codes, wm, '_invest')
         emp = BU_MANAGER[bu]
         gate_ok = roi >= prm2['gate_min_roi']
         calc = max(0.0, bu_contrib[bu]) * prm2['rate'] if gate_ok else 0.0
@@ -588,14 +606,16 @@ for ym in MONTHS:
         val = calc * (c1 if gate_ok else 0) * c2
         cap = SALARY[emp] * prm2['cap_salary_multiple']
         final = min(val, cap)
-        add_result(emp, ym, 'DEMO-OPS-02 事业部利润提成', bu_contrib[bu], f"事业部 ROI {roi:.2f}{'✓' if gate_ok else '✗'}（≥ 2，即 1 : 2）",
+        add_result(emp, ym, 'DEMO-OPS-02 事业部利润提成', bu_contrib[bu], f"事业部滚动 ROI {roi:.2f}{'✓' if gate_ok else '✗'}（{wm[0]}~{ym}，≥ {prm2['gate_min_roi']}）",
                    calc, f"ROI系数→{c1}；绩效{perf_grade(emp, ym)}→{c2}", 0, cap, 0, 0, final,
                    final * prm2['payout_current'], final * (1 - prm2['payout_current']), '2026-12-31（年终）',
                    '' if final == val else f'触发封顶 {cap}')
         trace.append([ym, NAME[emp], 'DEMO-OPS-02', f"{bu} 毛利={r2(g)}；分摊固定费用={prm2['bu_fixed_cost_alloc']}；贡献利润={r2(bu_contrib[bu])}；回款={r2(bu_payback[bu])}；商品投入={r2(bu_invest[bu])}"])
     prm3 = PARAMS['DEMO-OPS-03']
     dept_contrib = sum(bu_contrib.values()) - prm3['dept_fixed_cost_alloc']
-    roi_d = sum(bu_payback.values()) / sum(bu_invest.values())
+    all_codes = [p['code'] for p in PARENTS if p['bu'] in BU_MANAGER]
+    wm = window(ym, prm3['roi_window_months'])
+    roi_d = bu_sum(all_codes, wm, '_payback') / bu_sum(all_codes, wm, '_invest')
     gate_ok = roi_d >= prm3['gate_min_roi']
     calc = max(0.0, dept_contrib) * prm3['rate'] if gate_ok else 0.0
     c1 = tier_lookup(prm3['roi_coef'], roi_d) if gate_ok else 0
@@ -603,7 +623,7 @@ for ym in MONTHS:
     val = calc * c1 * c2
     cap = SALARY[DIRECTOR] * prm3['cap_salary_multiple']
     final = min(val, cap)
-    add_result(DIRECTOR, ym, 'DEMO-OPS-03 运营部利润提成', dept_contrib, f"运营部 ROI {roi_d:.2f}{'✓' if gate_ok else '✗'}",
+    add_result(DIRECTOR, ym, 'DEMO-OPS-03 运营部利润提成', dept_contrib, f"运营部滚动 ROI {roi_d:.2f}{'✓' if gate_ok else '✗'}（{wm[0]}~{ym}，≥ {prm3['gate_min_roi']}）",
                calc, f"ROI系数→{c1}；绩效{perf_grade(DIRECTOR, ym)}→{c2}", 0, cap, 0, 0, final,
                final * prm3['payout_current'], final * (1 - prm3['payout_current']), '2026-12-31（年终）')
 
@@ -701,7 +721,8 @@ write_csv('10_预期结果_提成与奖金汇总.csv',
            '交入团队池', '团队池分得', '应发合计', '当期发放', '递延金额', '递延 / 发放时点', '备注'], results)
 write_csv('12_预期结果_计算轨迹与运营指标.csv', ['月份', '员工', '方案', '计算轨迹'], trace)
 write_csv('13_预期结果_运营人员月度指标.csv',
-          ['月份', '员工', '负责父ASIN', '负责范围销售额', '负责范围毛利', '毛利率', '销售目标完成率', '毛利达成率', '回款率', 'ROI（回款 ÷ 商品投入）'],
+          ['月份', '员工', '负责父ASIN', '负责范围销售额', '负责范围毛利', '毛利率', '销售目标完成率', '毛利达成率', '回款率', 'ROI（回款 ÷ 商品投入）',
+           '滚动回款率（3 个月）', '滚动 ROI（3 个月）'],
           summary_metrics)
 
 # 员工、责任归属、分配规则、绩效、参数

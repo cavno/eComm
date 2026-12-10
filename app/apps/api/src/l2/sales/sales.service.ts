@@ -47,6 +47,16 @@ export class SalesService implements OnModuleInit {
     }));
   }
 
+  /** 明细行（含行号、MSKU、日期区间），供业绩归属逐行落库。 */
+  async rowDetails(period: string, grossColumn: string) {
+    return this.db.query<{ id: number; parentAsin: string; parentName: string; msku: string; dateRaw: string; dateFrom: string; gross: number; sales: number }>(
+      `SELECT id::int, parent_asin AS "parentAsin", parent_name AS "parentName", msku, date_raw AS "dateRaw", date_from::text AS "dateFrom",
+              ${numericColumn(grossColumn)}::float8 AS gross, sales::float8 AS sales
+         FROM l2_sales.sales_rows WHERE active AND period = $1 AND parent_asin <> '' ORDER BY id`,
+      [period],
+    );
+  }
+
   async rows(periods: string[], sales: string, gross: string): Promise<FactRow[]> {
     const rows = await this.db.query<{ parent_asin: string; period: string; date_from: string; sales: number; gross: number }>(
       `SELECT parent_asin, period, date_from::text, ${numericColumn(sales)}::float8 AS sales, ${numericColumn(gross)}::float8 AS gross

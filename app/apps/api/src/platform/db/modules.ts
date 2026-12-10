@@ -26,6 +26,7 @@ export function migrationModules(): ModuleMigrations[] {
     { module: 'platform_audit', dir: join(src, 'platform', 'audit', 'migrations') },
     { module: 'platform_org', dir: join(src, 'platform', 'org', 'migrations') },
     { module: 'platform_mdm', dir: join(src, 'platform', 'mdm', 'migrations') },
+    { module: 'platform_config', dir: join(src, 'platform', 'config', 'migrations') },
     { module: 'platform_ingest', dir: join(src, 'platform', 'ingest', 'migrations') },
     { module: 'platform_metrics', dir: join(src, 'platform', 'metrics', 'migrations') },
     { module: 'l2_sales', dir: join(src, 'l2', 'sales', 'migrations') },
