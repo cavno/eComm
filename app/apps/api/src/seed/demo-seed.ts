@@ -17,6 +17,7 @@ import { launchWeeklyImporter, marketMonthlyImporter } from '../l2/lifecycle/lif
 import { demandMonthlyImporter, inventorySnapshotImporter } from '../l2/forecast/forecast.importer';
 import { DEFAULT_FORECAST_SETTINGS, FORECAST_SETTINGS } from '../l2/forecast/forecast.logic';
 import { searchTermImporter } from '../l2/keywords/keywords.importer';
+import { attributionImporter, edmSendsImporter, memberMonthlyImporter } from '../l2/marketing/marketing.importer';
 import { DEFAULT_RULE_PACK, KEYWORD_RULE_PACK, RulePack } from '../l2/keywords/keywords.logic';
 import { DEFAULT_LIFECYCLE_RULES, G0_ITEMS, LaunchParams, LIFECYCLE_RULES } from '../l2/lifecycle/lifecycle.logic';
 
@@ -457,6 +458,79 @@ export async function importStage2dDemo(pool: Pool, dir: string, log: (m: string
     for (const { code, ...p } of kw.packs) {
       const params: RulePack = { ...DEFAULT_RULE_PACK, ...p, thresholds: { ...DEFAULT_RULE_PACK.thresholds, ...p.thresholds } };
       if (await seedConfig(c, KEYWORD_RULE_PACK, code, p.name, params, '玩具批处理引擎 / 关键词结构分析台 / 搜索词分组台')) log(`[seed] 已发布关键词规则包 ${code} v1`);
+    }
+    await c.query('COMMIT');
+  } catch (e) {
+    await c.query('ROLLBACK');
+    throw e;
+  } finally {
+    c.release();
+  }
+}
+
+export const DEMO_MKT_ATTR_FILE = 'mkt_attribution_2026-09_11.csv';
+export const DEMO_MKT_EDM_FILE = 'mkt_edm_sends_2026-09_11.csv';
+export const DEMO_MKT_MEMBERS_FILE = 'mkt_members_2026-06_11.csv';
+
+type DemoCampaign = {
+  code: string; name: string; channel: string; parents: string[]; owner: string; budget: number; start: string; end: string; tags: string[]; codes: string[];
+  target: number | null; plan: string; status: 'draft' | 'submitted' | 'approved' | 'closed'; approver?: string; cost?: number; review?: string;
+};
+/** Demo 营销活动（虚构）：归因标识与 gen_stage2e.py 对应；TT-SPARK-01 故意不登记，演示“归因标识未关联活动”。 */
+export const DEMO_CAMPAIGNS: DemoCampaign[] = [
+  { code: 'MKT-2610-EDM-PRIME', name: 'Prime 会员日玩具 EDM', channel: 'edm', parents: ['B0TOYT0100', 'B0TOYT0200', 'B0TOYT0300'], owner: 'E403', budget: 3000, start: '2026-10-06', end: '2026-10-09',
+    tags: ['EDM-PD-OCT'], codes: ['PDKIDS15'], target: 15000, plan: '会员分群：近 90 天打开过邮件的家长用户；预告 + 最后 48 小时两封', status: 'closed', approver: 'E101', cost: 2600,
+    review: '分群后打开率 31%，高于周报；优惠码贡献约三成订单。下次把预告提前到 3 天前，并给未打开者补发一次。' },
+  { code: 'MKT-2610-CMTY-HWN', name: '万圣节会员活动（Facebook 群组）', channel: 'community', parents: ['B0LGTL0300', 'B0LGTL0100'], owner: 'E404', budget: 4000, start: '2026-10-15', end: '2026-10-31',
+    tags: ['FB-HWN-26'], codes: ['SPOOKY10'], target: 15000, plan: '群内晒图抽奖 + 专属 9 折码，拉新同时带动星空投影灯', status: 'closed', approver: 'E201', cost: 4200,
+    review: '群组新增 306 人、活跃率回升；奖品成本超预算 5%。晒图内容可复用到详情页 A+。' },
+  { code: 'MKT-2611-INF-STAR', name: '红人合作：星空投影灯开箱', channel: 'influencer', parents: ['B0LGTL0300'], owner: 'E404', budget: 12000, start: '2026-11-01', end: '2026-11-15',
+    tags: ['INF-STAR-01', 'INF-STAR-02'], codes: [], target: 60000, plan: '2 位家居类红人：长视频开箱 + 短视频种草，各自独立归因标签', status: 'closed', approver: 'E201', cost: 11500,
+    review: '长视频转化率明显高于短视频；获客成本偏高（约 ¥46 / 单），下次改按归因销售额阶梯付费。' },
+  { code: 'MKT-2611-EDM-BF', name: '黑五网一 EDM 系列', channel: 'edm', parents: [], owner: 'E403', budget: 5000, start: '2026-11-20', end: '2026-12-01',
+    tags: ['EDM-BF-26'], codes: ['BFVIP20'], target: 40000, plan: '全店：抢先看、开场、VIP 加码、最后一天、网一返场共 5 封', status: 'approved', approver: 'E001' },
+  { code: 'MKT-2611-DEAL-BF', name: '站外 Deal：黑五玩具', channel: 'deal', parents: ['B0TOYT0200', 'B0TOYT0300'], owner: 'E404', budget: 6000, start: '2026-11-24', end: '2026-11-30',
+    tags: [], codes: ['DEALBF25'], target: 20000, plan: 'Deal 站首页位 + 专属 75 折码（单码限用一次）', status: 'approved', approver: 'E101' },
+  { code: 'MKT-2612-EDM-XMAS', name: '圣诞礼物指南 EDM', channel: 'edm', parents: ['B0TOYT0100', 'B0TOYT0200', 'B0TOYT0300'], owner: 'E403', budget: 3500, start: '2026-12-15', end: '2026-12-22',
+    tags: ['EDM-XMAS-26'], codes: ['XMAS15'], target: 18000, plan: '按孩子年龄段分 3 组推送礼物指南，最后发货日提醒', status: 'submitted' },
+  { code: 'MKT-2612-CMTY-NY', name: '新年会员抽奖（Discord）', channel: 'community', parents: ['B0LGTL0100'], owner: 'E404', budget: 1500, start: '2026-12-28', end: '2027-01-05',
+    tags: ['DC-NY-27'], codes: [], target: null, plan: '草稿：奖品与规则待定', status: 'draft' },
+];
+
+/** 阶段 2：站外营销——归因明细、邮件发送、会员与私域（gen_stage2e.py 生成，虚构）与 Demo 营销活动。 */
+export async function importStage2eDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
+  await runJobs(
+    pool,
+    dir,
+    [
+      [attributionImporter, DEMO_MKT_ATTR_FILE, ''],
+      [edmSendsImporter, DEMO_MKT_EDM_FILE, ''],
+      [memberMonthlyImporter, DEMO_MKT_MEMBERS_FILE, ''],
+    ],
+    log,
+  );
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    if (!(await c.query(`SELECT 1 FROM l2_marketing.campaigns LIMIT 1`)).rowCount) {
+      const emp = new Map((await c.query<{ empNo: string; id: string; name: string }>(`SELECT emp_no AS "empNo", id, name FROM platform_org.employees`)).rows.map((r) => [r.empNo, r]));
+      for (const x of DEMO_CAMPAIGNS) {
+        const owner = emp.get(x.owner);
+        const appr = x.approver ? emp.get(x.approver) : undefined;
+        if (!owner) throw new Error(`Demo 营销活动负责人不存在：${x.owner}`);
+        const submitted = x.status === 'draft' ? null : `${x.start}T10:00:00+08:00`;
+        const subAt = submitted ? new Date(Date.parse(submitted) - 7 * 86_400_000).toISOString() : null;
+        const decAt = appr && subAt ? new Date(Date.parse(subAt) + 86_400_000).toISOString() : null;
+        await c.query(
+          `INSERT INTO l2_marketing.campaigns(code, name, channel, parent_asins, owner_id, budget, start_date, end_date, tags, promo_codes, target_sales, plan_note, status,
+                  actual_cost, review_note, created_at, submitted_at, decided_name, decided_at, decision_note, closed_at)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15, coalesce($16::timestamptz, now()), $16, $17, $18, $19, $20)`,
+          [x.code, x.name, x.channel, x.parents, owner.id, x.budget, x.start, x.end, x.tags, x.codes, x.target, x.plan, x.status,
+           x.cost ?? null, x.review ?? null, subAt, appr?.name ?? null, decAt, appr ? 'Demo 种子' : null,
+           x.status === 'closed' ? new Date(Date.parse(`${x.end}T18:00:00+08:00`) + 16 * 86_400_000).toISOString() : null],
+        );
+      }
+      log(`[seed] 已写入 ${DEMO_CAMPAIGNS.length} 个 Demo 营销活动`);
     }
     await c.query('COMMIT');
   } catch (e) {

@@ -40,6 +40,7 @@ import { AdStrategy } from './pages/AdStrategy';
 import { LifecycleGears, LifecycleLaunch, LifecycleLaunches } from './pages/Lifecycle';
 import { Forecast } from './pages/Forecast';
 import { Keywords } from './pages/Keywords';
+import { Marketing } from './pages/Marketing';
 import './styles.css';
 
 function App() {
@@ -81,6 +82,7 @@ function App() {
         <Route path="lifecycle/gears" element={<LifecycleGears />} />
         <Route path="forecast" element={<Forecast />} />
         <Route path="keywords" element={<Keywords />} />
+        <Route path="marketing" element={<Marketing />} />
         <Route path="lifecycle/launches" element={<LifecycleLaunches />} />
         <Route path="lifecycle/launches/:id" element={<LifecycleLaunch />} />
         <Route path="incentive/runs" element={<Incentive />} />

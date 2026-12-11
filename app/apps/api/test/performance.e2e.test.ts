@@ -48,9 +48,9 @@ describe('M5 绩效：考核方案 · 评分 · 校准 · 确认与申诉 · 归
     await app?.close();
   });
 
-  it('6 个岗位考核方案已发布，且都通过校验（含成对指标）', async () => {
+  it('8 个岗位考核方案已发布，且都通过校验（含成对指标）', async () => {
     const schemes = (await request(server()).get('/api/config/schemes?type=appraisal_scheme').set(admin).expect(200)).body as { code: string; activeVersion: { id: number } }[];
-    assert.deepEqual(schemes.map((s) => s.code), ['KPI-POS-01', 'KPI-POS-02', 'KPI-POS-03', 'KPI-POS-08', 'KPI-POS-10', 'KPI-POS-20']);
+    assert.deepEqual(schemes.map((s) => s.code), ['KPI-POS-01', 'KPI-POS-02', 'KPI-POS-03', 'KPI-POS-06', 'KPI-POS-07', 'KPI-POS-08', 'KPI-POS-10', 'KPI-POS-20']);
     for (const s of schemes) {
       const { versionId } = (await request(server()).post(`/api/config/versions/${s.activeVersion.id}/copy`).set(admin).send({ effectiveFrom: '2027-01-01' }).expect(201)).body;
       const v = (await request(server()).post(`/api/config/versions/${versionId}/validate`).set(admin).expect(201)).body;
@@ -77,9 +77,9 @@ describe('M5 绩效：考核方案 · 评分 · 校准 · 确认与申诉 · 归
     assert.ok(v.errors.some((e) => e.includes('intent')));
   });
 
-  it('生成考核单：适用岗位的 12 人，自动取数并冻结', async () => {
+  it('生成考核单：适用岗位的 14 人，自动取数并冻结', async () => {
     const r = (await request(server()).post(`/api/performance/periods/${P}/generate`).set(admin).expect(201)).body;
-    assert.equal(r.created, 12);
+    assert.equal(r.created, 14);
     const again = (await request(server()).post(`/api/performance/periods/${P}/generate`).set(admin).expect(201)).body;
     assert.equal(again.created, 0);
     const d = (await request(server()).get(`/api/performance/appraisals/${await byEmp(admin, 'E102')}`).set(admin).expect(200)).body as { items: Item[] };
@@ -130,7 +130,7 @@ describe('M5 绩效：考核方案 · 评分 · 校准 · 确认与申诉 · 归
     await request(server()).post(`/api/performance/appraisals/${sun}/calibrate`).set(admin).send({ grade: 'B' }).expect(400);
     await request(server()).post(`/api/performance/appraisals/${sun}/calibrate`).set(admin).send({ grade: 'B', note: '强制分布：A 档名额已满' }).expect(201);
     const rel = (await request(server()).post(`/api/performance/periods/${P}/release`).set(admin).expect(201)).body;
-    assert.equal(rel.byStatus.released, 12);
+    assert.equal(rel.byStatus.released, 14);
     assert.equal(rel.calibrated, 1);
 
     const zhang = await login('zhang', 'zhang-pw-123');
@@ -143,8 +143,8 @@ describe('M5 绩效：考核方案 · 评分 · 校准 · 确认与申诉 · 归
     const res = (await request(server()).post(`/api/performance/appeals/${ap.appeals[0].id}/resolve`).set(admin).send({ accept: false, note: '维持校准结果' }).expect(201)).body;
     assert.equal(res.finalGrade, 'B');
     const arc = (await request(server()).post(`/api/performance/periods/${P}/archive`).set(admin).expect(201)).body;
-    assert.equal(arc.byStatus.archived, 12);
-    assert.equal(arc.autoConfirmed, 10);
+    assert.equal(arc.byStatus.archived, 14);
+    assert.equal(arc.autoConfirmed, 12);
     assert.deepEqual(arc.appeals, { total: 1, open: 0, changed: 0 });
 
     // 提成核算引用归档后的等级：孙七 11 月由导入的 A 变为 B
