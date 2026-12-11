@@ -180,7 +180,7 @@ export const CATALOG: DomainManifest[] = [
       tool('toys-keyword-batch-engine', '玩具万级关键词批处理引擎', 'toys-keyword-batch-engine', '六分舱建组、三层否定、跨批次 Diff'),
       tool('ad_logic_lab', '广告投放逻辑实验台（M0–M7）', 'ad_logic_lab', '护栏、统计检验与七步诊断'),
       { code: 'ads-daily', name: '广告日报', kind: 'native', route: '/ads/daily', phase: '阶段 2', description: '日粒度广告数据（领星广告日报 / Ads API）：父 ASIN 的 ACOS、ROAS、CTR、CPC、CVR、TACOS，逐日花费与月末动作，与销售明细广告费对账', permission: 'l2.ads.view' },
-      planned('ad-strategy-policy', '广告策略包', '阶段 2', '保守 / 敏捷两套预设，i.i.d. 熔断强制前置'),
+      { code: 'ad-strategy-policy', name: '广告策略包与诊断', kind: 'native', route: '/ads/strategy', phase: '阶段 2', description: '按组合角色选用保守 / 敏捷策略包；数据准入（i.i.d.）、大数定律、熔断器强制前置；目标 ACOS 区间与批量阻尼调价（±30% 护栏）；老品三本账（防御 / 效率 / 探索）按舱位归账与偏离告警；优化记录', permission: 'l2.ads.view' },
     ],
   },
   {

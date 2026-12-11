@@ -12,6 +12,7 @@ import { readCsv } from './csv';
 import { DEFAULT_TICKET_SLA, TICKET_SLA } from '../platform/ticket/ticket.config';
 import { CERT_REQUIREMENT, DEFAULT_CERT_REQUIREMENT } from '../l2/compliance/compliance.config';
 import { DEMO_ADS_RULE_SET, RULE_SET } from '../platform/rules/rules.config';
+import { AD_STRATEGY, DEFAULT_AD_STRATEGY } from '../l2/ads/strategy.config';
 
 /**
  * M2 种子数据：组织版本 V1（配置基线 V1.1 第 1 节）、19 个岗位与职责落点（PRD v2.0 第 5.3 节）、
@@ -308,6 +309,7 @@ export async function importStage2bDemo(pool: Pool, dir: string, log: (m: string
     await c.query('BEGIN');
     if (await seedConfig(c, TICKET_SLA, 'TICKET-SLA', '需求单类型与时限', DEFAULT_TICKET_SLA, 'PRD v2.0 §8.3')) log('[seed] 已发布需求单类型与时限 TICKET-SLA v1');
     if (await seedConfig(c, CERT_REQUIREMENT, 'CERT-REQ', '必备认证（玩具 / 灯具）', DEFAULT_CERT_REQUIREMENT, 'PRD v2.0 §8.4')) log('[seed] 已发布必备认证 CERT-REQ v1');
+    if (await seedConfig(c, AD_STRATEGY, 'AD-STRATEGY', '广告策略包（保守 / 敏捷）', DEFAULT_AD_STRATEGY, 'PRD v2.0 D4')) log('[seed] 已发布广告策略包 AD-STRATEGY v1');
     if (await seedConfig(c, RULE_SET, 'ADS-RULES', '广告调整规则（Demo）', DEMO_ADS_RULE_SET, 'PRD v2.0 §6.6 假设参数表')) log('[seed] 已发布规则集 ADS-RULES v1');
     const emp = new Map((await c.query<{ empNo: string; id: string; name: string }>(`SELECT emp_no AS "empNo", id, name FROM platform_org.employees`)).rows.map((r) => [r.empNo, r]));
     if (!(await c.query(`SELECT 1 FROM platform_ticket.tickets LIMIT 1`)).rowCount) {
