@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { Caliber } from './caliber';
 
 /**
  * 指标中心的数据源契约（依赖倒置）：L1 指标中心只定义接口，
@@ -39,11 +40,12 @@ export interface PersonMonthFacts {
   scope: string[];
 }
 
+/** 事实数据源。caliber 省略时为结算口径（默认）。 */
 export interface FactProvider {
   /** 有生效数据的月份（倒序） */
-  periods(): Promise<string[]>;
-  parentMonth(periods: string[], measures: string[]): Promise<ParentMonthFacts[]>;
-  rows(periods: string[], salesColumn: string, grossColumn: string): Promise<FactRow[]>;
+  periods(caliber?: Caliber): Promise<string[]>;
+  parentMonth(periods: string[], measures: string[], caliber?: Caliber): Promise<ParentMonthFacts[]>;
+  rows(periods: string[], salesColumn: string, grossColumn: string, caliber?: Caliber): Promise<FactRow[]>;
 }
 
 export interface TargetProvider {

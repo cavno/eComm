@@ -1,6 +1,7 @@
 import { Controller, Get, Post, Body, Query, Req } from '@nestjs/common';
 import type { Request } from 'express';
 import { AuthUser, RequirePermission } from '../../platform/identity/permissions';
+import { parseCaliber } from '../../platform/metrics/caliber';
 import { AttributionService } from './attribution.service';
 
 type AuthedRequest = Request & { user: AuthUser };
@@ -11,8 +12,8 @@ export class AttributionController {
 
   @Post('runs')
   @RequirePermission('l3.attribution.run')
-  compute(@Body() body: { period: string }, @Req() req: AuthedRequest) {
-    return this.attribution.compute(body?.period, req.user);
+  compute(@Body() body: { period: string; caliber?: string }, @Req() req: AuthedRequest) {
+    return this.attribution.compute(body?.period, req.user, parseCaliber(body?.caliber));
   }
 
   @Get('runs')

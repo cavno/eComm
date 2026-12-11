@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Param, ParseIntPipe, Post, Query, Req } from '@nestjs/common';
 import type { Request } from 'express';
 import { AuthUser, RequirePermission } from '../../platform/identity/permissions';
+import { parseCaliber } from '../../platform/metrics/caliber';
 import { IncentiveHealthService } from '../incentive/health.service';
 import { PackService } from './pack.service';
 import { ReviewService } from './review.service';
@@ -17,8 +18,15 @@ export class ReviewController {
 
   @Get('cockpit')
   @RequirePermission('l3.review.view')
-  cockpit(@Req() req: AuthedRequest, @Query('period') period?: string) {
-    return this.review.cockpit(req.user, period || undefined);
+  cockpit(@Req() req: AuthedRequest, @Query('period') period?: string, @Query('caliber') caliber?: string) {
+    return this.review.cockpit(req.user, period || undefined, parseCaliber(caliber));
+  }
+
+  /** 口径差异对账表（结算 vs 发货，按人与父 ASIN，按原因分解），按数据范围过滤。 */
+  @Get('caliber-diff')
+  @RequirePermission('l3.review.view')
+  caliberDiff(@Req() req: AuthedRequest, @Query('period') period: string) {
+    return this.health.caliberDiffFor(period, req.user);
   }
 
   @Get('incentive-health')

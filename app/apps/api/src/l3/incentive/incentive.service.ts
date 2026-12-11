@@ -7,6 +7,7 @@ import { IngestRegistry } from '../../platform/ingest/ingest.registry';
 import { round2 } from '../../platform/ingest/normalize';
 import { AuthUser, hasPermission } from '../../platform/identity/permissions';
 import { MdmService } from '../../platform/mdm/mdm.service';
+import { Caliber, caliberLabel, DEFAULT_CALIBER } from '../../platform/metrics/caliber';
 import { MetricsRegistry } from '../../platform/metrics/metrics.registry';
 import { MetricsService } from '../../platform/metrics/metrics.service';
 import { OrgService } from '../../platform/org/org.service';
@@ -33,6 +34,8 @@ function lastDay(ym: string) {
 
 interface Settings extends IncSettings {
   basis?: string;
+  /** 核算口径（PRD v1.0 §17.3）：settlement 结算口径（默认）/ shipping 发货口径 */
+  caliber?: Caliber;
   target_version?: string | null;
   fact_columns?: { longterm_storage?: string };
 }
@@ -119,11 +122,11 @@ export class IncentiveService implements OnModuleInit {
     if (!PERIOD_RE.test(period ?? '')) throw new BadRequestException('期间格式应为 YYYY-MM');
     const { facts, targets } = this.metrics;
     if (!facts || !targets) throw new BadRequestException('指标数据源未就绪');
-    const monthsWithData = (await facts.periods()).sort();
-    if (!monthsWithData.includes(period)) throw new BadRequestException(`${period} 没有销售明细`);
-
     const settingsRow = await this.settingsFor(period);
     const settings: Settings = override?.settings ?? settingsRow.params;
+    const caliber: Caliber = settings.caliber ?? DEFAULT_CALIBER;
+    const monthsWithData = (await facts.periods(caliber)).sort();
+    if (!monthsWithData.includes(period)) throw new BadRequestException(`${period} 没有${caliberLabel(caliber)}销售明细`);
     const schemeRows = await this.schemesFor(period);
     const schemes: IncScheme[] = schemeRows.map((s) => ({
       code: s.schemeCode,
@@ -146,7 +149,7 @@ export class IncentiveService implements OnModuleInit {
     }
     const measures = [...new Set([...cal.measures, ltCol])];
     const pm = new Map<string, IncParentMonth>();
-    for (const f of await facts.parentMonth(windowAll, measures)) {
+    for (const f of await facts.parentMonth(windowAll, measures, caliber)) {
       const v = f.values;
       pm.set(`${f.parentAsin}|${f.period}`, {
         sales: v[cal.sales],
@@ -168,7 +171,7 @@ export class IncentiveService implements OnModuleInit {
     let rows: { parentAsin: string; dateFrom: string; gross: number; sales: number }[] = [];
     for (const m of windowAll) {
       const { engine: eng } = await this.attribution.engineFor(m);
-      const det = await this.sales.rowDetails(m, cal.gross);
+      const det = await this.sales.rowDetails(m, cal.gross, caliber);
       const r = det.map((x) => ({ parentAsin: x.parentAsin, period: m, dateFrom: x.dateFrom, sales: x.sales, gross: x.gross }));
       for (const p of eng.personMonths(r, m === period ? tg : [])) people.set(`${p.employeeId}|${m}`, p);
       if (m === period) {
@@ -226,6 +229,7 @@ export class IncentiveService implements OnModuleInit {
       ]),
       targetVersion,
       prevRunId,
+      caliber,
     };
   }
 
@@ -241,14 +245,24 @@ export class IncentiveService implements OnModuleInit {
   async compute(period: string, user: AuthUser | null) {
     if (!PERIOD_RE.test(period ?? '')) throw new BadRequestException('期间格式应为 YYYY-MM');
     if (await this.config.isLocked(period)) throw new BadRequestException(`${period} 已锁定（核算已确认），不能重算`);
-    const { input, schemes, versions, targetVersion, prevRunId } = await this.assemble(period);
-    // 月度流程：归属明细先落库（明细下钻与核对用），未计算时随提成一起计算
-    const attrRuns = (await this.attribution.runs(period)) as { status: string }[];
-    if (!attrRuns.some((r) => r.status === 'current')) await this.attribution.compute(period, user);
+    const { input, schemes, versions, targetVersion, prevRunId, caliber } = await this.assemble(period);
+    // 月度流程：归属明细先落库（明细下钻与核对用），未计算或口径不同时按提成口径重算
+    const attrRuns = (await this.attribution.runs(period)) as { status: string; caliber: string }[];
+    if (!attrRuns.some((r) => r.status === 'current' && r.caliber === caliber)) await this.attribution.compute(period, user, caliber);
     const out = this.run(input, schemes);
     const later = await this.db.query<{ period: string }>(`SELECT period FROM l3_incentive.runs WHERE period > $1 AND status <> 'superseded' ORDER BY period`, [period]);
     const warnings = [...new Set(out.warnings)];
     if (later.length) warnings.push(`之后的期间 ${later.map((r) => r.period).join('、')} 已有核算结果，结转可能变化，请按顺序重算`);
+    // 口径切换（PRD v1.0 §17.3.4）：月度汇总数据无法逐单去重，切换月的跨期差额需财务核对后以调整项处理
+    if (prevRunId) {
+      const [pr] = await this.db.query<{ caliber: string | null }>(`SELECT stats->>'caliber' AS caliber FROM l3_incentive.runs WHERE id = $1`, [prevRunId]);
+      const prevCal = (pr?.caliber ?? DEFAULT_CALIBER) as Caliber;
+      if (prevCal !== caliber)
+        warnings.push(
+          `核算口径由 ${caliberLabel(prevCal)} 切换为 ${caliberLabel(caliber)}：${prevCal === 'settlement' ? '上期已发货、本期才结算的订单可能漏计' : '上期已按发货计提、本期结算的订单可能重复计提'}。` +
+            `月度汇总明细无法逐单去重，请对照口径差异对账表核对后，通过提成申诉调整处理（逐单计提台账待订单级数据接入）`,
+        );
+    }
     const total = (k: 'final' | 'current' | 'deferred') => round2(out.results.reduce((t, r) => t + round2(r[k]), 0));
     const stats = {
       results: out.results.length,
@@ -258,6 +272,7 @@ export class IncentiveService implements OnModuleInit {
       deferred: total('deferred'),
       targetVersion,
       prevRunId,
+      caliber,
       buContrib: Object.fromEntries(Object.entries(out.shared.buContrib).map(([k, v]) => [k, round2(v)])),
       deptContrib: out.shared.deptContrib == null ? null : round2(out.shared.deptContrib),
     };

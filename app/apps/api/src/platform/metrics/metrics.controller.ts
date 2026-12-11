@@ -1,6 +1,7 @@
 import { Controller, Get, Query, Req } from '@nestjs/common';
 import type { Request } from 'express';
 import { AuthUser, RequirePermission } from '../identity/permissions';
+import { parseCaliber } from './caliber';
 import { MetricsService } from './metrics.service';
 
 type AuthedRequest = Request & { user: AuthUser };
@@ -18,14 +19,21 @@ export class MetricsController {
 
   @Get('periods')
   @RequirePermission('platform.metrics.view')
-  periods() {
-    return this.metrics.periods();
+  periods(@Query('caliber') caliber?: string) {
+    return this.metrics.periods(parseCaliber(caliber));
   }
 
-  /** 经营指标看板：?period=YYYY-MM&version=规划版本 */
+  /** 各口径有数据的月份。 */
+  @Get('calibers')
+  @RequirePermission('platform.metrics.view')
+  calibers() {
+    return this.metrics.caliberPeriods();
+  }
+
+  /** 经营指标看板：?period=YYYY-MM&version=规划版本&caliber=settlement|shipping */
   @Get('board')
   @RequirePermission('platform.metrics.view')
-  board(@Req() req: AuthedRequest, @Query('period') period: string, @Query('version') version?: string) {
-    return this.metrics.board(req.user, period, version || undefined);
+  board(@Req() req: AuthedRequest, @Query('period') period: string, @Query('version') version?: string, @Query('caliber') caliber?: string) {
+    return this.metrics.board(req.user, period, version || undefined, parseCaliber(caliber));
   }
 }

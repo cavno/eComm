@@ -41,6 +41,8 @@ export interface ItemSpec {
 
 export interface AppraisalParams {
   positions: string[];
+  /** 指标取数口径：settlement 结算口径（默认）/ shipping 发货口径（PRD v1.0 §17.3.2 方案级口径） */
+  caliber?: 'settlement' | 'shipping';
   intent?: { encourages?: string; risks?: string };
   cap?: number;
   grade_bands: [number | null, number | null, string][];

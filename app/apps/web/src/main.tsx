@@ -27,6 +27,8 @@ import { Portfolio } from './pages/Portfolio';
 import { Cockpit } from './pages/Cockpit';
 import { IncentiveHealth } from './pages/IncentiveHealth';
 import { ReviewPacks } from './pages/ReviewPacks';
+import { AdsDaily } from './pages/AdsDaily';
+import { CaliberDiff } from './pages/CaliberDiff';
 import { Actions } from './pages/Actions';
 import { Performance } from './pages/Performance';
 import './styles.css';
@@ -59,6 +61,8 @@ function App() {
         <Route path="review/incentive-health" element={<IncentiveHealth />} />
         <Route path="review/packs" element={<ReviewPacks />} />
         <Route path="review/actions" element={<Actions />} />
+        <Route path="review/caliber-diff" element={<CaliberDiff />} />
+        <Route path="ads/daily" element={<AdsDaily />} />
         <Route path="incentive/runs" element={<Incentive />} />
         <Route path="incentive/detail" element={<IncentiveDetail />} />
         <Route path="incentive/payouts" element={<Payouts />} />

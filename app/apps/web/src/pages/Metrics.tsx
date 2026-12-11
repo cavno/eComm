@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../lib/api';
+import { CALIBER_NAMES, Caliber, CaliberToggle } from '../components/CaliberToggle';
 
 type Num = number | null;
 interface Block {
@@ -36,6 +37,7 @@ export function Metrics({ initialTab = 'people' }: { initialTab?: 'people' | 'un
   const [periods, setPeriods] = useState<string[]>([]);
   const [period, setPeriod] = useState('');
   const [version, setVersion] = useState('');
+  const [caliber, setCaliber] = useState<Caliber>('settlement');
   const [board, setBoard] = useState<Board | null>(null);
   const [defs, setDefs] = useState<Def[]>([]);
   const [error, setError] = useState('');
@@ -49,9 +51,9 @@ export function Metrics({ initialTab = 'people' }: { initialTab?: 'people' | 'un
   }, []);
   useEffect(() => {
     if (!period) return;
-    const q = new URLSearchParams({ period, ...(version ? { version } : {}) });
+    const q = new URLSearchParams({ period, caliber, ...(version ? { version } : {}) });
     void api<Board>(`/api/metrics/board?${q}`).then(setBoard, (e) => setError(e.message));
-  }, [period, version]);
+  }, [period, version, caliber]);
 
   if (error) return <p className="error">{error}</p>;
   const r3 = board ? `${board.window[0]} ~ ${board.period}` : '';
@@ -60,7 +62,7 @@ export function Metrics({ initialTab = 'people' }: { initialTab?: 'people' | 'un
       <h2>{initialTab === 'parents' ? '利润报表' : '指标中心'}</h2>
       <p className="muted">
         口径唯一：所有比率先聚合后相除；资金效率类指标同时给出当月与滚动 3 个月口径（Q1 确认滚动口径为门槛默认口径）。
-        考核、提成、看板只能引用这里注册的指标。
+        考核、提成、看板只能引用这里注册的指标。当前为{CALIBER_NAMES[caliber]}，默认结算口径，可切换为发货口径（需导入发货口径销售明细）。
       </p>
       <div className="tabs">
         {(['people', 'units', 'parents', 'defs'] as const).map((t) => (
@@ -74,6 +76,7 @@ export function Metrics({ initialTab = 'people' }: { initialTab?: 'people' | 'un
             目标版本 <select value={version || board?.targetVersion || ''} onChange={(e) => setVersion(e.target.value)}>
               {(board?.targetVersions ?? []).map((v) => <option key={v}>{v}</option>)}
             </select>
+            <CaliberToggle value={caliber} onChange={setCaliber} />
           </span>
         )}
       </div>

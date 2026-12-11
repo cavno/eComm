@@ -1,3 +1,4 @@
+import { CALIBERS, isCaliber } from '../../platform/metrics/caliber';
 import { AppraisalParams, ItemSpec } from './appraisal.engine';
 
 export const APPRAISAL_SCHEME = 'appraisal_scheme';
@@ -31,6 +32,7 @@ export function validateAppraisal(raw: Record<string, unknown>, metricDefs: Metr
   const errors: string[] = [];
   const defs = new Map(metricDefs.map((d) => [d.code, d]));
   if (!Array.isArray(p.positions) || !p.positions.length) errors.push('positions 应为适用岗位编码数组');
+  if (p.caliber != null && !isCaliber(p.caliber)) errors.push(`caliber 应为 ${Object.keys(CALIBERS).join(' / ')}`);
   else for (const c of p.positions) if (!positions.includes(c)) errors.push(`岗位 ${c} 不存在`);
   if (!p.intent?.encourages?.trim() || !p.intent?.risks?.trim()) errors.push('intent.encourages / intent.risks 必填：方案会鼓励什么行为、可能诱发什么扭曲（PRD v2.0 §6.1）');
   if (!Array.isArray(p.grade_bands) || !p.grade_bands.length) errors.push('grade_bands 应为 [[下限|null, 上限|null, 等级], …]');

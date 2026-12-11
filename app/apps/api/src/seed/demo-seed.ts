@@ -3,7 +3,8 @@ import { basename, join } from 'node:path';
 import { Pool, PoolClient } from 'pg';
 import { commit, prepare } from '../platform/ingest/engine';
 import { Importer } from '../platform/ingest/importer';
-import { salesImporter } from '../l2/sales/sales.importer';
+import { salesImporter, shippingSalesImporter } from '../l2/sales/sales.importer';
+import { adDailyImporter } from '../l2/ads/ads.importer';
 import { targetsImporter } from '../l3/planning/targets.importer';
 import { gradesImporter } from '../l3/performance/grades.importer';
 import { eventsImporter, metricInputsImporter } from '../l3/incentive/inputs.importer';
@@ -28,6 +29,9 @@ export const DEMO_TARGET_VERSION = '2026 Demo 版本 V1';
 export const DEMO_GRADES_FILE = '06_考核结果_绩效等级.csv';
 export const DEMO_EVENTS_FILE = '07_扣减与事件输入.csv';
 export const DEMO_METRICS_FILE = '08_专项指标与费用输入.csv';
+/** 阶段 2 Demo（app/seed/demo，由 gen_stage2.py 从 04 号推导的虚构数据） */
+export const DEMO_ADS_FILE = 'ads_daily_2026-09_11.csv';
+export const DEMO_SHIPPING_FILE = 'sales_shipping_2026-09_11.csv';
 
 interface Anchor {
   type: 'process' | 'metric' | 'qualitative';
@@ -275,6 +279,23 @@ export async function importDemoFacts(pool: Pool, demoDir: string, log: (m: stri
     [eventsImporter, DEMO_EVENTS_FILE, ''],
     [metricInputsImporter, DEMO_METRICS_FILE, ''],
   ];
+  await runJobs(pool, demoDir, jobs, log);
+}
+
+/** 阶段 2：广告日报（日粒度）与发货口径销售明细（app/seed/demo）。 */
+export async function importStage2Demo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
+  await runJobs(
+    pool,
+    dir,
+    [
+      [adDailyImporter, DEMO_ADS_FILE, ''],
+      [shippingSalesImporter, DEMO_SHIPPING_FILE, ''],
+    ],
+    log,
+  );
+}
+
+async function runJobs(pool: Pool, demoDir: string, jobs: [Importer, string, string][], log: (m: string) => void) {
   for (const [importer, file, label] of jobs) {
     const content = readFileSync(join(demoDir, file));
     const p = await prepare(importer, { fileName: basename(file), content, label });

@@ -1,7 +1,7 @@
 import { emptyIssues, Importer, ParsedRow } from '../../platform/ingest/importer';
 import { fnv1a64, HeaderSpec, locateHeader, parseDateCell, parseNumber } from '../../platform/ingest/normalize';
 import { Cell } from '../../platform/ingest/parse';
-import { DIM_COLUMNS, NUM_COLUMNS, SalesHeader, SALES_HEADERS } from './columns';
+import { CALIBER_SCOPE, DIM_COLUMNS, NUM_COLUMNS, SalesCaliber, SalesHeader, SALES_HEADERS } from './columns';
 
 const REQUIRED: SalesHeader[] = ['国家', '日期', '店铺', '父品名汇总', 'Listing负责人', '销量', '销售额', '毛利'];
 const UNFILLED_OWNER = '(未填写)';
@@ -26,13 +26,27 @@ const COLUMNS = [
 
 const str = (v: Cell | undefined) => (v == null ? '' : v instanceof Date ? v.toISOString().slice(0, 10) : String(v).trim());
 
-/** 42 列销售明细（财务 / 领星导出），沿用销售明细透视台 v3 的导入规则。 */
-export const salesImporter: Importer = {
-  code: 'sales_detail',
-  name: '销售明细（42 列）',
+const META: Record<SalesCaliber, { code: string; name: string; description: string }> = {
+  settlement: {
+    code: 'sales_detail',
+    name: '销售明细（42 列）',
+    description: '结算口径销售明细：12 个维度列 + 30 个金额 / 数量列；日期可为单日或“起~止”区间',
+  },
+  shipping: {
+    code: 'sales_detail_shipping',
+    name: '销售明细·发货口径（42 列）',
+    description: '发货口径销售明细（领星利润报表按发货时间导出）：列与结算口径完全相同；与结算口径并存，供口径切换与差异对账',
+  },
+};
+
+/** 42 列销售明细（财务 / 领星导出），沿用销售明细透视台 v3 的导入规则。结算 / 发货两种口径共用同一解析规则。 */
+export function makeSalesImporter(caliber: SalesCaliber): Importer {
+  const meta = META[caliber];
+  const scope = CALIBER_SCOPE[caliber];
+  return {
+  ...meta,
   module: 'l2_sales',
   table: 'l2_sales.sales_rows',
-  description: '结算口径销售明细：12 个维度列 + 30 个金额 / 数量列；日期可为单日或“起~止”区间',
   expectedHeaders: SALES_HEADERS,
   requiredHeaders: REQUIRED,
   columns: COLUMNS,
@@ -79,7 +93,9 @@ export const salesImporter: Importer = {
         if (p.bad) issues.badNumber.push({ line, column: h, raw: str(get(arr, h)) });
         return p.v;
       });
-      const fp = fnv1a64([dims['国家'], dims['店铺'], d.from, d.to, dims['MSKU'], dims['SKU'], dims['ASIN'], dims['品名']]);
+      // 结算口径的指纹保持 M3 起的算法不变；其他口径在指纹中带上口径，避免与结算口径行冲突
+      const key = [dims['国家'], dims['店铺'], d.from, d.to, dims['MSKU'], dims['SKU'], dims['ASIN'], dims['品名']];
+      const fp = fnv1a64(scope ? [scope, ...key] : key);
       if (seen.has(fp)) {
         issues.fileDuplicates++;
         continue;
@@ -89,13 +105,17 @@ export const salesImporter: Importer = {
         ...DIM_COLUMNS.flatMap(([h, c]) => (c === 'date_raw' ? [str(rawDate) || d.from, d.from, d.to] : [dims[h]])),
         ...nums,
       ];
-      rows.push({ fp, period: d.from.slice(0, 7), scope: '', values });
+      rows.push({ fp, period: d.from.slice(0, 7), scope, values });
     }
     if (blankOwner) issues.warnings.push(`${blankOwner} 行缺少 Listing负责人，已记为“${UNFILLED_OWNER}”`);
     if (noParent) issues.warnings.push(`${noParent} 行缺少父ASIN，无法参与按父 ASIN 的业绩归属与指标`);
     if (crossMonth) issues.warnings.push(`${crossMonth} 行的日期区间跨月，按起始日所在月份归期`);
     if (issues.badNumber.length) issues.warnings.push(`${issues.badNumber.length} 个数值单元格无法解析，已按 0 处理`);
     const periods = [...new Set(rows.map((r) => r.period))].sort();
-    return { rows, issues, periods, scopes: [''] };
+    return { rows, issues, periods, scopes: [scope] };
   },
-};
+  };
+}
+
+export const salesImporter = makeSalesImporter('settlement');
+export const shippingSalesImporter = makeSalesImporter('shipping');
