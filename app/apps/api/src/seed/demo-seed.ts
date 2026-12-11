@@ -19,6 +19,8 @@ import { DEFAULT_FORECAST_SETTINGS, FORECAST_SETTINGS } from '../l2/forecast/for
 import { searchTermImporter } from '../l2/keywords/keywords.importer';
 import { attributionImporter, edmSendsImporter, memberMonthlyImporter } from '../l2/marketing/marketing.importer';
 import { DEFAULT_RULE_PACK, KEYWORD_RULE_PACK, RulePack } from '../l2/keywords/keywords.logic';
+import { settlementImporter } from '../l2/finance/settlement.importer';
+import { DEFAULT_SETTLEMENT_SETTINGS, SETTLEMENT_SETTINGS } from '../l2/finance/settlement.logic';
 import { DEFAULT_LIFECYCLE_RULES, G0_ITEMS, LaunchParams, LIFECYCLE_RULES } from '../l2/lifecycle/lifecycle.logic';
 
 /**
@@ -581,6 +583,26 @@ export async function importStage2fDemo(pool: Pool, log: (m: string) => void = c
   } finally {
     c.release();
   }
+}
+
+/** 阶段 3 ①：结算对账参数与亚马逊结算交易明细（gen_stage3a.py 生成，虚构，美元）。批次标签 = 店铺编码。 */
+export const DEMO_SETTLEMENT_FILES: [string, string][] = [
+  ['settlement_toys_2026-11.csv', '玩具店-US'],
+  ['settlement_lights_2026-11.csv', '灯具店-US'],
+];
+export async function importStage3aDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    if (await seedConfig(c, SETTLEMENT_SETTINGS, 'SETTLEMENT', '结算对账参数', DEFAULT_SETTLEMENT_SETTINGS, '阶段 3 ROI 评估 §2.1（Demo 汇率 USD 7.10）')) log('[seed] 已发布结算对账参数 SETTLEMENT v1');
+    await c.query('COMMIT');
+  } catch (e) {
+    await c.query('ROLLBACK');
+    throw e;
+  } finally {
+    c.release();
+  }
+  await runJobs(pool, dir, DEMO_SETTLEMENT_FILES.map(([f, shop]) => [settlementImporter, f, shop] as [Importer, string, string]), log);
 }
 
 interface DemoTicket {

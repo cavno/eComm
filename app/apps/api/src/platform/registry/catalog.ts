@@ -248,7 +248,7 @@ export const CATALOG: DomainManifest[] = [
     prdRef: 'D11',
     apps: [
       { code: 'profit-report', name: '利润报表', kind: 'native', route: '/finance/profit', phase: 'M3', description: '父 ASIN / 事业部的销售额、毛利、回款、ROI（当月与滚动 3 个月），结算口径 / 发货口径即时切换', permission: 'platform.metrics.view' },
-      planned('settlement', '结算中心', '阶段 3', 'Settlement / Transaction 逐项解析'),
+      { code: 'settlement', name: '结算中心', kind: 'native', route: '/finance/settlement', phase: '阶段 3', description: '亚马逊结算交易明细（Date Range Transaction）按店铺导入，按规则归入 42 列费用项，与销售明细逐店铺 / 父 ASIN × 月对账；未匹配 MSKU、未分类交易、行合计校验；结算批次与回款（逐单计提台账与在途在下一批）', permission: 'l2.finance.settlement.view' },
     ],
   },
   {

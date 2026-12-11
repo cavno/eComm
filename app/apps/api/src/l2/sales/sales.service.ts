@@ -108,6 +108,25 @@ export class SalesService implements OnModuleInit {
   }
 
   /**
+   * 店铺 × 父 ASIN 的列合计（结算中心对账用，数据库内聚合）：items 为中文数值列名（白名单校验）。
+   */
+  async shopParentSums(period: string, items: readonly string[], caliber?: Caliber) {
+    const select = items.map((h, i) => `sum(${numericColumn(h)})::float8 AS m${i}`).join(', ');
+    const rows = await this.db.query<Record<string, unknown>>(
+      `SELECT shop, parent_asin, max(parent_name) AS parent_name, count(*)::int AS n, ${select} FROM l2_sales.sales_rows
+        WHERE active AND scope = $2 AND period = $1 GROUP BY shop, parent_asin ORDER BY shop, parent_asin`,
+      [period, scopeOf(caliber)],
+    );
+    return rows.map((r) => ({
+      shop: String(r.shop ?? ''),
+      parentAsin: String(r.parent_asin ?? ''),
+      parentName: String(r.parent_name ?? ''),
+      rows: Number(r.n),
+      values: Object.fromEntries(items.map((h, i) => [h, Number(r[`m${i}`]) || 0])) as Record<string, number>,
+    }));
+  }
+
+  /**
    * 日粒度广告费（只取单日行：date_from = date_to），供激励健康度的“月末异常动作”检查。
    * totalRows 为当月全部有效行数，日粒度行为 0 时说明数据是区间汇总，无法判断月末动作。
    */
