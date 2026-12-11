@@ -24,7 +24,7 @@ const daysIn = (ym: string) => {
  * 父 ASIN 解析：广告行自带父 ASIN 时直接用；否则按 Listing 主数据由 MSKU（同店铺优先）或 ASIN 补齐。
  * 解析不到的行计入“未匹配”，不参与按父 ASIN 的汇总。
  */
-const PARENT_SQL = `coalesce(nullif(a.parent_asin, ''),
+export const PARENT_SQL = `coalesce(nullif(a.parent_asin, ''),
   (SELECT l.parent_asin FROM platform_mdm.listings l WHERE a.msku <> '' AND l.msku = a.msku ORDER BY (l.shop_code = a.shop) DESC LIMIT 1),
   (SELECT l.parent_asin FROM platform_mdm.listings l WHERE a.asin <> '' AND l.asin = a.asin LIMIT 1), '')`;
 

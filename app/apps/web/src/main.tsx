@@ -35,6 +35,7 @@ import { Todos } from './pages/Todos';
 import { Breakdown } from './pages/Breakdown';
 import { Tickets } from './pages/Tickets';
 import { Compliance } from './pages/Compliance';
+import { Rules } from './pages/Rules';
 import './styles.css';
 
 function App() {
@@ -62,6 +63,7 @@ function App() {
         <Route path="todos" element={<Todos />} />
         <Route path="tickets" element={<Tickets />} />
         <Route path="compliance/certs" element={<Compliance />} />
+        <Route path="rules" element={<Rules />} />
         <Route path="platform/config" element={<Config />} />
         <Route path="incentive/attribution" element={<Attribution />} />
         <Route path="strategy/portfolio" element={<Portfolio />} />

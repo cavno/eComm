@@ -271,6 +271,7 @@ export const CATALOG: DomainManifest[] = [
       { code: 'master-data', name: '店铺与站点', kind: 'native', route: '/mdm/shops', phase: 'M2', description: '店铺 × 站点与所属事业部', permission: 'platform.mdm.view' },
       { code: 'import-center', name: '数据导入与批次台账', kind: 'native', route: '/platform/ingest', phase: 'M3', description: '42 列销售明细（结算口径 / 发货口径）、广告日报、年度目标等；表头容错、FNV-1a 指纹去重、合并 / 覆盖 / 隔离、批次回滚', permission: 'platform.ingest.view' },
       { code: 'metrics', name: '指标中心', kind: 'native', route: '/platform/metrics', phase: 'M3', description: '指标注册（公式、口径参数、方向、护栏、Owner）与看板，含滚动 3 个月口径（P9）', permission: 'platform.metrics.view' },
+      { code: 'rules-engine', name: '规则引擎与假设参数表', kind: 'native', route: '/rules', phase: '阶段 2', description: '经验参数登记为假设并记录回测 / 对照组检验；规则集（安全表达式条件 + 动作）走配置审批，自动 / 审核 / 仅建议三种模式，命中留出对照组，双重差分评估规则效果（X2、§6.6）', permission: 'platform.rules.view' },
       { code: 'config-governance', name: '配置治理', kind: 'native', route: '/platform/config', phase: 'M4', description: '方案与版本、生效期、校验、模拟预演、审批分离、期间锁、字段级变更日志（17.0）', permission: 'platform.config.view' },
       planned('integrations', '集成中心', '阶段 2', 'SP-API、Ads API、领星接口连接器'),
     ],
