@@ -99,7 +99,7 @@ export class AdsService implements OnModuleInit {
   }
 
   /** 当前用户可见的父 ASIN（与指标看板同一数据范围：全部 / 本部门及下级事业部 / 本人当月负责）。 */
-  private async visibleParents(user: AuthUser, period: string): Promise<Set<string> | null> {
+  async visibleParents(user: AuthUser, period: string): Promise<Set<string> | null> {
     const scope = await this.mdm.scopeFor(user, 'platform.metrics.view_all');
     if (scope.all) return null;
     const first = `${period}-01`;
