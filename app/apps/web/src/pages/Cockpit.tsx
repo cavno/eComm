@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
+import { CALIBER_NAMES, Caliber, CaliberToggle } from '../components/CaliberToggle';
 
 interface Unit { unitCode: string; name: string; sales: number; gross: number; grossMargin: number | null; tacos: number | null; roiR3: number | null; salesAch: number | null; grossAch: number | null; salesTarget: number | null }
 interface Parent { parentAsin: string; name: string; buUnit: string | null; sales: number; gross: number; grossMargin: number | null; tacos: number | null; roiR3: number | null; salesAch: number | null }
@@ -9,7 +10,7 @@ interface Hyp { code: string; statement: string; actual: number | null; value: n
 interface Dev { parentAsin: string; name: string; role: string | null; kind: string; text: string }
 interface Alert { level: 'red' | 'amber'; topic: string; text: string }
 interface Cockpit {
-  period: string; periods: string[]; targetVersion: string | null; units: Unit[]; parents: Parent[]; trend: Trend[];
+  period: string; periods: string[]; warnings: string[]; targetVersion: string | null; units: Unit[]; parents: Parent[]; trend: Trend[];
   intent: { schemeCode: string; versionNo: number; themes: string[] } | null;
   bounds: { name: string; actual: number | null; limit: number; ok: boolean; note: string }[];
   hypotheses: Hyp[]; deviations: Dev[];
@@ -22,19 +23,27 @@ const pct = (v: number | null | undefined, d = 1) => (v == null ? '—' : `${(v 
 /** 经营驾驶舱：经营结果 → 战略边界与假设 → 角色执行偏差 → 激励健康度信号（PRD v2.0 §4.6）。 */
 export function Cockpit() {
   const [period, setPeriod] = useState('');
+  const [caliber, setCaliber] = useState<Caliber>('settlement');
   const [c, setC] = useState<Cockpit | null>(null);
   const [msg, setMsg] = useState('');
   useEffect(() => {
     setMsg('');
-    api<Cockpit>(`/api/review/cockpit${period ? `?period=${period}` : ''}`).then(
+    api<Cockpit>(`/api/review/cockpit?caliber=${caliber}${period ? `&period=${period}` : ''}`).then(
       (x) => {
         setC(x);
         if (!period) setPeriod(x.period);
       },
       (e) => setMsg((e as Error).message),
     );
-  }, [period]);
-  if (!c) return <div><h2>经营驾驶舱</h2>{msg && <p className="notice">{msg}</p>}</div>;
+  }, [period, caliber]);
+  if (!c)
+    return (
+      <div>
+        <h2>经营驾驶舱</h2>
+        <div className="form-row"><CaliberToggle value={caliber} onChange={setCaliber} /></div>
+        {msg && <p className="notice">{msg}</p>}
+      </div>
+    );
   const dept = c.units.find((u) => u.unitCode === 'ORG-OPS');
   const months = [...new Set(c.trend.map((t) => t.period))];
   const units = [...new Set(c.trend.map((t) => t.unit))];
@@ -43,15 +52,18 @@ export function Cockpit() {
     <div>
       <h2>经营驾驶舱</h2>
       <p className="muted">
-        口径全部来自指标中心（结算口径，滚动 ROI 为 3 个月），目标版本 {c.targetVersion ?? '—'}。
+        口径全部来自指标中心（{CALIBER_NAMES[caliber]}，滚动 ROI 为 3 个月），目标版本 {c.targetVersion ?? '—'}。
         {c.intent && <> 年度主题：{c.intent.themes.join('；')}（{c.intent.schemeCode} v{c.intent.versionNo}）。</>}
       </p>
       <div className="form-row">
         月份 <select value={period} onChange={(e) => setPeriod(e.target.value)}>{[...c.periods].reverse().map((p) => <option key={p}>{p}</option>)}</select>
+        <CaliberToggle value={caliber} onChange={setCaliber} />
         <Link to="/strategy/portfolio">组合角色与资源额度</Link>
+        <Link to={`/review/caliber-diff?period=${period}`}>口径差异对账</Link>
         <Link to="/review/incentive-health">激励健康度</Link>
       </div>
       {msg && <p className="notice">{msg}</p>}
+      {c.warnings?.map((w) => <p key={w} className="notice small">{w}</p>)}
       {dept && (
         <div className="stats">
           <div className="stat">销售额<b>{money(dept.sales)}</b><span className="small">达成 {pct(dept.salesAch)}</span></div>

@@ -2,6 +2,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { AuthUser, hasPermission } from '../../platform/identity/permissions';
 import { round2 } from '../../platform/ingest/normalize';
 import { MdmService } from '../../platform/mdm/mdm.service';
+import { Caliber, DEFAULT_CALIBER } from '../../platform/metrics/caliber';
 import { MetricsRegistry } from '../../platform/metrics/metrics.registry';
 import { MetricsService } from '../../platform/metrics/metrics.service';
 import { IncentiveHealthService } from '../incentive/health.service';
@@ -25,18 +26,18 @@ export class ReviewService {
     return this.metricsService.board(user, period);
   }
 
-  async cockpit(user: AuthUser, period?: string) {
-    const periods = ((await this.metrics.facts?.periods()) ?? []).sort();
+  async cockpit(user: AuthUser, period?: string, caliber: Caliber = DEFAULT_CALIBER) {
+    const periods = ((await this.metrics.facts?.periods(caliber)) ?? []).sort();
     const p = period ?? periods[periods.length - 1];
-    if (!p || !periods.includes(p)) throw new BadRequestException(`${p ?? '期间'} 没有经营数据`);
-    const board = await this.metricsService.board(user, p);
+    if (!p || !periods.includes(p)) throw new BadRequestException(`${p ?? '期间'} 没有${caliber === DEFAULT_CALIBER ? '' : '发货口径的'}经营数据`);
+    const board = await this.metricsService.board(user, p, undefined, caliber);
 
-    // 趋势：各月 × 事业部（结算口径）
+    // 趋势：各月 × 事业部（随所选口径）
     const cal = await this.metricsService.factCaliber();
     const parents = await this.mdm.parentList();
     const bu = new Map(parents.map((x) => [x.asin, x.buUnit ?? '未分配']));
     const trendMap = new Map<string, { period: string; unit: string; sales: number; gross: number; ad: number }>();
-    for (const f of (await this.metrics.facts?.parentMonth(periods.filter((m) => m <= p).slice(-6), [cal.sales, cal.gross, cal.ad])) ?? []) {
+    for (const f of (await this.metrics.facts?.parentMonth(periods.filter((m) => m <= p).slice(-6), [cal.sales, cal.gross, cal.ad], caliber)) ?? []) {
       for (const unit of [bu.get(f.parentAsin) ?? '未分配', '合计']) {
         const k = `${f.period}|${unit}`;
         const t = trendMap.get(k) ?? { period: f.period, unit, sales: 0, gross: 0, ad: 0 };
@@ -79,6 +80,9 @@ export class ReviewService {
     return {
       period: p,
       periods,
+      caliber,
+      caliberName: board.caliberName,
+      warnings: board.warnings,
       targetVersion: board.targetVersion,
       units: board.units,
       parents: [...board.parents].sort((a, b) => b.gross - a.gross),

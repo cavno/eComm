@@ -131,6 +131,7 @@ export const CATALOG: DomainManifest[] = [
       { code: 'cockpit', name: '经营驾驶舱', kind: 'native', route: '/review/cockpit', phase: 'M6', description: '目标达成、毛利与资金效率、事业部与父 ASIN 排名、趋势；战略边界与假设检验；角色执行偏差；激励健康度信号', permission: 'l3.review.view' },
       { code: 'incentive-health', name: '激励健康度', kind: 'native', route: '/review/incentive-health', phase: 'M6', description: '提成成本率、分布与零发放（原因）、封顶触发率、月末异常动作、口径差异、申诉率与改判率；阈值即假设', permission: 'l3.review.incentive_health' },
       { code: 'monthly-review', name: '月度复盘包', kind: 'native', route: '/review/packs', phase: '阶段 2', description: '目标达成、偏差 Top N 与量 / 率因子归因、异常 ASIN、战略假设检验、角色执行偏差、激励健康度、往期行动项回顾；信号一键转行动项，发布后快照冻结', permission: 'l3.review.view' },
+      { code: 'caliber-diff', name: '口径差异对账', kind: 'native', route: '/review/caliber-diff', phase: '阶段 2', description: '结算口径 vs 发货口径的个人与父 ASIN 业绩差异，按订单收支时间差、退款时间差、费用跨期、成本匹配分解；连续同向告警', permission: 'l3.review.view' },
       { code: 'review-actions', name: '行动项', kind: 'native', route: '/review/actions', phase: '阶段 2', description: '复盘产生 → 指派责任人与截止日 → 推进与结果 → 下次复盘验收（验收人≠责任人）', permission: 'l3.review.action' },
     ],
   },
@@ -176,6 +177,7 @@ export const CATALOG: DomainManifest[] = [
     apps: [
       tool('toys-keyword-batch-engine', '玩具万级关键词批处理引擎', 'toys-keyword-batch-engine', '六分舱建组、三层否定、跨批次 Diff'),
       tool('ad_logic_lab', '广告投放逻辑实验台（M0–M7）', 'ad_logic_lab', '护栏、统计检验与七步诊断'),
+      { code: 'ads-daily', name: '广告日报', kind: 'native', route: '/ads/daily', phase: '阶段 2', description: '日粒度广告数据（领星广告日报 / Ads API）：父 ASIN 的 ACOS、ROAS、CTR、CPC、CVR、TACOS，逐日花费与月末动作，与销售明细广告费对账', permission: 'l2.ads.view' },
       planned('ad-strategy-policy', '广告策略包', '阶段 2', '保守 / 敏捷两套预设，i.i.d. 熔断强制前置'),
     ],
   },
@@ -240,7 +242,7 @@ export const CATALOG: DomainManifest[] = [
     description: '结算中心、三口径利润报表、成本核算、费用、会计引擎、结账',
     prdRef: 'D11',
     apps: [
-      { code: 'profit-report', name: '利润报表', kind: 'native', route: '/finance/profit', phase: 'M3', description: '父 ASIN / 事业部的销售额、毛利、回款、ROI（当月与滚动 3 个月），结算口径', permission: 'platform.metrics.view' },
+      { code: 'profit-report', name: '利润报表', kind: 'native', route: '/finance/profit', phase: 'M3', description: '父 ASIN / 事业部的销售额、毛利、回款、ROI（当月与滚动 3 个月），结算口径 / 发货口径即时切换', permission: 'platform.metrics.view' },
       planned('settlement', '结算中心', '阶段 3', 'Settlement / Transaction 逐项解析'),
     ],
   },
@@ -265,7 +267,7 @@ export const CATALOG: DomainManifest[] = [
       { code: 'identity', name: '用户与角色', kind: 'native', route: '/platform/identity', phase: 'M1', description: '账号、角色、功能权限（P2）', permission: 'platform.identity.view' },
       { code: 'audit', name: '审计日志', kind: 'native', route: '/platform/audit', phase: 'M1', description: '登录与敏感操作审计（P12）', permission: 'platform.audit.view' },
       { code: 'master-data', name: '店铺与站点', kind: 'native', route: '/mdm/shops', phase: 'M2', description: '店铺 × 站点与所属事业部', permission: 'platform.mdm.view' },
-      { code: 'import-center', name: '数据导入与批次台账', kind: 'native', route: '/platform/ingest', phase: 'M3', description: '42 列销售明细、年度目标；表头容错、FNV-1a 指纹去重、合并 / 覆盖 / 隔离、批次回滚', permission: 'platform.ingest.view' },
+      { code: 'import-center', name: '数据导入与批次台账', kind: 'native', route: '/platform/ingest', phase: 'M3', description: '42 列销售明细（结算口径 / 发货口径）、广告日报、年度目标等；表头容错、FNV-1a 指纹去重、合并 / 覆盖 / 隔离、批次回滚', permission: 'platform.ingest.view' },
       { code: 'metrics', name: '指标中心', kind: 'native', route: '/platform/metrics', phase: 'M3', description: '指标注册（公式、口径参数、方向、护栏、Owner）与看板，含滚动 3 个月口径（P9）', permission: 'platform.metrics.view' },
       { code: 'config-governance', name: '配置治理', kind: 'native', route: '/platform/config', phase: 'M4', description: '方案与版本、生效期、校验、模拟预演、审批分离、期间锁、字段级变更日志（17.0）', permission: 'platform.config.view' },
       planned('integrations', '集成中心', '阶段 2', 'SP-API、Ads API、领星接口连接器'),

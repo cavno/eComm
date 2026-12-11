@@ -4,6 +4,7 @@ import { AuthUser } from '../identity/permissions';
 import { round2 } from '../ingest/normalize';
 import { MdmService } from '../mdm/mdm.service';
 import { OrgService } from '../org/org.service';
+import { Caliber, CALIBERS, DEFAULT_CALIBER, caliberLabel } from './caliber';
 import { MetricsRegistry, ParentMonthFacts, ParentMonthTarget, PersonMonthFacts } from './metrics.registry';
 
 export interface MetricDef {
@@ -76,8 +77,15 @@ export class MetricsService {
   }
 
   /** 有销售数据的月份（供页面选择）。 */
-  async periods(): Promise<string[]> {
-    return this.registry.facts ? this.registry.facts.periods() : [];
+  async periods(caliber: Caliber = DEFAULT_CALIBER): Promise<string[]> {
+    return this.registry.facts ? this.registry.facts.periods(caliber) : [];
+  }
+
+  /** 各口径有数据的月份（口径切换开关用）。 */
+  async caliberPeriods() {
+    const out: { code: Caliber; name: string; periods: string[] }[] = [];
+    for (const code of Object.keys(CALIBERS) as Caliber[]) out.push({ code, name: CALIBERS[code], periods: await this.periods(code) });
+    return out;
   }
 
   /** 指标口径（列映射、滚动窗口），供提成等模块与指标中心保持同一口径。 */
@@ -111,8 +119,9 @@ export class MetricsService {
   /**
    * 经营指标看板：父 ASIN、组织（事业部 / 运营部）、运营人员三个粒度，
    * 含当月口径与滚动口径、目标达成。按用户数据范围过滤。
+   * caliber：结算口径（默认）/ 发货口径，同一张看板即时切换（PRD v1.0 §17.3.2）。
    */
-  async board(user: AuthUser, period: string, version?: string) {
+  async board(user: AuthUser, period: string, version?: string, caliber: Caliber = DEFAULT_CALIBER) {
     if (!PERIOD_RE.test(period)) throw new BadRequestException('period 格式应为 YYYY-MM');
     const { facts, targets, attribution } = this.registry;
     if (!facts || !targets || !attribution) throw new ServiceUnavailableException('指标数据源未就绪');
@@ -135,13 +144,14 @@ export class MetricsService {
     };
     const pm = new Map<string, Sums>(); // `${asin}|${period}`
     const monthsWithData = new Set<string>();
-    for (const f of await facts.parentMonth(months, cal.measures)) {
+    for (const f of await facts.parentMonth(months, cal.measures, caliber)) {
       pm.set(`${f.parentAsin}|${f.period}`, toSums(f));
       monthsWithData.add(f.period);
     }
     const sumOf = (asin: string, m: string) => pm.get(`${asin}|${m}`);
     const missing = months.filter((m) => !monthsWithData.has(m));
-    if (missing.length) warnings.push(`滚动窗口内 ${missing.join('、')} 无销售数据，滚动口径按已有月份计算`);
+    if (!monthsWithData.has(period)) warnings.push(`${period} 没有${caliberLabel(caliber)}的销售明细${caliber === DEFAULT_CALIBER ? '' : '，请在导入中心导入发货口径销售明细'}`);
+    else if (missing.length) warnings.push(`滚动窗口内 ${missing.join('、')} 无${caliberLabel(caliber)}销售数据，滚动口径按已有月份计算`);
 
     // ② 目标（指定版本，默认最近导入的版本）
     const versions = await targets.versions();
@@ -153,7 +163,7 @@ export class MetricsService {
     const tgOf = new Map(tg.filter((t) => t.parentAsin).map((t) => [`${t.parentAsin}|${t.period}`, t]));
 
     // ③ 业绩归属（个人 × 月）
-    const rows = await facts.rows(months, cal.sales, cal.gross);
+    const rows = await facts.rows(months, cal.sales, cal.gross, caliber);
     let ruleSet: string | null = null;
     let people: PersonMonthFacts[] = [];
     try {
@@ -304,6 +314,8 @@ export class MetricsService {
 
     return {
       period,
+      caliber,
+      caliberName: caliberLabel(caliber),
       window: months,
       targetVersion,
       targetVersions: versions,

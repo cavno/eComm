@@ -110,3 +110,14 @@ th.num { text-align: right; }
 .stat span.small { display: block; font-size: 12px; margin-top: 4px; max-width: 320px; }
 .cards .detail-card ol { margin: 6px 0 0; }
 td.num.warn { color: #b45309; }
+
+/* 口径切换开关 */
+.caliber-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.caliber-toggle button { border: 0; border-radius: 0; background: transparent; padding: 3px 10px; cursor: pointer; font: inherit; color: inherit; }
+.caliber-toggle button + button { border-left: 1px solid var(--line); }
+.caliber-toggle button.active { background: var(--accent); color: #fff; }
+
+/* 日花费迷你柱图 */
+.spark { display: inline-flex; align-items: flex-end; gap: 1px; height: 28px; vertical-align: middle; }
+.spark i { display: block; width: 3px; background: var(--accent); opacity: .75; }
+.spark i.tail { background: #d4a72c; opacity: 1; }

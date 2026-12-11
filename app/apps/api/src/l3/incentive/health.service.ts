@@ -5,6 +5,9 @@ import { round2 } from '../../platform/ingest/normalize';
 import { MetricsService } from '../../platform/metrics/metrics.service';
 import { OrgService } from '../../platform/org/org.service';
 import { SalesService } from '../../l2/sales/sales.service';
+import { AdsService } from '../../l2/ads/ads.service';
+import { AuthUser } from '../../platform/identity/permissions';
+import { CaliberDiffService } from '../attribution/caliber-diff.service';
 import { INCENTIVE_SETTINGS } from './incentive.config';
 
 const PERIOD_RE = /^\d{4}-\d{2}$/;
@@ -21,6 +24,9 @@ export const HEALTH_DEFAULTS = {
   cap_rate_alert: 0.3,
   appeal_change_alert: 0.3,
   month_end_drop_alert: 0.4,
+  /** 口径差异：连续同向月数（整数）与每月差异率下限 */
+  caliber_diff_streak: 3,
+  caliber_diff_ratio: 0.015,
 };
 type Thresholds = typeof HEALTH_DEFAULTS;
 
@@ -52,9 +58,11 @@ export class IncentiveHealthService {
     private readonly org: OrgService,
     private readonly sales: SalesService,
     private readonly metricsService: MetricsService,
+    private readonly ads: AdsService,
+    private readonly caliberDiff: CaliberDiffService,
   ) {}
 
-  private async thresholds(period: string): Promise<{ t: Thresholds; source: string }> {
+  async thresholds(period: string): Promise<{ t: Thresholds; source: string }> {
     const [s] = await this.config.resolveAll<{ health?: Partial<Thresholds> }>(INCENTIVE_SETTINGS, `${period}-01`);
     const h = s?.params.health;
     return { t: { ...HEALTH_DEFAULTS, ...(h ?? {}) }, source: h ? `${s.schemeCode} v${s.versionNo}` : '默认阈值（提成通用设置未配置 health）' };
@@ -84,6 +92,12 @@ export class IncentiveHealthService {
     const m = new Map<string, ResultRow[]>();
     for (const r of rows) m.set(r.schemeCode, [...(m.get(r.schemeCode) ?? []), r]);
     return m;
+  }
+
+  /** 口径差异对账表（按健康度阈值判断持续同向）。user 为空时不按数据范围过滤。 */
+  async caliberDiffFor(period: string, user: AuthUser | null) {
+    const { t } = await this.thresholds(period);
+    return this.caliberDiff.diff(period, user, { streak: t.caliber_diff_streak, ratio: t.caliber_diff_ratio });
   }
 
   async health(period: string) {
@@ -145,31 +159,35 @@ export class IncentiveHealthService {
       };
     });
 
-    // ④ 月末异常动作：月末 5 天日均广告费 vs 前 25 天日均（需要日粒度数据）
-    const cal = await this.metricsService.factCaliber();
-    const daily = await this.sales.dailyAd(period, cal.ad);
-    let monthEnd: { available: boolean; note: string; rows: { parentAsin: string; headAvg: number; tailAvg: number; change: number }[] };
-    if (!daily.days.length) {
-      monthEnd = { available: false, note: `销售明细为区间汇总（${daily.totalRows} 行均跨多日），无法判断月末动作；需接入日粒度广告数据（领星广告日报 / Ads API）`, rows: [] };
-    } else {
-      const [y, m] = period.split('-').map(Number);
-      const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
-      const cut = `${period}-${String(last - 4).padStart(2, '0')}`;
-      const by = new Map<string, { head: number[]; tail: number[] }>();
-      for (const d of daily.days) {
-        const x = by.get(d.parentAsin) ?? { head: [], tail: [] };
-        (d.day >= cut ? x.tail : x.head).push(Math.abs(d.ad));
-        by.set(d.parentAsin, x);
-      }
-      const avg = (a: number[]) => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0);
-      const rows = [...by.entries()].filter(([, x]) => x.head.length && x.tail.length).map(([parentAsin, x]) => {
-        const headAvg = avg(x.head);
-        const tailAvg = avg(x.tail);
-        return { parentAsin, headAvg: round2(headAvg), tailAvg: round2(tailAvg), change: headAvg ? tailAvg / headAvg - 1 : 0 };
-      });
-      for (const r of rows) if (r.change < -t.month_end_drop_alert) alerts.push({ level: 'amber', topic: '月末异常动作', text: `${r.parentAsin} 月末 5 天日均广告费较前期下降 ${(-r.change * 100).toFixed(0)}%，核实是否在“挪业绩”` });
-      monthEnd = { available: true, note: `日粒度行 ${daily.days.length} 个（父 ASIN × 日）`, rows };
+    // ④ 月末异常动作：月末 5 天日均广告费 vs 前期日均。优先用广告日报（日粒度），没有时退回销售明细中的单日行
+    let monthEnd: { available: boolean; source: string; note: string; rows: { parentAsin: string; headAvg: number; tailAvg: number; change: number }[] };
+    const adDays = await this.ads.dailySpend(period);
+    let days = adDays;
+    let daySource = '广告日报';
+    if (!adDays.length) {
+      const cal = await this.metricsService.factCaliber();
+      const daily = await this.sales.dailyAd(period, cal.ad);
+      days = daily.days;
+      daySource = '销售明细（单日行）';
+      if (!days.length)
+        monthEnd = { available: false, source: '', note: `尚未导入 ${period} 的广告日报，销售明细为区间汇总（${daily.totalRows} 行均跨多日），无法判断月末动作；请在导入中心导入“广告日报（日粒度）”`, rows: [] };
     }
+    if (days.length) {
+      const rows = this.ads.monthEndChange(period, days).map(({ parentAsin, headAvg, tailAvg, change }) => ({ parentAsin, headAvg, tailAvg, change }));
+      for (const r of rows) if (r.change < -t.month_end_drop_alert) alerts.push({ level: 'amber', topic: '月末异常动作', text: `${r.parentAsin} 月末 5 天日均广告费较前期下降 ${(-r.change * 100).toFixed(0)}%，核实是否在“挪业绩”` });
+      monthEnd = { available: true, source: daySource, note: `数据来源：${daySource}，${days.length} 个父 ASIN × 日`, rows };
+    }
+
+    // ⑤ 口径差异：结算口径 vs 发货口径的个人业绩差异（系统视角，不按数据范围过滤；本页只对财务 / HR / 总经理开放）
+    const cd = await this.caliberDiff.diff(period, null, { streak: t.caliber_diff_streak, ratio: t.caliber_diff_ratio });
+    alerts.push(...cd.alerts);
+    const caliberDiff = cd.available
+      ? {
+          available: true,
+          note: cd.note,
+          rows: cd.people.map((p) => ({ empNo: p.empNo, name: p.name, settlementGross: p.settlementGross, shippingGross: p.shippingGross, diff: p.diff, diffRate: p.diffRate, streak: p.streak, persistent: p.persistent })),
+        }
+      : { available: false, note: cd.note, rows: [] };
 
     // ⑥ 申诉率与改判率
     const [ap] = await this.db.query<{ total: number; accepted: number; rejected: number; open: number }>(
@@ -191,8 +209,8 @@ export class IncentiveHealthService {
       thresholdSource: source,
       costRate: cost,
       schemes,
-      monthEnd,
-      caliberDiff: { available: false, note: '个人业绩的结算口径 vs 发货口径差异需接入发货口径数据（领星订单），并行期之后提供' },
+      monthEnd: monthEnd!,
+      caliberDiff,
       appeals,
       alerts: alerts.sort((a, b) => (a.level === b.level ? 0 : a.level === 'red' ? -1 : 1)),
     };

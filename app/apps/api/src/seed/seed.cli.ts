@@ -3,7 +3,7 @@ import { Pool } from 'pg';
 import { loadConfig } from '../config';
 import { runMigrations } from '../platform/db/migrator';
 import { migrationModules } from '../platform/db/modules';
-import { importDemoFacts, seedDemo } from './demo-seed';
+import { importDemoFacts, importStage2Demo, seedDemo } from './demo-seed';
 
 /** pnpm seed:demo —— 在 apps/api 目录下运行；路径可用 ORG_SEED / DEMO_DIR 覆盖。 */
 async function main() {
@@ -11,8 +11,12 @@ async function main() {
   try {
     await runMigrations(pool, migrationModules());
     const demoDir = resolve(process.cwd(), process.env.DEMO_DIR ?? '../../../eComm-OS-handoff/04_demo_data');
-    await seedDemo(pool, { orgSeed: resolve(process.cwd(), process.env.ORG_SEED ?? '../../seed/org_v1.json'), demoDir });
-    if (process.env.SEED_FACTS !== '0') await importDemoFacts(pool, demoDir);
+    const orgSeed = resolve(process.cwd(), process.env.ORG_SEED ?? '../../seed/org_v1.json');
+    await seedDemo(pool, { orgSeed, demoDir });
+    if (process.env.SEED_FACTS !== '0') {
+      await importDemoFacts(pool, demoDir);
+      await importStage2Demo(pool, resolve(orgSeed, '..', 'demo'));
+    }
   } finally {
     await pool.end();
   }

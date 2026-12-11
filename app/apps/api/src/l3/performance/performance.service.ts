@@ -1,4 +1,5 @@
 import { PoolClient } from 'pg';
+import { Caliber, caliberLabel, DEFAULT_CALIBER } from '../../platform/metrics/caliber';
 import { BadRequestException, ForbiddenException, Injectable, NotFoundException, OnModuleInit } from '@nestjs/common';
 import { AuditService } from '../../platform/audit/audit.service';
 import { ConfigRegistry, SimulationResult } from '../../platform/config/config.registry';
@@ -103,17 +104,25 @@ export class PerformanceService implements OnModuleInit {
   }
 
   /** 自动取数：指标中心（本人负责范围 / 所在组织单元）与专项指标输入。手工与定性项留空。 */
-  private async collect(period: string, people: Roster[], specsOf: (e: Roster) => ItemSpec[]) {
-    const board = (await this.metrics.board(SYSTEM, period)) as unknown as {
-      people: Record<string, unknown>[];
-      units: Record<string, unknown>[];
-      warnings: string[];
+  private async collect(period: string, people: Roster[], specsOf: (e: Roster) => ItemSpec[], caliberOf: (e: Roster) => Caliber = () => DEFAULT_CALIBER) {
+    type Board = { people: Record<string, unknown>[]; units: Record<string, unknown>[]; warnings: string[] };
+    const boards = new Map<Caliber, { personRow: Map<string, Record<string, unknown>>; unitRow: Map<string, Record<string, unknown>>; warnings: string[] }>();
+    const boardFor = async (c: Caliber) => {
+      let b = boards.get(c);
+      if (!b) {
+        const raw = (await this.metrics.board(SYSTEM, period, undefined, c)) as unknown as Board;
+        b = { personRow: new Map(raw.people.map((r) => [String(r.empNo), r])), unitRow: new Map(raw.units.map((r) => [String(r.unitCode), r])), warnings: raw.warnings };
+        boards.set(c, b);
+      }
+      return b;
     };
-    const personRow = new Map(board.people.map((r) => [String(r.empNo), r]));
-    const unitRow = new Map(board.units.map((r) => [String(r.unitCode), r]));
+    await boardFor(DEFAULT_CALIBER);
     const inputs = await this.kpiInputs.inputs(period);
     const out = new Map<string, Map<string, Collected>>();
     for (const e of people) {
+      const caliber = caliberOf(e);
+      const { personRow, unitRow } = await boardFor(caliber);
+      const tag = caliber === DEFAULT_CALIBER ? '' : `·${caliberLabel(caliber)}`;
       const m = new Map<string, Collected>();
       for (const it of specsOf(e)) {
         let c: Collected = { actual: null, ref: null, auto: false, note: '' };
@@ -121,7 +130,7 @@ export class PerformanceService implements OnModuleInit {
           const row = it.grain === 'unit' ? unitRow.get(e.unitCode) : personRow.get(e.empNo);
           const field = (it.grain === 'unit' ? UNIT_FIELD : PERSON_FIELD)[it.metric];
           const v = row && field ? row[field] : null;
-          c = typeof v === 'number' ? { actual: v, ref: null, auto: true, note: `指标中心 ${it.metric}（${it.grain === 'unit' ? e.unitCode : '本人负责范围'}）` } : {
+          c = typeof v === 'number' ? { actual: v, ref: null, auto: true, note: `指标中心 ${it.metric}（${it.grain === 'unit' ? e.unitCode : '本人负责范围'}${tag}）` } : {
             actual: null, ref: null, auto: false,
             note: !field ? `指标 ${it.metric} 暂不支持 ${it.grain === 'unit' ? '组织' : '个人'}粒度取数，请手工录入` : row ? `${it.metric} 无数值（缺目标或分母为 0），请手工录入` : `${it.grain === 'unit' ? `${e.unitCode} 当期无经营数据` : '本人当期无负责范围'}，请手工录入`,
           };
@@ -135,7 +144,7 @@ export class PerformanceService implements OnModuleInit {
       }
       out.set(e.id, m);
     }
-    return { values: out, warnings: board.warnings };
+    return { values: out, warnings: [...new Set([...boards.values()].flatMap((b) => b.warnings))] };
   }
 
   // ───────── 考核单 ─────────
@@ -148,7 +157,12 @@ export class PerformanceService implements OnModuleInit {
       (await this.db.query<{ employeeId: string }>(`SELECT employee_id AS "employeeId" FROM l3_performance.appraisals WHERE period = $1`, [period])).map((r) => r.employeeId),
     );
     const todo = roster.filter((e) => !existing.has(e.id));
-    const { values, warnings } = await this.collect(period, todo, (e) => byPosition.get(e.positionCode)!.params.items);
+    const { values, warnings } = await this.collect(
+      period,
+      todo,
+      (e) => byPosition.get(e.positionCode)!.params.items,
+      (e) => byPosition.get(e.positionCode)!.params.caliber ?? DEFAULT_CALIBER,
+    );
     await this.db.tx(async (c) => {
       for (const e of todo) {
         const s = byPosition.get(e.positionCode)!;
@@ -440,7 +454,7 @@ export class PerformanceService implements OnModuleInit {
     const positions = new Set([...(params.positions ?? []), ...(current?.params.positions ?? [])]);
     const roster = (await this.org.incentiveRoster(`${period}-01`, lastDay(period))).filter((e) => positions.has(e.positionCode));
     const allItems = [...params.items, ...(current?.params.items ?? [])];
-    const { values } = await this.collect(period, roster, () => allItems);
+    const { values } = await this.collect(period, roster, () => allItems, () => params.caliber ?? DEFAULT_CALIBER);
     const entered = await this.db.query<{ employeeId: string; code: string; actual: number | null; score: number | null; auto: boolean }>(
       `SELECT a.employee_id AS "employeeId", i.code, i.actual::float8, i.score::float8, i.auto FROM l3_performance.appraisal_items i
          JOIN l3_performance.appraisals a ON a.id = i.appraisal_id WHERE a.period = $1`,

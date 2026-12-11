@@ -6,6 +6,7 @@ import { DbService } from '../../platform/db/db.service';
 import { AuthUser } from '../../platform/identity/permissions';
 import { round2 } from '../../platform/ingest/normalize';
 import { MdmService } from '../../platform/mdm/mdm.service';
+import { Caliber, caliberLabel, DEFAULT_CALIBER } from '../../platform/metrics/caliber';
 import { MetricsRegistry, ParentMonthTarget } from '../../platform/metrics/metrics.registry';
 import { MetricsService } from '../../platform/metrics/metrics.service';
 import { OrgService } from '../../platform/org/org.service';
@@ -77,14 +78,14 @@ export class AttributionService implements OnModuleInit {
     return { ruleSet: label, people };
   }
 
-  /** 计算并落库某期间的归属明细（覆盖该期间上一次结果，历史结果保留为 superseded）。 */
-  async compute(period: string, user: AuthUser | null) {
+  /** 计算并落库某期间的归属明细（覆盖该期间上一次结果，历史结果保留为 superseded）。caliber 默认结算口径。 */
+  async compute(period: string, user: AuthUser | null, caliber: Caliber = DEFAULT_CALIBER) {
     if (!PERIOD_RE.test(period ?? '')) throw new BadRequestException('期间格式应为 YYYY-MM');
     if (await this.config.isLocked(period)) throw new BadRequestException(`${period} 已锁定，不能重算业绩归属`);
     const { rule, engine } = await this.engineFor(period);
     const grossCol = await this.metricsService.measureColumn('GROSS');
-    const rows = await this.sales.rowDetails(period, grossCol);
-    if (!rows.length) throw new BadRequestException(`${period} 没有销售明细`);
+    const rows = await this.sales.rowDetails(period, grossCol, caliber);
+    if (!rows.length) throw new BadRequestException(`${period} 没有${caliberLabel(caliber)}销售明细`);
     const lines: unknown[][] = [];
     for (const r of rows) {
       const { stage, month } = engine.stageOf(r.parentAsin, period);
@@ -98,8 +99,8 @@ export class AttributionService implements OnModuleInit {
       await c.query(`UPDATE l3_attribution.runs SET status = 'superseded' WHERE period = $1 AND status = 'current'`, [period]);
       const stats = { salesRows: rows.length, lines: lines.length, grossTotal: round2(rows.reduce((s, r) => s + r.gross, 0)) };
       const { rows: run } = await c.query<{ id: string }>(
-        `INSERT INTO l3_attribution.runs(period, scheme_code, version_id, version_no, stats, computed_by) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id`,
-        [period, rule.schemeCode, rule.versionId, rule.versionNo, JSON.stringify(stats), user?.id ?? null],
+        `INSERT INTO l3_attribution.runs(period, scheme_code, version_id, version_no, stats, computed_by, caliber) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id`,
+        [period, rule.schemeCode, rule.versionId, rule.versionNo, JSON.stringify(stats), user?.id ?? null, caliber],
       );
       const runId = Number(run[0].id);
       const cols = 14;
@@ -123,15 +124,15 @@ export class AttributionService implements OnModuleInit {
         actorName: user?.username ?? 'system',
         objectType: 'attribution_run',
         objectId: String(runId),
-        detail: { period, rule: `${rule.schemeCode} v${rule.versionNo}`, ...stats },
+        detail: { period, caliber, rule: `${rule.schemeCode} v${rule.versionNo}`, ...stats },
       });
-      return { runId, period, rule: { scheme: rule.schemeCode, versionNo: rule.versionNo }, ...stats };
+      return { runId, period, caliber, rule: { scheme: rule.schemeCode, versionNo: rule.versionNo }, ...stats };
     });
   }
 
   async runs(period?: string) {
     return this.db.query(
-      `SELECT r.id::int, r.period, r.scheme_code AS "schemeCode", r.version_no AS "versionNo", r.status, r.stats, r.computed_at AS "computedAt",
+      `SELECT r.id::int, r.period, r.scheme_code AS "schemeCode", r.version_no AS "versionNo", r.status, r.caliber, r.stats, r.computed_at AS "computedAt",
               u.display_name AS "computedBy"
          FROM l3_attribution.runs r LEFT JOIN platform_identity.users u ON u.id = r.computed_by
         WHERE ($1::text IS NULL OR r.period = $1) ORDER BY r.period DESC, r.id DESC`,
@@ -141,7 +142,7 @@ export class AttributionService implements OnModuleInit {
 
   /** 当前结果的归属明细（与 11 号预期结果同结构）；按数据范围过滤。 */
   async lines(user: AuthUser, period: string, filter: { empNo?: string; parentAsin?: string } = {}) {
-    const [run] = await this.db.query<{ id: number }>(`SELECT id::int FROM l3_attribution.runs WHERE period = $1 AND status = 'current'`, [period]);
+    const [run] = await this.db.query<{ id: number; caliber: string }>(`SELECT id::int, caliber FROM l3_attribution.runs WHERE period = $1 AND status = 'current'`, [period]);
     if (!run) throw new NotFoundException(`${period} 尚未计算业绩归属`);
     const scope = await this.mdm.scopeFor(user, 'platform.metrics.view_all');
     let visible: string[] | null = null;
@@ -159,7 +160,7 @@ export class AttributionService implements OnModuleInit {
         ORDER BY l.id`,
       [run.id, visible, filter.empNo ?? null, filter.parentAsin ?? null],
     );
-    return { runId: run.id, rows: rows.map(({ employeeId: _e, ...r }) => r) };
+    return { runId: run.id, caliber: run.caliber, rows: rows.map(({ employeeId: _e, ...r }) => r) };
   }
 
   /** 个人 × 角色归属毛利汇总（当前结果）。 */

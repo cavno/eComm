@@ -1,3 +1,4 @@
+import { CALIBERS, isCaliber } from '../../platform/metrics/caliber';
 import { TEMPLATE_ORDER, TEMPLATES } from './engine';
 
 export const COMMISSION_SCHEME = 'commission_scheme';
@@ -98,9 +99,15 @@ export function validateSettings(p: P): string[] {
   else for (const [g, v] of Object.entries(pc)) if (!isNum(v) || (v as number) < 0) errors.push(`perf_coef.${g} 应为非负数`);
   if (p.basis !== undefined && typeof p.basis !== 'string') errors.push('basis 应为文本');
   if (p.target_version != null && typeof p.target_version !== 'string') errors.push('target_version 应为规划版本名称或 null（取最近导入的版本）');
+  if (p.caliber != null && !isCaliber(p.caliber)) errors.push(`caliber 应为 ${Object.keys(CALIBERS).join(' / ')}（${Object.values(CALIBERS).join(' / ')}）`);
   if (p.health != null) {
     if (typeof p.health !== 'object') errors.push('health 应为 {阈值名: 比例}');
-    else for (const [k, v] of Object.entries(p.health as Record<string, unknown>)) if (!isRate(v)) errors.push(`health.${k} 应为 0–1 之间的比例`);
+    else
+      for (const [k, v] of Object.entries(p.health as Record<string, unknown>)) {
+        if (k === 'caliber_diff_streak') {
+          if (!Number.isInteger(v) || (v as number) < 2) errors.push('health.caliber_diff_streak 应为 ≥ 2 的整数（连续同向月数）');
+        } else if (!isRate(v)) errors.push(`health.${k} 应为 0–1 之间的比例`);
+      }
   }
   return errors;
 }

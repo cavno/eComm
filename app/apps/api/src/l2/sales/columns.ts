@@ -60,3 +60,10 @@ export function numericColumn(header: string): string {
   if (!c) throw new Error(`口径参数引用了未知的销售明细数值列：${header}`);
   return c;
 }
+
+/**
+ * 口径 → 事实表 scope：结算口径沿用 ''（M3 起的历史数据），发货口径为 'shipping'。
+ * 用 scope 区分口径，导入中心“隔离”模式只停用同口径的旧行，两种口径互不干扰。
+ */
+export const CALIBER_SCOPE = { settlement: '', shipping: 'shipping' } as const;
+export type SalesCaliber = keyof typeof CALIBER_SCOPE;
