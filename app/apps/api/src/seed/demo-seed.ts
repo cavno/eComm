@@ -16,6 +16,8 @@ import { AD_STRATEGY, DEFAULT_AD_STRATEGY } from '../l2/ads/strategy.config';
 import { launchWeeklyImporter, marketMonthlyImporter } from '../l2/lifecycle/lifecycle.importer';
 import { demandMonthlyImporter, inventorySnapshotImporter } from '../l2/forecast/forecast.importer';
 import { DEFAULT_FORECAST_SETTINGS, FORECAST_SETTINGS } from '../l2/forecast/forecast.logic';
+import { searchTermImporter } from '../l2/keywords/keywords.importer';
+import { DEFAULT_RULE_PACK, KEYWORD_RULE_PACK, RulePack } from '../l2/keywords/keywords.logic';
 import { DEFAULT_LIFECYCLE_RULES, G0_ITEMS, LaunchParams, LIFECYCLE_RULES } from '../l2/lifecycle/lifecycle.logic';
 
 /**
@@ -432,6 +434,7 @@ export async function importStage2cDemo(pool: Pool, dir: string, log: (m: string
 
 export const DEMO_DEMAND_FILE = 'demand_monthly_2025-06_2026-11.csv';
 export const DEMO_INVENTORY_FILE = 'inventory_2026-11-30.csv';
+export const DEMO_SEARCH_TERMS_FILE = 'search_terms_2026-10_11.csv';
 
 /** 阶段 2：预测与补货参数（配置）、月度需求与流量、库存快照（gen_stage2d.py 生成，虚构）。预测作业由用户在页面运行。 */
 export async function importStage2dDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
@@ -441,6 +444,7 @@ export async function importStage2dDemo(pool: Pool, dir: string, log: (m: string
     [
       [demandMonthlyImporter, DEMO_DEMAND_FILE, ''],
       [inventorySnapshotImporter, DEMO_INVENTORY_FILE, ''],
+      [searchTermImporter, DEMO_SEARCH_TERMS_FILE, ''],
     ],
     log,
   );
@@ -448,6 +452,12 @@ export async function importStage2dDemo(pool: Pool, dir: string, log: (m: string
   try {
     await c.query('BEGIN');
     if (await seedConfig(c, FORECAST_SETTINGS, 'FORECAST-SETTINGS', '预测与补货参数', DEFAULT_FORECAST_SETTINGS, '月销预测台 F5 / F6')) log('[seed] 已发布预测与补货参数 FORECAST-SETTINGS v1');
+    // 关键词规则包：Demo 词库 + 内置缺省的停用词 / 阈值 / 季节 / Bulk 汇率
+    const kw = JSON.parse(readFileSync(join(dir, '..', 'keyword_packs_v1.json'), 'utf8')) as { packs: (Partial<RulePack> & { code: string; name: string })[] };
+    for (const { code, ...p } of kw.packs) {
+      const params: RulePack = { ...DEFAULT_RULE_PACK, ...p, thresholds: { ...DEFAULT_RULE_PACK.thresholds, ...p.thresholds } };
+      if (await seedConfig(c, KEYWORD_RULE_PACK, code, p.name, params, '玩具批处理引擎 / 关键词结构分析台 / 搜索词分组台')) log(`[seed] 已发布关键词规则包 ${code} v1`);
+    }
     await c.query('COMMIT');
   } catch (e) {
     await c.query('ROLLBACK');

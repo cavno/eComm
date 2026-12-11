@@ -1,0 +1,95 @@
+{
+  "_comment": "Demo 关键词规则包（虚构词库，结构取自 toys-keyword-batch-engine / keyword_structure_lab / keywordsgroup）。thresholds / season / bulk 未写的项取内置缺省。",
+  "packs": [
+    {
+      "code": "KW-TOYS-PHONE",
+      "name": "玩具手机词库",
+      "scope": { "categories": [], "parents": ["B0TOYT0200"] },
+      "normalize": { "phon": "phone", "fone": "phone", "tous": "toys", "okd": "old" },
+      "brand_words": ["kokodi"],
+      "competitor_words": ["vtech", "leapfrog", "kidizoom", "momilla", "luciros", "prograce", "gabb", "bark"],
+      "category_roots": ["phone", "kids phone", "toy phone"],
+      "gift_words": ["gift", "christmas", "xmas", "stocking stuffer", "birthday", "easter", "present", "holiday"],
+      "edge_age": ["7-12", "8-12", "6-10", "9-12", "7 year", "8 year", "9 year", "10 year"],
+      "golden_age": ["toddler", "3-5", "3-6", "4-6", "3-8", "4-8", "3 year", "4 year", "5 year", "6 year"],
+      "attribute_words": ["toy", "smart", "pretend", "play", "camera", "music", "mp3", "learning", "educational", "touch screen", "game"],
+      "pre_negatives": {
+        "real_phone": { "label": "真机通讯 / 运营商 / SIM 卡", "words": ["sim card", "unlocked", "verizon", "at&t", "t-mobile", "cellular", "prepaid", "tracfone", "iphone", "samsung", "android", "real working", "calling plan", "5g", "lte", "gps tracker"] },
+        "parts_acc": { "label": "配件 / 维修 / 说明书", "words": ["case only", "screen protector", "replacement charger", "charging cable", "repair", "manual", "tempered glass"] },
+        "low_val": { "label": "二手 / 免费 / 批发清仓", "words": ["free", "used", "refurbished", "renewed", "wholesale", "bulk lot", "clearance"] },
+        "wrong_age": { "label": "严重错配年龄段", "words": ["adult", "senior", "elderly", "teenager", "for teens", "infant", "newborn", "0-6 months"] }
+      },
+      "taxonomy": [
+        { "l1": "核心词", "l2": "玩具手机", "l3": "手机", "pattern": "\\bphones?\\b" },
+        { "l1": "限定词", "l2": "产品受众", "l3": "年龄", "pattern": "\\b(\\d+\\s?-\\s?\\d+|\\d+ years?( old)?|toddlers?)\\b" },
+        { "l1": "限定词", "l2": "产品受众", "l3": "性别", "pattern": "\\b(girls?|boys?)\\b" },
+        { "l1": "限定词", "l2": "产品特点", "l3": "拍照", "pattern": "\\bcamera\\b" },
+        { "l1": "限定词", "l2": "产品特点", "l3": "音乐 / 游戏", "pattern": "\\b(music|mp3|games?)\\b" },
+        { "l1": "限定词", "l2": "产品特点", "l3": "触屏 / 智能", "pattern": "\\b(touch screen|smart)\\b" },
+        { "l1": "限定词", "l2": "使用场景", "l3": "节日礼物", "pattern": "\\b(gifts?|christmas|xmas|stocking|birthday)\\b" },
+        { "l1": "品牌词", "l2": "自有品牌", "l3": "自有品牌", "pattern": "\\bkokodi\\b" },
+        { "l1": "品牌词", "l2": "竞品品牌", "l3": "竞品品牌", "pattern": "\\b(vtech|leapfrog|kidizoom|momilla|luciros|prograce|gabb|bark)\\b" },
+        { "l1": "扩展词", "l2": "关联产品", "l3": "对讲机", "pattern": "\\bwalkie\\b" }
+      ]
+    },
+    {
+      "code": "KW-TOYS-BOARD",
+      "name": "写字板 / 画板词库",
+      "scope": { "categories": [], "parents": ["B0TOYT0100", "B0TOYT0300"] },
+      "normalize": { "pizarra": "board", "magica": "magic", "niños": "kids", "ninos": "kids", "drawning": "drawing", "writting": "writing", "tous": "toys", "okd": "old" },
+      "brand_words": ["kokodi"],
+      "competitor_words": ["boogie board", "magna doodle", "etch a sketch", "crayola", "melissa & doug"],
+      "category_roots": ["lcd", "writing tablet", "drawing tablet", "doodle board", "drawing pad", "drawing board"],
+      "gift_words": ["gift", "christmas", "xmas", "stocking stuffer", "birthday", "easter", "present", "holiday"],
+      "edge_age": ["7-12", "8-12", "6-10", "9-12", "7 year", "8 year", "9 year", "10 year"],
+      "golden_age": ["toddler", "3-5", "3-6", "4-6", "3-8", "4-8", "3 year", "4 year", "5 year", "6 year"],
+      "attribute_words": ["kids", "toy", "colorful", "erasable", "educational", "travel", "inch", "lock", "2 pack"],
+      "pre_negatives": {
+        "parts_acc": { "label": "配件 / 维修 / 说明书", "words": ["replacement pen", "stylus only", "battery only", "repair", "manual"] },
+        "wrong_device": { "label": "数码平板 / 绘图屏（非玩具）", "words": ["ipad", "wacom", "graphics tablet", "android tablet", "kindle", "for adults"] },
+        "low_val": { "label": "二手 / 免费 / 批发清仓", "words": ["free", "used", "refurbished", "wholesale", "bulk lot", "clearance"] }
+      },
+      "taxonomy": [
+        { "l1": "核心词", "l2": "写字板", "l3": "液晶写字板", "pattern": "\\b(lcd|writing (tablet|board))\\b" },
+        { "l1": "核心词", "l2": "写字板", "l3": "画板", "pattern": "\\b(drawing (tablet|pad|board)|doodle board|magic board)\\b" },
+        { "l1": "限定词", "l2": "产品受众", "l3": "年龄", "pattern": "\\b(\\d+\\s?-\\s?\\d+|\\d+ years?( old)?|toddlers?)\\b" },
+        { "l1": "限定词", "l2": "产品属性", "l3": "尺寸 / 包装", "pattern": "\\b(\\d+ inch|2 pack)\\b" },
+        { "l1": "限定词", "l2": "产品特点", "l3": "彩色 / 可擦", "pattern": "\\b(colorful|erasable)\\b" },
+        { "l1": "限定词", "l2": "使用场景", "l3": "旅行 / 礼物", "pattern": "\\b(travel|gifts?|christmas|birthday)\\b" },
+        { "l1": "品牌词", "l2": "自有品牌", "l3": "自有品牌", "pattern": "\\bkokodi\\b" },
+        { "l1": "品牌词", "l2": "竞品品牌", "l3": "竞品 / 通用化品牌", "pattern": "\\b(boogie board|magna doodle|etch a sketch|crayola)\\b" },
+        { "l1": "扩展词", "l2": "配件", "l3": "笔 / 电池", "pattern": "\\b(pen|stylus|battery)\\b" }
+      ]
+    },
+    {
+      "code": "KW-LIGHTS",
+      "name": "灯具词库",
+      "scope": { "categories": ["灯具"], "parents": [] },
+      "normalize": { "lites": "lights", "ligths": "lights", "led's": "led" },
+      "brand_words": ["kokodi"],
+      "competitor_words": ["govee", "philips hue", "daybetter", "minger", "nexillumi", "lepro"],
+      "category_roots": ["led", "strip", "led strip lights", "led lights", "light strip"],
+      "gift_words": ["gift", "christmas gift", "birthday", "present"],
+      "edge_age": [],
+      "golden_age": [],
+      "attribute_words": ["smart", "wifi", "app", "music sync", "bluetooth", "remote", "rgb", "color changing", "waterproof", "alexa", "ft", "bedroom", "room", "tv", "gaming"],
+      "pre_negatives": {
+        "parts_acc": { "label": "配件 / 维修", "words": ["connector", "power supply only", "replacement remote", "adhesive tape", "clips", "controller only"] },
+        "wrong_type": { "label": "非灯带品类", "words": ["grow light", "flood light", "fairy lights", "neon", "car", "motorcycle", "christmas lights"] },
+        "low_val": { "label": "二手 / 免费 / 批发清仓", "words": ["free", "used", "refurbished", "wholesale", "bulk lot", "clearance"] }
+      },
+      "taxonomy": [
+        { "l1": "核心词", "l2": "灯带", "l3": "灯带", "pattern": "\\b(led strip|strip lights?|light strip|tape lights?|backlight)\\b" },
+        { "l1": "核心词", "l2": "灯带", "l3": "LED 灯", "pattern": "\\bled lights?\\b" },
+        { "l1": "限定词", "l2": "产品属性", "l3": "长度", "pattern": "\\b\\d+(\\.\\d+)?\\s?(ft|m)\\b" },
+        { "l1": "限定词", "l2": "产品特点", "l3": "智能控制", "pattern": "\\b(smart|wifi|app|alexa|bluetooth|remote)\\b" },
+        { "l1": "限定词", "l2": "产品特点", "l3": "音乐同步", "pattern": "\\b(music|sync)\\b" },
+        { "l1": "限定词", "l2": "产品特点", "l3": "颜色", "pattern": "\\b(rgb|color changing|warm white)\\b" },
+        { "l1": "限定词", "l2": "使用场景", "l3": "卧室 / 电视 / 电竞", "pattern": "\\b(bedroom|room|tv|gaming)\\b" },
+        { "l1": "品牌词", "l2": "自有品牌", "l3": "自有品牌", "pattern": "\\bkokodi\\b" },
+        { "l1": "品牌词", "l2": "竞品品牌", "l3": "竞品品牌", "pattern": "\\b(govee|philips hue|daybetter|minger|nexillumi|lepro)\\b" },
+        { "l1": "扩展词", "l2": "配件", "l3": "连接器 / 电源", "pattern": "\\b(connector|power supply|clips?|adhesive)\\b" }
+      ]
+    }
+  ]
+}
