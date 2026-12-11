@@ -9,6 +9,7 @@ import { ToolsModule } from './platform/tools/tools.module';
 import { OrgModule } from './platform/org/org.module';
 import { MdmModule } from './platform/mdm/mdm.module';
 import { MdmGovernanceModule } from './platform/mdm/governance/governance.module';
+import { OrgSwitchModule } from './platform/org/switch/switch.module';
 import { ConfigModule } from './platform/config/config.module';
 import { IngestModule } from './platform/ingest/ingest.module';
 import { MetricsModule } from './platform/metrics/metrics.module';
@@ -28,6 +29,7 @@ import { AttributionModule } from './l3/attribution/attribution.module';
 import { PerformanceModule } from './l3/performance/performance.module';
 import { IncentiveModule } from './l3/incentive/incentive.module';
 import { ReviewModule } from './l3/review/review.module';
+import { AnalysisModule } from './l3/analysis/analysis.module';
 
 /**
  * 模块化单体根模块。L1 平台模块在此装配；后续 L2 业务域、L3 经营管理域
@@ -48,6 +50,7 @@ export class AppModule {
         OrgModule,
         MdmModule,
         MdmGovernanceModule,
+        OrgSwitchModule,
         ConfigModule,
         IngestModule,
         MetricsModule,
@@ -67,6 +70,7 @@ export class AppModule {
         PerformanceModule,
         IncentiveModule,
         ReviewModule,
+        AnalysisModule,
       ],
       controllers: [HealthController],
       providers: [{ provide: APP_CONFIG, useValue: config }],
