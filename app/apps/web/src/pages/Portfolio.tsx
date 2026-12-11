@@ -8,7 +8,7 @@ interface Hypothesis { code: string; statement: string }
 interface Intent { schemeCode: string; versionNo: number; params: { year: number; themes: string[]; bounds: { min_net_profit: number; max_inventory_capital: number; max_ad_ratio: number }; postures: Record<string, string>; risks: string[]; hypotheses: Hypothesis[]; role_policies: Record<string, { sales: number; gross: number; ad: number; note?: string }> } }
 interface Row {
   parentAsin: string; name: string; category: string | null; buUnit: string | null; launchMonth: string | null; role: string | null;
-  suggested: { role: string; rule: string } | null; sales: number; gross: number; margin: number | null; adSpend: number; adBudget: number | null; adOver: boolean;
+  suggested: { role: string; rule: string; source?: 'launch' | 'gear' | 'simple' } | null; sales: number; gross: number; margin: number | null; adSpend: number; adBudget: number | null; adOver: boolean;
   inventoryQuota: number | null; history: { role: string; effectiveFrom: string; reviewId: number | null }[];
 }
 interface Portfolio {
@@ -149,7 +149,7 @@ export function Portfolio() {
                   <tr key={r.parentAsin} className={diff ? 'warn' : ''}>
                     <td><code>{r.parentAsin}</code> {r.name}</td><td>{r.category} · {r.buUnit}</td><td>{r.launchMonth}</td>
                     <td><span className="badge role">{r.role ?? '未设定'}</span></td>
-                    <td className="small wrap">{r.suggested ? <><b>{r.suggested.role}</b>（{r.suggested.rule}）</> : '—'}</td>
+                    <td className="small wrap">{r.suggested ? <><b>{r.suggested.role}</b>（{r.suggested.rule}）<div className="muted">{r.suggested.source === 'launch' ? <Link to="/lifecycle/launches">依据：新品阶段门</Link> : r.suggested.source === 'gear' ? <Link to="/lifecycle/gears">依据：老品档位</Link> : '依据：简版规则（无市场数据）'}</div></> : '—'}</td>
                     <td className="num">{money(r.sales)}</td><td className="num">{r.margin != null ? `${(r.margin * 100).toFixed(1)}%` : '—'}</td>
                     <td className={`num ${r.adOver ? 'warn' : ''}`}>{money(r.adSpend)} / {r.adBudget != null ? money(r.adBudget) : '—'}{r.adOver ? ' 超支' : ''}</td>
                     <td className="num">{r.inventoryQuota != null ? money(r.inventoryQuota) : '—'}</td>

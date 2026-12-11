@@ -192,6 +192,8 @@ export const CATALOG: DomainManifest[] = [
     apps: [
       tool('launch_control_console', '新品发射控制台（L0–L6）', 'launch_control_console', 'G0–G3 阶段门与三本预算账'),
       tool('mature_asset_console', '老品资产管理台（A0–A5）', 'mature_asset_console', '生命周期档位与六路警报'),
+      { code: 'lifecycle-launches', name: '新品发射与阶段门', kind: 'native', route: '/lifecycle/launches', phase: '阶段 2', description: '判决书参数 → 平衡 CVR / ACOS 与三本账上限；作战周报（广告列取自广告日报）；G0 清单、G1 转化底线、G2 收缩 CVR × R2 四象限、G3 TACOS 拐点；签字留档，退出 / 毕业联动组合评审建议角色', permission: 'l2.lifecycle.view' },
+      { code: 'lifecycle-gears', name: '老品档位与警报', kind: 'native', route: '/lifecycle/gears', phase: '阶段 2', description: '市场与品牌拆分月度数据 → 档位判定树（退役收割 / 防御战 / 再加速 / 现金牛）、份额与利润幻觉警报；建议角色进入组合评审', permission: 'l2.lifecycle.view' },
     ],
   },
   {
