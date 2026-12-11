@@ -3,7 +3,7 @@ import { Pool } from 'pg';
 import { loadConfig } from '../config';
 import { runMigrations } from '../platform/db/migrator';
 import { migrationModules } from '../platform/db/modules';
-import { importDemoFacts, importStage2Demo, seedDemo } from './demo-seed';
+import { importDemoFacts, importStage2bDemo, importStage2Demo, seedDemo } from './demo-seed';
 
 /** pnpm seed:demo —— 在 apps/api 目录下运行；路径可用 ORG_SEED / DEMO_DIR 覆盖。 */
 async function main() {
@@ -16,6 +16,7 @@ async function main() {
     if (process.env.SEED_FACTS !== '0') {
       await importDemoFacts(pool, demoDir);
       await importStage2Demo(pool, resolve(orgSeed, '..', 'demo'));
+      await importStage2bDemo(pool, resolve(orgSeed, '..', 'demo'));
     }
   } finally {
     await pool.end();

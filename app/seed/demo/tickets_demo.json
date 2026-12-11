@@ -1,0 +1,1337 @@
+{
+ "source": "gen_stage2b.py（虚构 Demo）",
+ "tickets": [
+  {
+   "type": "minutes",
+   "subtype": null,
+   "title": "2026-09 月度经营复盘会议纪要",
+   "parent_asin": null,
+   "priority": "P2",
+   "requester": "E001",
+   "assignee": "E961",
+   "status": "closed",
+   "sla_days": 1,
+   "due_date": "2026-09-14",
+   "created_at": "2026-09-13T15:15:00+08:00",
+   "assigned_at": "2026-09-13T22:15:00+08:00",
+   "delivered_at": "2026-09-14T17:15:00+08:00",
+   "closed_at": "2026-09-15T05:15:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-09-14T17:15:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-09-15T05:15:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-9-0-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "海报 / 广告图",
+   "title": "智能氛围灯 品牌广告图（SB 头图）",
+   "parent_asin": "B0LGTL0200",
+   "priority": "P3",
+   "requester": "E302",
+   "assignee": "E701",
+   "status": "closed",
+   "sla_days": 8,
+   "due_date": "2026-09-30",
+   "created_at": "2026-09-22T10:30:00+08:00",
+   "assigned_at": "2026-09-22T22:30:00+08:00",
+   "delivered_at": "2026-09-30T15:30:00+08:00",
+   "closed_at": "2026-10-01T02:30:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-09-30T15:30:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-01T02:30:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-9-1-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "海报 / 广告图",
+   "title": "儿童液晶写字板 品牌广告图（SB 头图）",
+   "parent_asin": "B0TOYT0100",
+   "priority": "P2",
+   "requester": "E301",
+   "assignee": "E701",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-09-21",
+   "created_at": "2026-09-16T14:45:00+08:00",
+   "assigned_at": "2026-09-17T06:45:00+08:00",
+   "delivered_at": "2026-09-19T11:30:00+08:00",
+   "closed_at": "2026-09-20T04:30:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-09-19T11:30:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-09-20T04:30:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-9-2-v1"
+    }
+   ]
+  },
+  {
+   "type": "copy",
+   "subtype": "Listing 文案",
+   "title": "星空投影灯 标题与五点描述重写",
+   "parent_asin": "B0LGTL0300",
+   "priority": "P1",
+   "requester": "E203",
+   "assignee": "E703",
+   "status": "closed",
+   "sla_days": 2,
+   "due_date": "2026-09-14",
+   "created_at": "2026-09-12T12:00:00+08:00",
+   "assigned_at": "2026-09-13T03:00:00+08:00",
+   "delivered_at": "2026-09-13T15:45:00+08:00",
+   "closed_at": "2026-09-13T21:45:00+08:00",
+   "rework_count": 1,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-09-13T04:00:00+08:00",
+     "verdict": "rework",
+     "verdict_at": "2026-09-13T12:00:00+08:00",
+     "verdict_note": "数据口径需改为结算口径",
+     "link": "https://drive.example.com/demo/ticket-9-3-v1"
+    },
+    {
+     "version": 2,
+     "delivered_at": "2026-09-13T15:45:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-09-13T21:45:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-9-3-v2"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "A+",
+   "title": "儿童液晶写字板 A+ 页面改版",
+   "parent_asin": "B0TOYT0100",
+   "priority": "P2",
+   "requester": "E103",
+   "assignee": "E702",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-09-20",
+   "created_at": "2026-09-15T12:30:00+08:00",
+   "assigned_at": "2026-09-15T14:30:00+08:00",
+   "delivered_at": "2026-09-16T10:15:00+08:00",
+   "closed_at": "2026-09-17T04:15:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-09-16T10:15:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-09-17T04:15:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-9-4-v1"
+    }
+   ]
+  },
+  {
+   "type": "report",
+   "subtype": null,
+   "title": "2026-09 事业部周报固化（自动出数）",
+   "parent_asin": null,
+   "priority": "P2",
+   "requester": "E201",
+   "assignee": "E402",
+   "status": "closed",
+   "sla_days": 10,
+   "due_date": "2026-09-21",
+   "created_at": "2026-09-11T09:15:00+08:00",
+   "assigned_at": "2026-09-11T18:15:00+08:00",
+   "delivered_at": "2026-09-22T15:45:00+08:00",
+   "closed_at": "2026-09-23T01:45:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-09-22T15:45:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-09-23T01:45:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-9-5-v1"
+    }
+   ]
+  },
+  {
+   "type": "analysis",
+   "subtype": null,
+   "title": " 退货原因与差评归因分析",
+   "parent_asin": null,
+   "priority": "P2",
+   "requester": "E201",
+   "assignee": "E402",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-09-27",
+   "created_at": "2026-09-22T13:00:00+08:00",
+   "assigned_at": "2026-09-23T08:00:00+08:00",
+   "delivered_at": "2026-09-30T16:00:00+08:00",
+   "closed_at": "2026-09-30T22:00:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-09-30T16:00:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-09-30T22:00:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-9-6-v1"
+    }
+   ]
+  },
+  {
+   "type": "analysis",
+   "subtype": null,
+   "title": " 退货原因与差评归因分析",
+   "parent_asin": null,
+   "priority": "P2",
+   "requester": "E201",
+   "assignee": "E402",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-09-13",
+   "created_at": "2026-09-08T09:15:00+08:00",
+   "assigned_at": "2026-09-09T02:15:00+08:00",
+   "delivered_at": "2026-09-11T10:00:00+08:00",
+   "closed_at": "2026-09-11T19:00:00+08:00",
+   "rework_count": 2,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-09-09T10:00:00+08:00",
+     "verdict": "rework",
+     "verdict_at": "2026-09-09T17:00:00+08:00",
+     "verdict_note": "卖点顺序调整，突出续航",
+     "link": "https://drive.example.com/demo/ticket-9-7-v1"
+    },
+    {
+     "version": 2,
+     "delivered_at": "2026-09-10T10:00:00+08:00",
+     "verdict": "rework",
+     "verdict_at": "2026-09-11T03:00:00+08:00",
+     "verdict_note": "数据口径需改为结算口径",
+     "link": "https://drive.example.com/demo/ticket-9-7-v2"
+    },
+    {
+     "version": 3,
+     "delivered_at": "2026-09-11T10:00:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-09-11T19:00:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-9-7-v3"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "主图",
+   "title": "儿童液晶写字板 主图优化（第 2 版测试图）",
+   "parent_asin": "B0TOYT0100",
+   "priority": "P2",
+   "requester": "E102",
+   "assignee": "E702",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-09-09",
+   "created_at": "2026-09-04T11:45:00+08:00",
+   "assigned_at": "2026-09-04T21:45:00+08:00",
+   "delivered_at": "2026-09-08T14:45:00+08:00",
+   "closed_at": "2026-09-09T03:45:00+08:00",
+   "rework_count": 1,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-09-07T14:45:00+08:00",
+     "verdict": "rework",
+     "verdict_at": "2026-09-07T23:45:00+08:00",
+     "verdict_note": "字体与品牌规范不符",
+     "link": "https://drive.example.com/demo/ticket-9-8-v1"
+    },
+    {
+     "version": 2,
+     "delivered_at": "2026-09-08T14:45:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-09-09T03:45:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-9-8-v2"
+    }
+   ]
+  },
+  {
+   "type": "copy",
+   "subtype": "视频脚本",
+   "title": "磁性画板 30 秒主图视频脚本",
+   "parent_asin": "B0TOYT0300",
+   "priority": "P2",
+   "requester": "E301",
+   "assignee": "E703",
+   "status": "closed",
+   "sla_days": 3,
+   "due_date": "2026-09-19",
+   "created_at": "2026-09-16T16:00:00+08:00",
+   "assigned_at": "2026-09-17T03:00:00+08:00",
+   "delivered_at": "2026-09-17T12:15:00+08:00",
+   "closed_at": "2026-09-17T17:15:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-09-17T12:15:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-09-17T17:15:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-9-9-v1"
+    }
+   ]
+  },
+  {
+   "type": "copy",
+   "subtype": "视频脚本",
+   "title": "磁性画板 30 秒主图视频脚本",
+   "parent_asin": "B0TOYT0300",
+   "priority": "P3",
+   "requester": "E301",
+   "assignee": "E703",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-09-26",
+   "created_at": "2026-09-21T16:45:00+08:00",
+   "assigned_at": "2026-09-22T00:45:00+08:00",
+   "delivered_at": "2026-09-24T13:00:00+08:00",
+   "closed_at": "2026-09-24T22:00:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-09-24T13:00:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-09-24T22:00:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-9-10-v1"
+    }
+   ]
+  },
+  {
+   "type": "analysis",
+   "subtype": null,
+   "title": " 退货原因与差评归因分析",
+   "parent_asin": null,
+   "priority": "P3",
+   "requester": "E101",
+   "assignee": "E402",
+   "status": "closed",
+   "sla_days": 8,
+   "due_date": "2026-09-21",
+   "created_at": "2026-09-13T09:00:00+08:00",
+   "assigned_at": "2026-09-14T03:00:00+08:00",
+   "delivered_at": "2026-09-18T15:30:00+08:00",
+   "closed_at": "2026-09-19T03:30:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-09-18T15:30:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-09-19T03:30:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-9-11-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "A+",
+   "title": "儿童液晶写字板 A+ 页面改版",
+   "parent_asin": "B0TOYT0100",
+   "priority": "P2",
+   "requester": "E102",
+   "assignee": "E701",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-10-21",
+   "created_at": "2026-10-16T11:30:00+08:00",
+   "assigned_at": "2026-10-16T15:30:00+08:00",
+   "delivered_at": "2026-10-20T16:00:00+08:00",
+   "closed_at": "2026-10-21T08:00:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-20T16:00:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-21T08:00:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-0-v1"
+    }
+   ]
+  },
+  {
+   "type": "report",
+   "subtype": null,
+   "title": "2026-10 事业部周报固化（自动出数）",
+   "parent_asin": null,
+   "priority": "P2",
+   "requester": "E001",
+   "assignee": "E402",
+   "status": "closed",
+   "sla_days": 10,
+   "due_date": "2026-10-29",
+   "created_at": "2026-10-19T12:00:00+08:00",
+   "assigned_at": "2026-10-19T18:00:00+08:00",
+   "delivered_at": "2026-10-28T12:15:00+08:00",
+   "closed_at": "2026-10-28T18:15:00+08:00",
+   "rework_count": 1,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-27T12:15:00+08:00",
+     "verdict": "rework",
+     "verdict_at": "2026-10-27T20:15:00+08:00",
+     "verdict_note": "字体与品牌规范不符",
+     "link": "https://drive.example.com/demo/ticket-10-1-v1"
+    },
+    {
+     "version": 2,
+     "delivered_at": "2026-10-28T12:15:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-28T18:15:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-1-v2"
+    }
+   ]
+  },
+  {
+   "type": "minutes",
+   "subtype": null,
+   "title": "2026-10 月度经营复盘会议纪要",
+   "parent_asin": null,
+   "priority": "P2",
+   "requester": "E001",
+   "assignee": "E961",
+   "status": "closed",
+   "sla_days": 1,
+   "due_date": "2026-10-11",
+   "created_at": "2026-10-10T12:30:00+08:00",
+   "assigned_at": "2026-10-11T05:30:00+08:00",
+   "delivered_at": "2026-10-11T14:00:00+08:00",
+   "closed_at": "2026-10-11T23:00:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-11T14:00:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-11T23:00:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-2-v1"
+    }
+   ]
+  },
+  {
+   "type": "copy",
+   "subtype": "视频脚本",
+   "title": "LED 灯带 30 秒主图视频脚本",
+   "parent_asin": "B0LGTL0100",
+   "priority": "P1",
+   "requester": "E302",
+   "assignee": "E703",
+   "status": "closed",
+   "sla_days": 2,
+   "due_date": "2026-10-24",
+   "created_at": "2026-10-22T10:15:00+08:00",
+   "assigned_at": "2026-10-23T03:15:00+08:00",
+   "delivered_at": "2026-10-23T14:30:00+08:00",
+   "closed_at": "2026-10-24T04:30:00+08:00",
+   "rework_count": 1,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-23T04:15:00+08:00",
+     "verdict": "rework",
+     "verdict_at": "2026-10-23T14:15:00+08:00",
+     "verdict_note": "卖点顺序调整，突出续航",
+     "link": "https://drive.example.com/demo/ticket-10-3-v1"
+    },
+    {
+     "version": 2,
+     "delivered_at": "2026-10-23T14:30:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-24T04:30:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-3-v2"
+    }
+   ]
+  },
+  {
+   "type": "copy",
+   "subtype": "视频脚本",
+   "title": "星空投影灯 30 秒主图视频脚本",
+   "parent_asin": "B0LGTL0300",
+   "priority": "P1",
+   "requester": "E302",
+   "assignee": "E703",
+   "status": "closed",
+   "sla_days": 2,
+   "due_date": "2026-10-19",
+   "created_at": "2026-10-17T11:15:00+08:00",
+   "assigned_at": "2026-10-17T12:15:00+08:00",
+   "delivered_at": "2026-10-19T11:00:00+08:00",
+   "closed_at": "2026-10-19T23:00:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-19T11:00:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-19T23:00:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-4-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "海报 / 广告图",
+   "title": "LED 灯带 品牌广告图（SB 头图）",
+   "parent_asin": "B0LGTL0100",
+   "priority": "P2",
+   "requester": "E302",
+   "assignee": "E701",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-10-11",
+   "created_at": "2026-10-06T09:45:00+08:00",
+   "assigned_at": "2026-10-07T01:45:00+08:00",
+   "delivered_at": "2026-10-10T16:30:00+08:00",
+   "closed_at": "2026-10-11T05:30:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-10T16:30:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-11T05:30:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-5-v1"
+    }
+   ]
+  },
+  {
+   "type": "analysis",
+   "subtype": null,
+   "title": " 退货原因与差评归因分析",
+   "parent_asin": null,
+   "priority": "P1",
+   "requester": "E201",
+   "assignee": "E402",
+   "status": "closed",
+   "sla_days": 3,
+   "due_date": "2026-10-04",
+   "created_at": "2026-10-01T15:00:00+08:00",
+   "assigned_at": "2026-10-02T10:00:00+08:00",
+   "delivered_at": "2026-10-07T14:15:00+08:00",
+   "closed_at": "2026-10-07T16:15:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-07T14:15:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-07T16:15:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-6-v1"
+    }
+   ]
+  },
+  {
+   "type": "report",
+   "subtype": null,
+   "title": "2026-10 事业部周报固化（自动出数）",
+   "parent_asin": null,
+   "priority": "P1",
+   "requester": "E201",
+   "assignee": "E402",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-10-20",
+   "created_at": "2026-10-15T14:30:00+08:00",
+   "assigned_at": "2026-10-15T23:30:00+08:00",
+   "delivered_at": "2026-10-22T15:30:00+08:00",
+   "closed_at": "2026-10-23T07:30:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-22T15:30:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-23T07:30:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-7-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "A+",
+   "title": "儿童液晶写字板 A+ 页面改版",
+   "parent_asin": "B0TOYT0100",
+   "priority": "P2",
+   "requester": "E102",
+   "assignee": "E701",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-10-23",
+   "created_at": "2026-10-18T16:00:00+08:00",
+   "assigned_at": "2026-10-19T11:00:00+08:00",
+   "delivered_at": "2026-10-21T12:30:00+08:00",
+   "closed_at": "2026-10-21T19:30:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-21T12:30:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-21T19:30:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-8-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "A+",
+   "title": "儿童液晶写字板 A+ 页面改版",
+   "parent_asin": "B0TOYT0100",
+   "priority": "P1",
+   "requester": "E103",
+   "assignee": "E701",
+   "status": "closed",
+   "sla_days": 3,
+   "due_date": "2026-10-12",
+   "created_at": "2026-10-09T12:30:00+08:00",
+   "assigned_at": "2026-10-09T18:30:00+08:00",
+   "delivered_at": "2026-10-12T11:15:00+08:00",
+   "closed_at": "2026-10-12T23:15:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-12T11:15:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-12T23:15:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-9-v1"
+    }
+   ]
+  },
+  {
+   "type": "copy",
+   "subtype": "Listing 文案",
+   "title": "儿童液晶写字板 标题与五点描述重写",
+   "parent_asin": "B0TOYT0100",
+   "priority": "P1",
+   "requester": "E103",
+   "assignee": "E703",
+   "status": "closed",
+   "sla_days": 2,
+   "due_date": "2026-10-24",
+   "created_at": "2026-10-22T09:00:00+08:00",
+   "assigned_at": "2026-10-22T23:00:00+08:00",
+   "delivered_at": "2026-10-24T18:00:00+08:00",
+   "closed_at": "2026-10-25T07:00:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-24T18:00:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-25T07:00:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-10-v1"
+    }
+   ]
+  },
+  {
+   "type": "report",
+   "subtype": null,
+   "title": "2026-10 事业部周报固化（自动出数）",
+   "parent_asin": null,
+   "priority": "P2",
+   "requester": "E001",
+   "assignee": "E402",
+   "status": "closed",
+   "sla_days": 10,
+   "due_date": "2026-10-23",
+   "created_at": "2026-10-13T10:30:00+08:00",
+   "assigned_at": "2026-10-13T14:30:00+08:00",
+   "delivered_at": "2026-10-14T13:15:00+08:00",
+   "closed_at": "2026-10-14T20:15:00+08:00",
+   "rework_count": 1,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-13T15:30:00+08:00",
+     "verdict": "rework",
+     "verdict_at": "2026-10-14T09:30:00+08:00",
+     "verdict_note": "主体占比偏小，背景换纯白",
+     "link": "https://drive.example.com/demo/ticket-10-11-v1"
+    },
+    {
+     "version": 2,
+     "delivered_at": "2026-10-14T13:15:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-14T20:15:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-11-v2"
+    }
+   ]
+  },
+  {
+   "type": "analysis",
+   "subtype": null,
+   "title": " 退货原因与差评归因分析",
+   "parent_asin": null,
+   "priority": "P2",
+   "requester": "E201",
+   "assignee": "E402",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-10-26",
+   "created_at": "2026-10-21T16:00:00+08:00",
+   "assigned_at": "2026-10-22T01:00:00+08:00",
+   "delivered_at": "2026-10-23T17:30:00+08:00",
+   "closed_at": "2026-10-24T05:30:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-23T17:30:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-24T05:30:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-12-v1"
+    }
+   ]
+  },
+  {
+   "type": "copy",
+   "subtype": "视频脚本",
+   "title": "智能氛围灯 30 秒主图视频脚本",
+   "parent_asin": "B0LGTL0200",
+   "priority": "P1",
+   "requester": "E302",
+   "assignee": "E703",
+   "status": "closed",
+   "sla_days": 2,
+   "due_date": "2026-10-16",
+   "created_at": "2026-10-14T15:45:00+08:00",
+   "assigned_at": "2026-10-14T21:45:00+08:00",
+   "delivered_at": "2026-10-16T13:00:00+08:00",
+   "closed_at": "2026-10-16T23:00:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-10-16T13:00:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-10-16T23:00:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-10-13-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "主图",
+   "title": "儿童液晶写字板 主图优化（第 3 版测试图）",
+   "parent_asin": "B0TOYT0100",
+   "priority": "P1",
+   "requester": "E103",
+   "assignee": "E701",
+   "status": "closed",
+   "sla_days": 3,
+   "due_date": "2026-11-10",
+   "created_at": "2026-11-07T10:30:00+08:00",
+   "assigned_at": "2026-11-07T12:30:00+08:00",
+   "delivered_at": "2026-11-08T10:30:00+08:00",
+   "closed_at": "2026-11-08T20:30:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-08T10:30:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-08T20:30:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-0-v1"
+    }
+   ]
+  },
+  {
+   "type": "copy",
+   "subtype": "Listing 文案",
+   "title": "星空投影灯 标题与五点描述重写",
+   "parent_asin": "B0LGTL0300",
+   "priority": "P3",
+   "requester": "E203",
+   "assignee": "E703",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-11-13",
+   "created_at": "2026-11-08T11:00:00+08:00",
+   "assigned_at": "2026-11-08T20:00:00+08:00",
+   "delivered_at": "2026-11-11T17:00:00+08:00",
+   "closed_at": "2026-11-12T08:00:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-11T17:00:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-12T08:00:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-1-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "海报 / 广告图",
+   "title": "儿童液晶写字板 品牌广告图（SB 头图）",
+   "parent_asin": "B0TOYT0100",
+   "priority": "P2",
+   "requester": "E301",
+   "assignee": "E701",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-11-20",
+   "created_at": "2026-11-15T14:30:00+08:00",
+   "assigned_at": "2026-11-15T20:30:00+08:00",
+   "delivered_at": "2026-11-16T12:15:00+08:00",
+   "closed_at": "2026-11-16T15:15:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-16T12:15:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-16T15:15:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-2-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "海报 / 广告图",
+   "title": "LED 灯带 品牌广告图（SB 头图）",
+   "parent_asin": "B0LGTL0100",
+   "priority": "P2",
+   "requester": "E302",
+   "assignee": "E701",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-11-19",
+   "created_at": "2026-11-14T12:30:00+08:00",
+   "assigned_at": "2026-11-15T08:30:00+08:00",
+   "delivered_at": "2026-11-17T14:45:00+08:00",
+   "closed_at": "2026-11-18T00:45:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-17T14:45:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-18T00:45:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-3-v1"
+    }
+   ]
+  },
+  {
+   "type": "copy",
+   "subtype": "Listing 文案",
+   "title": "智能氛围灯 标题与五点描述重写",
+   "parent_asin": "B0LGTL0200",
+   "priority": "P2",
+   "requester": "E203",
+   "assignee": "E703",
+   "status": "closed",
+   "sla_days": 3,
+   "due_date": "2026-11-08",
+   "created_at": "2026-11-05T09:45:00+08:00",
+   "assigned_at": "2026-11-05T13:45:00+08:00",
+   "delivered_at": "2026-11-08T16:00:00+08:00",
+   "closed_at": "2026-11-08T23:00:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-08T16:00:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-08T23:00:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-4-v1"
+    }
+   ]
+  },
+  {
+   "type": "copy",
+   "subtype": "视频脚本",
+   "title": "儿童液晶写字板 30 秒主图视频脚本",
+   "parent_asin": "B0TOYT0100",
+   "priority": "P1",
+   "requester": "E301",
+   "assignee": "E703",
+   "status": "closed",
+   "sla_days": 2,
+   "due_date": "2026-11-24",
+   "created_at": "2026-11-22T12:00:00+08:00",
+   "assigned_at": "2026-11-23T03:00:00+08:00",
+   "delivered_at": "2026-11-23T12:15:00+08:00",
+   "closed_at": "2026-11-24T07:15:00+08:00",
+   "rework_count": 1,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-23T04:00:00+08:00",
+     "verdict": "rework",
+     "verdict_at": "2026-11-23T10:00:00+08:00",
+     "verdict_note": "主体占比偏小，背景换纯白",
+     "link": "https://drive.example.com/demo/ticket-11-5-v1"
+    },
+    {
+     "version": 2,
+     "delivered_at": "2026-11-23T12:15:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-24T07:15:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-5-v2"
+    }
+   ]
+  },
+  {
+   "type": "analysis",
+   "subtype": null,
+   "title": " 退货原因与差评归因分析",
+   "parent_asin": null,
+   "priority": "P2",
+   "requester": "E101",
+   "assignee": "E402",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-11-17",
+   "created_at": "2026-11-12T15:15:00+08:00",
+   "assigned_at": "2026-11-13T06:15:00+08:00",
+   "delivered_at": "2026-11-15T10:15:00+08:00",
+   "closed_at": "2026-11-16T00:15:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-15T10:15:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-16T00:15:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-6-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "A+",
+   "title": "星空投影灯 A+ 页面改版",
+   "parent_asin": "B0LGTL0300",
+   "priority": "P2",
+   "requester": "E203",
+   "assignee": "E702",
+   "status": "closed",
+   "sla_days": 5,
+   "due_date": "2026-11-15",
+   "created_at": "2026-11-10T10:00:00+08:00",
+   "assigned_at": "2026-11-11T04:00:00+08:00",
+   "delivered_at": "2026-11-12T17:30:00+08:00",
+   "closed_at": "2026-11-12T20:30:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-12T17:30:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-12T20:30:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-7-v1"
+    }
+   ]
+  },
+  {
+   "type": "minutes",
+   "subtype": null,
+   "title": "2026-11 月度经营复盘会议纪要",
+   "parent_asin": null,
+   "priority": "P1",
+   "requester": "E001",
+   "assignee": "E961",
+   "status": "closed",
+   "sla_days": 1,
+   "due_date": "2026-11-04",
+   "created_at": "2026-11-03T16:45:00+08:00",
+   "assigned_at": "2026-11-04T09:45:00+08:00",
+   "delivered_at": "2026-11-04T10:15:00+08:00",
+   "closed_at": "2026-11-04T20:15:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-04T10:15:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-04T20:15:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-8-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "A+",
+   "title": "儿童液晶写字板 A+ 页面改版",
+   "parent_asin": "B0TOYT0100",
+   "priority": "P1",
+   "requester": "E102",
+   "assignee": "E701",
+   "status": "closed",
+   "sla_days": 3,
+   "due_date": "2026-11-24",
+   "created_at": "2026-11-21T16:45:00+08:00",
+   "assigned_at": "2026-11-22T00:45:00+08:00",
+   "delivered_at": "2026-11-23T14:15:00+08:00",
+   "closed_at": "2026-11-23T21:15:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-23T14:15:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-23T21:15:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-9-v1"
+    }
+   ]
+  },
+  {
+   "type": "report",
+   "subtype": null,
+   "title": "2026-11 事业部周报固化（自动出数）",
+   "parent_asin": null,
+   "priority": "P2",
+   "requester": "E201",
+   "assignee": "E402",
+   "status": "closed",
+   "sla_days": 10,
+   "due_date": "2026-11-26",
+   "created_at": "2026-11-16T12:30:00+08:00",
+   "assigned_at": "2026-11-16T19:30:00+08:00",
+   "delivered_at": "2026-11-17T15:30:00+08:00",
+   "closed_at": "2026-11-18T01:30:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-17T15:30:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-18T01:30:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-10-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "海报 / 广告图",
+   "title": "儿童玩具手机 品牌广告图（SB 头图）",
+   "parent_asin": "B0TOYT0200",
+   "priority": "P1",
+   "requester": "E301",
+   "assignee": "E701",
+   "status": "closed",
+   "sla_days": 3,
+   "due_date": "2026-11-09",
+   "created_at": "2026-11-06T12:30:00+08:00",
+   "assigned_at": "2026-11-07T06:30:00+08:00",
+   "delivered_at": "2026-11-09T12:45:00+08:00",
+   "closed_at": "2026-11-10T04:45:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-09T12:45:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-10T04:45:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-11-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "A+",
+   "title": "星空投影灯 A+ 页面改版",
+   "parent_asin": "B0LGTL0300",
+   "priority": "P1",
+   "requester": "E203",
+   "assignee": "E701",
+   "status": "closed",
+   "sla_days": 3,
+   "due_date": "2026-11-19",
+   "created_at": "2026-11-16T12:00:00+08:00",
+   "assigned_at": "2026-11-17T05:00:00+08:00",
+   "delivered_at": "2026-11-17T15:15:00+08:00",
+   "closed_at": "2026-11-18T06:15:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-17T15:15:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-18T06:15:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-12-v1"
+    }
+   ]
+  },
+  {
+   "type": "minutes",
+   "subtype": null,
+   "title": "2026-11 月度经营复盘会议纪要",
+   "parent_asin": null,
+   "priority": "P3",
+   "requester": "E001",
+   "assignee": "E961",
+   "status": "closed",
+   "sla_days": 2,
+   "due_date": "2026-11-13",
+   "created_at": "2026-11-11T13:00:00+08:00",
+   "assigned_at": "2026-11-11T21:00:00+08:00",
+   "delivered_at": "2026-11-12T11:30:00+08:00",
+   "closed_at": "2026-11-12T16:30:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-12T11:30:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-12T16:30:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-13-v1"
+    }
+   ]
+  },
+  {
+   "type": "copy",
+   "subtype": "Listing 文案",
+   "title": "星空投影灯 标题与五点描述重写",
+   "parent_asin": "B0LGTL0300",
+   "priority": "P2",
+   "requester": "E202",
+   "assignee": "E703",
+   "status": "closed",
+   "sla_days": 3,
+   "due_date": "2026-11-20",
+   "created_at": "2026-11-17T17:45:00+08:00",
+   "assigned_at": "2026-11-18T03:45:00+08:00",
+   "delivered_at": "2026-11-18T13:00:00+08:00",
+   "closed_at": "2026-11-18T15:00:00+08:00",
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-11-18T13:00:00+08:00",
+     "verdict": "accepted",
+     "verdict_at": "2026-11-18T15:00:00+08:00",
+     "verdict_note": "通过",
+     "link": "https://drive.example.com/demo/ticket-11-14-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "主图",
+   "title": "磁性画板 主图 / 图片需求",
+   "parent_asin": "B0TOYT0300",
+   "priority": "P2",
+   "requester": "E102",
+   "assignee": null,
+   "status": "open",
+   "sla_days": 5,
+   "due_date": "2026-12-14",
+   "created_at": "2026-12-09T10:30:00+08:00",
+   "assigned_at": null,
+   "delivered_at": null,
+   "closed_at": null,
+   "rework_count": 0,
+   "deliverables": []
+  },
+  {
+   "type": "copy",
+   "subtype": "Listing 文案",
+   "title": "星空投影灯 文案需求",
+   "parent_asin": "B0LGTL0300",
+   "priority": "P2",
+   "requester": "E202",
+   "assignee": null,
+   "status": "open",
+   "sla_days": 3,
+   "due_date": "2026-12-13",
+   "created_at": "2026-12-10T10:15:00+08:00",
+   "assigned_at": null,
+   "delivered_at": null,
+   "closed_at": null,
+   "rework_count": 0,
+   "deliverables": []
+  },
+  {
+   "type": "design",
+   "subtype": "A+",
+   "title": "儿童玩具手机 主图 / 图片需求（返工）",
+   "parent_asin": "B0TOYT0200",
+   "priority": "P2",
+   "requester": "E103",
+   "assignee": "E701",
+   "status": "in_progress",
+   "sla_days": 5,
+   "due_date": "2026-12-08",
+   "created_at": "2026-12-03T10:00:00+08:00",
+   "assigned_at": "2026-12-03T12:00:00+08:00",
+   "delivered_at": null,
+   "closed_at": null,
+   "rework_count": 1,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-12-04T14:00:00+08:00",
+     "verdict": "rework",
+     "verdict_at": "2026-12-04T19:00:00+08:00",
+     "verdict_note": "卖点顺序调整，突出续航",
+     "link": "https://drive.example.com/demo/ticket-12-2-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "海报 / 广告图",
+   "title": "LED 灯带 主图 / 图片需求",
+   "parent_asin": "B0LGTL0100",
+   "priority": "P2",
+   "requester": "E302",
+   "assignee": "E702",
+   "status": "in_progress",
+   "sla_days": 5,
+   "due_date": "2026-12-13",
+   "created_at": "2026-12-08T10:15:00+08:00",
+   "assigned_at": "2026-12-08T12:15:00+08:00",
+   "delivered_at": null,
+   "closed_at": null,
+   "rework_count": 0,
+   "deliverables": []
+  },
+  {
+   "type": "analysis",
+   "subtype": null,
+   "title": "智能氛围灯 12 月促销效果分析",
+   "parent_asin": "B0LGTL0200",
+   "priority": "P2",
+   "requester": "E201",
+   "assignee": "E402",
+   "status": "in_progress",
+   "sla_days": 5,
+   "due_date": "2026-12-06",
+   "created_at": "2026-12-01T10:15:00+08:00",
+   "assigned_at": "2026-12-01T12:15:00+08:00",
+   "delivered_at": null,
+   "closed_at": null,
+   "rework_count": 0,
+   "deliverables": []
+  },
+  {
+   "type": "copy",
+   "subtype": "视频脚本",
+   "title": "儿童液晶写字板 文案需求",
+   "parent_asin": "B0TOYT0100",
+   "priority": "P2",
+   "requester": "E301",
+   "assignee": "E703",
+   "status": "delivered",
+   "sla_days": 3,
+   "due_date": "2026-12-10",
+   "created_at": "2026-12-07T10:30:00+08:00",
+   "assigned_at": "2026-12-07T12:30:00+08:00",
+   "delivered_at": "2026-12-08T14:30:00+08:00",
+   "closed_at": null,
+   "rework_count": 0,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-12-08T14:30:00+08:00",
+     "verdict": null,
+     "verdict_at": null,
+     "verdict_note": null,
+     "link": "https://drive.example.com/demo/ticket-12-5-v1"
+    }
+   ]
+  },
+  {
+   "type": "design",
+   "subtype": "主图",
+   "title": "儿童液晶写字板 主图 / 图片需求（返工）",
+   "parent_asin": "B0TOYT0100",
+   "priority": "P2",
+   "requester": "E102",
+   "assignee": "E701",
+   "status": "delivered",
+   "sla_days": 5,
+   "due_date": "2026-12-09",
+   "created_at": "2026-12-04T10:45:00+08:00",
+   "assigned_at": "2026-12-04T12:45:00+08:00",
+   "delivered_at": "2026-12-06T14:45:00+08:00",
+   "closed_at": null,
+   "rework_count": 1,
+   "deliverables": [
+    {
+     "version": 1,
+     "delivered_at": "2026-12-05T14:45:00+08:00",
+     "verdict": "rework",
+     "verdict_at": "2026-12-05T19:45:00+08:00",
+     "verdict_note": "卖点顺序调整，突出续航",
+     "link": "https://drive.example.com/demo/ticket-12-6-v1"
+    },
+    {
+     "version": 2,
+     "delivered_at": "2026-12-06T14:45:00+08:00",
+     "verdict": null,
+     "verdict_at": null,
+     "verdict_note": null,
+     "link": "https://drive.example.com/demo/ticket-12-6-v2"
+    }
+   ]
+  }
+ ]
+}

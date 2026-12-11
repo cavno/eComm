@@ -62,6 +62,7 @@ export const CATALOG: DomainManifest[] = [
     apps: [
       { code: 'home', name: '我的工作台', kind: 'native', route: '/', phase: 'M1', description: '平台首页与建设进度总览', permission: 'platform.workbench.view' },
       { code: 'todo-center', name: '待办中心', kind: 'native', route: '/todos', phase: 'M5', description: '配置审批、目标确认、提成确认与发放、绩效自评与评分、组合评审、复盘行动项，按单据状态与职责自动派发；统计待办阻塞时长（P11）', permission: 'platform.todo.view' },
+      { code: 'tickets', name: '任务与工单', kind: 'native', route: '/tickets', phase: '阶段 2', description: '设计 / 文案 / 数据分析等需求单：发起、领取、交付、验收与返工，SLA 时限；准时交付率、返工率供交付型岗位 KPI 取数（PRD §8.3）', permission: 'platform.ticket.use' },
     ],
   },
 
@@ -145,7 +146,8 @@ export const CATALOG: DomainManifest[] = [
     prdRef: 'D1',
     apps: [
       tool('market_diligence_scorecard', '市场尽调记分卡台（S1–S6）', 'market_diligence_scorecard', '五维加权评分与一票否决，输出立项判决书'),
-      planned('product-master', '产品主数据治理', '阶段 2', 'SPU / SKU 映射、父 ASIN 缺失治理、认证档案（M2 已有父 ASIN 与 Listing 镜像）'),
+      { code: 'compliance-certs', name: '认证档案与放行检查', kind: 'native', route: '/compliance/certs', phase: '阶段 2', description: 'SKU 认证档案（CPC / ASTM F963 / CPSIA / UL / ETL / FCC…）、必备认证矩阵、到期提醒、发货 / 采购放行检查与总经理特批（PRD §8.4）', permission: 'l2.compliance.view' },
+      planned('product-master', '产品主数据治理', '阶段 2', 'SPU / SKU 映射、父 ASIN 缺失治理（认证档案已上线）'),
       planned('dev-projects', '开发项目', '阶段 3', '打样、包装、认证检测（玩具 CPC / ASTM F963）'),
     ],
   },

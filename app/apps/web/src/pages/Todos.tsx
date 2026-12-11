@@ -4,12 +4,12 @@ import { api } from '../lib/api';
 import { useSession } from '../lib/session';
 
 interface Item { kind: string; ref: string; title: string; detail?: string; route: string; createdAt: string | null; dueAt: string | null; overdue: boolean; ageDays: number | null; module: string; kindName: string }
-interface Mine { total: number; overdue: number; byKind: { kind: string; name: string; module: string; count: number; overdue: number }[]; items: Item[]; errors: { kind: string; message: string }[] }
+interface Mine { total: number; overdue: number; byKind: { kind: string; name: string; module: string; count: number; overdue: number }[]; items: Item[]; errors: string[] }
 interface KindStat { kind: string; name: string; module: string; slaDays: number; open: number; avgAgeDays: number | null; maxAgeDays: number | null; overdue: number; completed90: number; avgCycleDays: number | null }
 interface Stats { kinds: KindStat[]; byAssignee: { assignee: string; open: number; avgAgeDays: number | null; maxAgeDays: number | null; overdue: number }[] }
 
 const MODULE: Record<string, string> = {
-  'platform.config': '配置治理', 'l3.planning': '经营计划', 'l3.strategy': '战略与组合', 'l3.incentive': '提成激励', 'l3.performance': '绩效考核', 'l3.review': '经营复盘',
+  'platform.config': '配置治理', 'platform.ticket': '任务与工单', 'l2.compliance': '合规与认证', 'l3.planning': '经营计划', 'l3.strategy': '战略与组合', 'l3.incentive': '提成激励', 'l3.performance': '绩效考核', 'l3.review': '经营复盘',
 };
 const fmtDay = (s: string | null) => (s ? new Date(s).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—');
 const days = (x: number | null) => (x == null ? '—' : `${x} 天`);
@@ -71,7 +71,7 @@ export function Todos() {
               {!items.length && <tr><td colSpan={6} className="muted">没有待办。</td></tr>}
             </tbody>
           </table>
-          {d.errors.length > 0 && <p className="small warn">部分待办类型读取失败：{d.errors.map((e) => `${e.kind}（${e.message}）`).join('；')}</p>}
+          {d.errors.length > 0 && <p className="small warn">部分待办类型读取失败：{d.errors.join('；')}</p>}
         </>
       )}
       {tab === 'stats' && s && (
