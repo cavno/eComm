@@ -8,6 +8,7 @@ import { round2 } from '../../platform/ingest/normalize';
 import { MdmService } from '../../platform/mdm/mdm.service';
 import { MetricsRegistry } from '../../platform/metrics/metrics.registry';
 import { MetricsService } from '../../platform/metrics/metrics.service';
+import { LifecycleService } from '../../l2/lifecycle/lifecycle.service';
 import { PlanningService } from '../planning/planning.service';
 import {
   isRole,
@@ -40,6 +41,8 @@ interface ParentFacts {
 interface Suggestion {
   role: Role;
   rule: string;
+  /** launch 新品阶段门 · gear 老品档位 · simple 简版回退规则 */
+  source?: 'launch' | 'gear' | 'simple';
 }
 interface ReviewRow {
   id: number;
@@ -87,6 +90,7 @@ export class StrategyService implements OnModuleInit {
     private readonly metricsService: MetricsService,
     private readonly planning: PlanningService,
     private readonly audit: AuditService,
+    private readonly lifecycle: LifecycleService,
   ) {}
 
   onModuleInit() {
@@ -146,7 +150,7 @@ export class StrategyService implements OnModuleInit {
   }
 
   /**
-   * 建议角色（控制台判定规则的简版，仅供评审参考）：上架 < 6 个月 → 发射；当月毛利率 < 0 → 退出；
+   * 建议角色（简版回退规则，仅在生命周期模块对该父 ASIN 没有判定时使用）：上架 < 6 个月 → 发射；当月毛利率 < 0 → 退出；
    * 毛利率 < 5% → 收割；当月销售额较前两月均值增长 ≥ 20% → 增长；毛利率 ≥ 15% → 现金牛；其余 → 防御。
    */
   private suggest(launch: string | undefined, period: string, cur?: ParentFacts, prev: ParentFacts[] = []): Suggestion | null {
@@ -176,10 +180,13 @@ export class StrategyService implements OnModuleInit {
     );
     const invQuota = new Map<string, number>();
     for (const q of Object.values(quota?.params.inventory ?? {})) for (const [a, v] of Object.entries(q.parents ?? {})) invQuota.set(a, v);
+    const life = await this.lifecycle.suggestions(p);
     const rows = parents.map((par) => {
       const cur = facts.get(`${par.asin}|${p}`);
       const prev = window.filter((m) => m !== p).map((m) => facts.get(`${par.asin}|${m}`)).filter((x): x is ParentFacts => !!x);
-      const sug = this.suggest(launches.get(par.asin), p, cur, prev);
+      const lc = life.get(par.asin);
+      const simple = this.suggest(launches.get(par.asin), p, cur, prev);
+      const sug: Suggestion | null = lc && isRole(lc.role) ? { role: lc.role, rule: lc.rule, source: lc.source } : simple && { ...simple, source: 'simple' };
       const budget = quota?.params.ad_budget?.[par.asin] ?? null;
       return {
         parentAsin: par.asin,

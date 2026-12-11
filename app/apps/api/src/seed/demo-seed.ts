@@ -13,6 +13,8 @@ import { DEFAULT_TICKET_SLA, TICKET_SLA } from '../platform/ticket/ticket.config
 import { CERT_REQUIREMENT, DEFAULT_CERT_REQUIREMENT } from '../l2/compliance/compliance.config';
 import { DEMO_ADS_RULE_SET, RULE_SET } from '../platform/rules/rules.config';
 import { AD_STRATEGY, DEFAULT_AD_STRATEGY } from '../l2/ads/strategy.config';
+import { launchWeeklyImporter, marketMonthlyImporter } from '../l2/lifecycle/lifecycle.importer';
+import { DEFAULT_LIFECYCLE_RULES, G0_ITEMS, LaunchParams, LIFECYCLE_RULES } from '../l2/lifecycle/lifecycle.logic';
 
 /**
  * M2 种子数据：组织版本 V1（配置基线 V1.1 第 1 节）、19 个岗位与职责落点（PRD v2.0 第 5.3 节）、
@@ -348,6 +350,74 @@ export async function importStage2bDemo(pool: Pool, dir: string, log: (m: string
         for (const s of x.skus) await c.query(`INSERT INTO l2_compliance.certificate_skus(cert_id, sku) VALUES ($1,$2)`, [rows[0].id, s]);
       }
       log(`[seed] 已写入 ${cs.certificates.length} 张 Demo 认证`);
+    }
+    await c.query('COMMIT');
+  } catch (e) {
+    await c.query('ROLLBACK');
+    throw e;
+  } finally {
+    c.release();
+  }
+}
+
+export const DEMO_MARKET_FILE = 'market_monthly_2025-06_2026-11.csv';
+export const DEMO_LAUNCH_WEEKLY_FILE = 'launch_weekly_2026-09_11.csv';
+/** Demo 新品判决书（虚构，人民币）：磁性画板声明结构性 CVR 优势、未做详情页手术；星空投影灯已做过一轮手术。 */
+export const DEMO_LAUNCHES: { parentAsin: string; name: string; startDate: string; params: LaunchParams; signer: string }[] = [
+  {
+    parentAsin: 'B0TOYT0300',
+    name: '磁性画板 2026 秋季发射',
+    startDate: '2026-09-01',
+    signer: 'E101',
+    params: { price: 128, cm: 50, cpc_lo: 6.4, cpc_hi: 8, prior_cvr: 0.12, nu: 200, p25: 60, vine: 20, review_rate: 0.03, target_week: 12, kws: 60, clicks_kw: 80, subsidy: 25, sub_weeks: 6, rank_cap: 30000, struct_adv: true, surgery: false, claim: '磁吸笔 + 不掉珠结构：家长差评里最多的“珠子脱落”被结构性解决' },
+  },
+  {
+    parentAsin: 'B0LGTL0300',
+    name: '星空投影灯 2026 秋季发射',
+    startDate: '2026-09-01',
+    signer: 'E201',
+    params: { price: 175, cm: 49, cpc_lo: 7.6, cpc_hi: 9, prior_cvr: 0.11, nu: 200, p25: 80, vine: 20, review_rate: 0.02, target_week: 12, kws: 50, clicks_kw: 80, subsidy: 30, sub_weeks: 6, rank_cap: 15000, struct_adv: false, surgery: true, claim: '投影清晰度 + 白噪音二合一' },
+  },
+];
+
+/**
+ * 阶段 2：生命周期规则（配置）、市场与品牌拆分（月）、新品作战周报（gen_stage2c.py 生成，虚构），
+ * 以及两个 Demo 发射项目：G0 / G1 已签字；磁性画板 G2 已签“满配放量”，G3 待签；星空投影灯 G2 待签。
+ */
+export async function importStage2cDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
+  await runJobs(
+    pool,
+    dir,
+    [
+      [marketMonthlyImporter, DEMO_MARKET_FILE, ''],
+      [launchWeeklyImporter, DEMO_LAUNCH_WEEKLY_FILE, ''],
+    ],
+    log,
+  );
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    if (await seedConfig(c, LIFECYCLE_RULES, 'LIFECYCLE-RULES', '生命周期规则（老品档位 / 新品阶段门）', DEFAULT_LIFECYCLE_RULES, '老品资产管理台 A1 / A4、新品发射控制台 L0–L6'))
+      log('[seed] 已发布生命周期规则 LIFECYCLE-RULES v1');
+    if (!(await c.query(`SELECT 1 FROM l2_lifecycle.launches LIMIT 1`)).rowCount) {
+      const emp = new Map((await c.query<{ empNo: string; name: string }>(`SELECT emp_no AS "empNo", name FROM platform_org.employees`)).rows.map((r) => [r.empNo, r.name]));
+      const who = (no: string) => emp.get(no) ?? no;
+      for (const l of DEMO_LAUNCHES) {
+        const { rows } = await c.query<{ id: string }>(
+          `INSERT INTO l2_lifecycle.launches(parent_asin, name, start_date, params, g0_checks, created_by, created_at) VALUES ($1,$2,$3,$4,$5,'system','2026-08-20T10:00:00+08:00') RETURNING id`,
+          [l.parentAsin, l.name, l.startDate, JSON.stringify(l.params), JSON.stringify(G0_ITEMS.map(() => true))],
+        );
+        const sign = (gate: string, week: number, status: string, verdict: string, at: string, by: string) =>
+          c.query(
+            `INSERT INTO l2_lifecycle.gate_decisions(launch_id, gate, week, system_status, system_verdict, decision, outcome, snapshot, decided_by, decided_at, note)
+             VALUES ($1,$2,$3,$4,$5,'accept',$4,'{"seed": true}',$6,$7,'Demo 种子')`,
+            [rows[0].id, gate, week, status, verdict, by, at],
+          );
+        await sign('G0', 0, 'pass', 'G0 清单齐备', '2026-08-28T15:00:00+08:00', who('E001'));
+        await sign('G1', 2, 'pass', 'G1 通过', '2026-09-15T11:00:00+08:00', who(l.signer));
+        if (l.parentAsin === 'B0TOYT0300') await sign('G2', 8, 'full', 'G2 通过 · 满配放量', '2026-10-27T16:00:00+08:00', who(l.signer));
+      }
+      log(`[seed] 已写入 ${DEMO_LAUNCHES.length} 个 Demo 新品发射项目`);
     }
     await c.query('COMMIT');
   } catch (e) {

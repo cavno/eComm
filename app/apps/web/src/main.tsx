@@ -37,6 +37,7 @@ import { Tickets } from './pages/Tickets';
 import { Compliance } from './pages/Compliance';
 import { Rules } from './pages/Rules';
 import { AdStrategy } from './pages/AdStrategy';
+import { LifecycleGears, LifecycleLaunch, LifecycleLaunches } from './pages/Lifecycle';
 import './styles.css';
 
 function App() {
@@ -75,6 +76,9 @@ function App() {
         <Route path="review/caliber-diff" element={<CaliberDiff />} />
         <Route path="ads/daily" element={<AdsDaily />} />
         <Route path="ads/strategy" element={<AdStrategy />} />
+        <Route path="lifecycle/gears" element={<LifecycleGears />} />
+        <Route path="lifecycle/launches" element={<LifecycleLaunches />} />
+        <Route path="lifecycle/launches/:id" element={<LifecycleLaunch />} />
         <Route path="incentive/runs" element={<Incentive />} />
         <Route path="incentive/detail" element={<IncentiveDetail />} />
         <Route path="incentive/payouts" element={<Payouts />} />

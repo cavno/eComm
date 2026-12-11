@@ -28,7 +28,7 @@ export const PARENT_SQL = `coalesce(nullif(a.parent_asin, ''),
   (SELECT l.parent_asin FROM platform_mdm.listings l WHERE a.msku <> '' AND l.msku = a.msku ORDER BY (l.shop_code = a.shop) DESC LIMIT 1),
   (SELECT l.parent_asin FROM platform_mdm.listings l WHERE a.asin <> '' AND l.asin = a.asin LIMIT 1), '')`;
 
-interface DayRow {
+export interface DayRow {
   parentAsin: string;
   day: string;
   impressions: number;
@@ -71,6 +71,24 @@ export class AdsService implements OnModuleInit {
         GROUP BY 1, 2 ORDER BY 1, 2`,
       [period],
     );
+  }
+
+  /** 指定父 ASIN 在日期区间内的逐日广告汇总（新品作战周报按周汇总）。 */
+  async parentDaysBetween(parentAsin: string, from: string, to: string): Promise<DayRow[]> {
+    return this.db.query<DayRow>(
+      `SELECT x.parent AS "parentAsin", x.day::text AS day, sum(x.impressions)::float8 AS impressions, sum(x.clicks)::float8 AS clicks,
+              sum(x.spend)::float8 AS spend, sum(x.ad_orders)::float8 AS orders, sum(x.ad_units)::float8 AS units, sum(x.ad_sales)::float8 AS "adSales"
+         FROM (SELECT ${PARENT_SQL} AS parent, a.* FROM l2_ads.ad_daily a WHERE a.active AND a.day BETWEEN $2::date AND $3::date) x
+        WHERE x.parent = $1
+        GROUP BY 1, 2 ORDER BY 2`,
+      [parentAsin, from, to],
+    );
+  }
+
+  /** 广告日报最新数据日（无数据为 null）。 */
+  async maxDay(): Promise<string | null> {
+    const [r] = await this.db.query<{ d: string | null }>(`SELECT max(day)::text AS d FROM l2_ads.ad_daily WHERE active`);
+    return r?.d ?? null;
   }
 
   /** 日粒度广告花费（父 ASIN × 日），供激励健康度的月末异常动作检查；无广告日报时返回空。 */
