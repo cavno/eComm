@@ -635,7 +635,8 @@
    "incentive": "DEMO-BONUS-01",
    "data_scope": "own",
    "roles": [
-    "employee"
+    "employee",
+    "marketer"
    ],
    "duties": [
     {
@@ -735,7 +736,8 @@
    "incentive": "DEMO-BONUS-01",
    "data_scope": "own",
    "roles": [
-    "employee"
+    "employee",
+    "marketer"
    ],
    "duties": [
     {

@@ -1,5 +1,5 @@
 {
- "source": "eComm-OS-handoff/02_config 配置基线 V1.1 第 2 节（岗位考核模板），按 PRD v2.0 §6.2 补护栏",
+ "source": "eComm-OS-handoff/02_config 配置基线 V1.1 第 2 节（岗位考核模板），按 PRD v2.0 §6.2 补护栏；KPI-POS-06 / 07 按 PRD v2.0 D13 新增",
  "schemes": [
   {
    "code": "KPI-POS-20",
@@ -454,6 +454,248 @@
       "weight": 10,
       "target": 1.0,
       "format": "ratio"
+     }
+    ],
+    "grade_bands": [
+     [
+      110,
+      null,
+      "S"
+     ],
+     [
+      100,
+      110,
+      "A"
+     ],
+     [
+      85,
+      100,
+      "B"
+     ],
+     [
+      70,
+      85,
+      "C"
+     ],
+     [
+      null,
+      70,
+      "D"
+     ]
+    ],
+    "cap": 1.2
+   }
+  },
+  {
+   "code": "KPI-POS-06",
+   "name": "EDM 邮件营销专员 KPI",
+   "params": {
+    "positions": [
+     "POS-06"
+    ],
+    "intent": {
+     "encourages": "邮件内容与分群质量（打开、点击）和可归因的站内销售",
+     "risks": "高频群发冲打开量导致退订、伤害发件信誉（以退订率对冲）；只发折扣邮件买销量（归因销售额按活动结案后的获客成本复盘）"
+    },
+    "items": [
+     {
+      "code": "open_rate",
+      "name": "邮件打开率",
+      "source": "input",
+      "input": {
+       "type": "营销",
+       "key": "邮件打开率"
+      },
+      "rule": "higher",
+      "weight": 20,
+      "target": 0.25,
+      "format": "ratio",
+      "guards": [
+       "unsub"
+      ]
+     },
+     {
+      "code": "click_rate",
+      "name": "邮件点击率",
+      "source": "input",
+      "input": {
+       "type": "营销",
+       "key": "邮件点击率"
+      },
+      "rule": "higher",
+      "weight": 15,
+      "target": 0.03,
+      "format": "ratio",
+      "guards": [
+       "unsub"
+      ]
+     },
+     {
+      "code": "unsub",
+      "name": "退订率（护栏）",
+      "source": "input",
+      "input": {
+       "type": "营销",
+       "key": "退订率"
+      },
+      "rule": "lower",
+      "weight": 10,
+      "target": 0.003,
+      "format": "ratio"
+     },
+     {
+      "code": "edm_sales",
+      "name": "EDM 归因销售额",
+      "source": "input",
+      "input": {
+       "type": "营销",
+       "key": "EDM归因销售额"
+      },
+      "rule": "higher",
+      "weight": 25,
+      "target": 20000,
+      "format": "number",
+      "guards": [
+       "unsub"
+      ]
+     },
+     {
+      "code": "report",
+      "name": "营销效果汇报与内容整合",
+      "source": "qualitative",
+      "rule": "qualitative",
+      "weight": 15
+     },
+     {
+      "code": "manager",
+      "name": "上级评价（跨部门协作）",
+      "source": "qualitative",
+      "rule": "qualitative",
+      "weight": 15
+     }
+    ],
+    "grade_bands": [
+     [
+      110,
+      null,
+      "S"
+     ],
+     [
+      100,
+      110,
+      "A"
+     ],
+     [
+      85,
+      100,
+      "B"
+     ],
+     [
+      70,
+      85,
+      "C"
+     ],
+     [
+      null,
+      70,
+      "D"
+     ]
+    ],
+    "cap": 1.2
+   }
+  },
+  {
+   "code": "KPI-POS-07",
+   "name": "社区运营专员 KPI",
+   "params": {
+    "positions": [
+     "POS-07"
+    ],
+    "intent": {
+     "encourages": "会员规模与活跃度、会员活动带来的可归因销售",
+     "risks": "刷僵尸会员冲人数（以会员活跃率对冲）；靠高额优惠码换销量（以获客成本对冲）"
+    },
+    "items": [
+     {
+      "code": "net_members",
+      "name": "会员净增长",
+      "source": "input",
+      "input": {
+       "type": "营销",
+       "key": "会员净增长"
+      },
+      "rule": "higher",
+      "weight": 25,
+      "target": 300,
+      "format": "number",
+      "guards": [
+       "active_rate"
+      ]
+     },
+     {
+      "code": "active_rate",
+      "name": "会员活跃率",
+      "source": "input",
+      "input": {
+       "type": "营销",
+       "key": "会员活跃率"
+      },
+      "rule": "higher",
+      "weight": 15,
+      "target": 0.2,
+      "format": "ratio",
+      "guards": [
+       "net_members"
+      ]
+     },
+     {
+      "code": "cmty_sales",
+      "name": "活动归因销售额",
+      "source": "input",
+      "input": {
+       "type": "营销",
+       "key": "活动归因销售额"
+      },
+      "rule": "higher",
+      "weight": 25,
+      "target": 40000,
+      "format": "number",
+      "guards": [
+       "cpa"
+      ]
+     },
+     {
+      "code": "cpa",
+      "name": "获客成本（已结案活动，护栏）",
+      "source": "input",
+      "input": {
+       "type": "营销",
+       "key": "获客成本"
+      },
+      "rule": "lower",
+      "weight": 10,
+      "target": 30,
+      "format": "number"
+     },
+     {
+      "code": "open_rate",
+      "name": "会员邮件打开率",
+      "source": "input",
+      "input": {
+       "type": "营销",
+       "key": "邮件打开率"
+      },
+      "rule": "higher",
+      "weight": 10,
+      "target": 0.25,
+      "format": "ratio"
+     },
+     {
+      "code": "manager",
+      "name": "上级评价（论坛渠道开拓）",
+      "source": "qualitative",
+      "rule": "qualitative",
+      "weight": 15
      }
     ],
     "grade_bands": [

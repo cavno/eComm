@@ -259,6 +259,16 @@ export const CATALOG: DomainManifest[] = [
     prdRef: 'D12',
     apps: [planned('bi-explore', '自助分析', '阶段 2', '基于指标中心的透视与订阅')],
   },
+  {
+    code: 'd13-marketing',
+    name: 'D13 站外营销与品牌',
+    layer: 'L2',
+    description: '营销活动、站外归因（Amazon Attribution 标签 / 专属优惠码）、邮件营销、会员与私域、红人与 Deal',
+    prdRef: 'D13',
+    apps: [
+      { code: 'marketing-campaigns', name: '营销活动与归因', kind: 'native', route: '/marketing', phase: '阶段 2', description: '营销活动计划 → 审批（按数据范围）→ 执行 → 结案复盘；归因标识按活动日期窗口（+14 天）归到活动，算 ROAS / 获客成本 / 目标达成；邮件打开 / 点击 / 退订、会员净增长与活跃率按人进入 EDM / 社区岗位考核；未关联标识进待办', permission: 'l2.marketing.view' },
+    ],
+  },
 
   // ───────────── L1 平台底座 ─────────────
   {
