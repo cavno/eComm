@@ -62,6 +62,33 @@ export class SalesService implements OnModuleInit {
   }
 
   /**
+   * 自助分析取数：期间范围内的生效明细行，带维度列与按度量分组求和的数值（中文列名白名单校验）。
+   */
+  async analysisRows(from: string, to: string, measures: Record<string, readonly string[]>, caliber?: Caliber, limit = 200000) {
+    const names = Object.keys(measures);
+    const select = names.map((g, i) => `(${measures[g].map((h) => numericColumn(h)).join(' + ')})::float8 AS m${i}`).join(', ');
+    const rows = await this.db.query<Record<string, unknown>>(
+      `SELECT id::int AS id, period, date_from::text AS date_from, date_raw, country, shop, msku, sku, asin, parent_asin, parent_name, ${select}
+         FROM l2_sales.sales_rows WHERE active AND scope = $3 AND period BETWEEN $1 AND $2 ORDER BY id LIMIT $4`,
+      [from, to, scopeOf(caliber), limit],
+    );
+    return rows.map((r) => ({
+      id: r.id as number,
+      period: r.period as string,
+      dateFrom: r.date_from as string,
+      dateRaw: r.date_raw as string,
+      country: r.country as string,
+      shop: r.shop as string,
+      msku: r.msku as string,
+      sku: r.sku as string,
+      asin: r.asin as string,
+      parentAsin: r.parent_asin as string,
+      parentName: r.parent_name as string,
+      values: Object.fromEntries(names.map((g, i) => [g, Number(r[`m${i}`]) || 0])) as Record<string, number>,
+    }));
+  }
+
+  /**
    * 明细行按列组求和（口径差异对账用）：每行返回父 ASIN、起始日与各组合计。
    * groups：组名 → 中文数值列名（白名单校验）。
    */

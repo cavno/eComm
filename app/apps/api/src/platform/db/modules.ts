@@ -45,5 +45,6 @@ export function migrationModules(): ModuleMigrations[] {
     { module: 'l3_performance', dir: join(src, 'l3', 'performance', 'migrations') },
     { module: 'l3_incentive', dir: join(src, 'l3', 'incentive', 'migrations') },
     { module: 'l3_review', dir: join(src, 'l3', 'review', 'migrations') },
+    { module: 'l3_analysis', dir: join(src, 'l3', 'analysis', 'migrations') },
   ];
 }

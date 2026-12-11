@@ -93,7 +93,7 @@ export const CATALOG: DomainManifest[] = [
       { code: 'positions', name: '岗位与职责', kind: 'native', route: '/org/positions', phase: 'M2', description: '岗位、职责落点、职责覆盖矩阵与自动生成的 RACI', permission: 'platform.org.view' },
       { code: 'employees', name: '员工与任职', kind: 'native', route: '/org/employees', phase: 'M2', description: '员工、当前任职、账号开通；薪资为字段级权限', permission: 'platform.org.view' },
       { code: 'ownership', name: '产品与责任归属', kind: 'native', route: '/mdm/products', phase: 'M2', description: '父 ASIN 的负责人、比例、生效期与交接（按数据范围可见）', permission: 'platform.mdm.view' },
-      planned('org-switch', '组织切换预演', '阶段 2', '部门制 → 职能制切换的权限、方案、审批流影响预演'),
+      { code: 'org-switch', name: '组织切换预演', kind: 'native', route: '/org/switch', phase: '阶段 2', description: '草稿组织（复制现行或职能制模板）→ 人员映射 → 影响预演（权限、数据范围、方案、审批节点、报表维度、在途待办）→ 审批 → 定时生效', permission: 'platform.org.switch.view' },
     ],
   },
   {
@@ -257,7 +257,7 @@ export const CATALOG: DomainManifest[] = [
     layer: 'L2',
     description: '自助分析、透视、订阅报表',
     prdRef: 'D12',
-    apps: [planned('bi-explore', '自助分析', '阶段 2', '基于指标中心的透视与订阅')],
+    apps: [{ code: 'bi-explore', name: '自助分析', kind: 'native', route: '/analysis', phase: '阶段 2', description: '基于指标中心口径的多维透视（月份 / 季度 / 店铺 / 事业部 / 品类 / 父 ASIN / SPU / MSKU / 负责人 / 归属角色），按业绩归属份额拆到人，下钻到销售明细，保存 / 共享视图，导出 XLSX（订阅推送在阶段 3）', permission: 'l3.analysis.view' }],
   },
   {
     code: 'd13-marketing',

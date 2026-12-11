@@ -125,6 +125,13 @@ export class MdmService {
     );
   }
 
+  /** SKU → SPU 映射（产品树），供分析按款汇总。 */
+  async skuSpus() {
+    return this.db.query<{ sku: string; spuCode: string | null; spuName: string | null }>(
+      `SELECT k.sku, k.spu_code AS "spuCode", s.name AS "spuName" FROM platform_mdm.skus k LEFT JOIN platform_mdm.spus s ON s.code = k.spu_code`,
+    );
+  }
+
   async roles() {
     return this.db.query(`SELECT code, name FROM platform_mdm.ownership_roles ORDER BY sort`);
   }

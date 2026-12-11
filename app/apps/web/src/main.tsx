@@ -43,6 +43,8 @@ import { Keywords } from './pages/Keywords';
 import { Marketing } from './pages/Marketing';
 import { StrategyMap } from './pages/StrategyMap';
 import { ProductGovernance } from './pages/ProductGovernance';
+import { Analysis } from './pages/Analysis';
+import { OrgSwitch } from './pages/OrgSwitch';
 import './styles.css';
 
 function App() {
@@ -61,6 +63,8 @@ function App() {
         <Route path="org/structure" element={<OrgStructure />} />
         <Route path="org/positions" element={<Positions />} />
         <Route path="org/employees" element={<Employees />} />
+        <Route path="org/switch" element={<OrgSwitch />} />
+        <Route path="analysis" element={<Analysis />} />
         <Route path="mdm/products" element={<Products />} />
         <Route path="mdm/shops" element={<Shops />} />
         <Route path="products/governance" element={<ProductGovernance />} />
