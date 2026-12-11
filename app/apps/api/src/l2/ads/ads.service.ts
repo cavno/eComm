@@ -85,6 +85,15 @@ export class AdsService implements OnModuleInit {
     );
   }
 
+  /** 父 ASIN × 月的广告花费与点击（预测输入缺广告列时的补充）。 */
+  async parentMonths(): Promise<{ parentAsin: string; period: string; spend: number; clicks: number; days: number }[]> {
+    return this.db.query(
+      `SELECT x.parent AS "parentAsin", x.period, sum(x.spend)::float8 AS spend, sum(x.clicks)::float8 AS clicks, count(DISTINCT x.day)::int AS days
+         FROM (SELECT ${PARENT_SQL} AS parent, a.* FROM l2_ads.ad_daily a WHERE a.active) x
+        WHERE x.parent <> '' GROUP BY 1, 2 ORDER BY 1, 2`,
+    );
+  }
+
   /** 广告日报最新数据日（无数据为 null）。 */
   async maxDay(): Promise<string | null> {
     const [r] = await this.db.query<{ d: string | null }>(`SELECT max(day)::text AS d FROM l2_ads.ad_daily WHERE active`);

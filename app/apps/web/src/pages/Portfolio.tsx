@@ -9,7 +9,9 @@ interface Intent { schemeCode: string; versionNo: number; params: { year: number
 interface Row {
   parentAsin: string; name: string; category: string | null; buUnit: string | null; launchMonth: string | null; role: string | null;
   suggested: { role: string; rule: string; source?: 'launch' | 'gear' | 'simple' } | null; sales: number; gross: number; margin: number | null; adSpend: number; adBudget: number | null; adOver: boolean;
-  inventoryQuota: number | null; history: { role: string; effectiveFrom: string; reviewId: number | null }[];
+  inventoryQuota: number | null;
+  forecast: { asOf: string; ym: string | null; p50: number | null; p10: number | null; p90: number | null; status: string; replenish: { qty: number; status: string } | null } | null;
+  history: { role: string; effectiveFrom: string; reviewId: number | null }[];
 }
 interface Portfolio {
   period: string; intent: Intent | null; roles: string[]; rows: Row[]; inventoryNote: string;
@@ -138,7 +140,7 @@ export function Portfolio() {
             <thead>
               <tr>
                 <th>父 ASIN</th><th>品类 / 事业部</th><th>上架</th><th>现角色</th><th>建议角色（规则）</th><th className="num">销售额</th><th className="num">毛利率</th>
-                <th className="num">广告费 / 预算</th><th className="num">库存资金额度</th><th>角色历史</th>{canPropose && <th>提议调整</th>}
+                <th className="num">广告费 / 预算</th><th className="num">库存资金额度</th><th className="num">下月预测 · 补货</th><th>角色历史</th>{canPropose && <th>提议调整</th>}
               </tr>
             </thead>
             <tbody>
@@ -153,6 +155,7 @@ export function Portfolio() {
                     <td className="num">{money(r.sales)}</td><td className="num">{r.margin != null ? `${(r.margin * 100).toFixed(1)}%` : '—'}</td>
                     <td className={`num ${r.adOver ? 'warn' : ''}`}>{money(r.adSpend)} / {r.adBudget != null ? money(r.adBudget) : '—'}{r.adOver ? ' 超支' : ''}</td>
                     <td className="num">{r.inventoryQuota != null ? money(r.inventoryQuota) : '—'}</td>
+                    <td className="num small">{r.forecast?.p50 != null ? <Link to={`/forecast?parent=${r.parentAsin}`}>{r.forecast.ym?.slice(5)} 月 {money(r.forecast.p50)} 件</Link> : r.forecast ? <span className="muted">历史不足</span> : '—'}{r.forecast?.replenish && r.forecast.replenish.qty > 0 && <div className={r.forecast.replenish.status === 'pending' ? 'warn' : 'muted'}>补 {money(r.forecast.replenish.qty)}（{({ pending: '待确认', confirmed: '已确认', dismissed: '不补', superseded: '已替代' } as Record<string, string>)[r.forecast.replenish.status]}）</div>}</td>
                     <td className="small">{r.history.map((h) => `${h.effectiveFrom} ${h.role}`).join(' → ')}</td>
                     {canPropose && (
                       <td>

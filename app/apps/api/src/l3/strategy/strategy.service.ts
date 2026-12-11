@@ -9,6 +9,7 @@ import { MdmService } from '../../platform/mdm/mdm.service';
 import { MetricsRegistry } from '../../platform/metrics/metrics.registry';
 import { MetricsService } from '../../platform/metrics/metrics.service';
 import { LifecycleService } from '../../l2/lifecycle/lifecycle.service';
+import { ForecastService } from '../../l2/forecast/forecast.service';
 import { PlanningService } from '../planning/planning.service';
 import {
   isRole,
@@ -91,6 +92,7 @@ export class StrategyService implements OnModuleInit {
     private readonly planning: PlanningService,
     private readonly audit: AuditService,
     private readonly lifecycle: LifecycleService,
+    private readonly forecast: ForecastService,
   ) {}
 
   onModuleInit() {
@@ -181,6 +183,7 @@ export class StrategyService implements OnModuleInit {
     const invQuota = new Map<string, number>();
     for (const q of Object.values(quota?.params.inventory ?? {})) for (const [a, v] of Object.entries(q.parents ?? {})) invQuota.set(a, v);
     const life = await this.lifecycle.suggestions(p);
+    const fc = await this.forecast.summary();
     const rows = parents.map((par) => {
       const cur = facts.get(`${par.asin}|${p}`);
       const prev = window.filter((m) => m !== p).map((m) => facts.get(`${par.asin}|${m}`)).filter((x): x is ParentFacts => !!x);
@@ -204,6 +207,8 @@ export class StrategyService implements OnModuleInit {
         adOver: budget != null && (cur?.ad ?? 0) > budget,
         inventoryQuota: invQuota.get(par.asin) ?? null,
         history: history.filter((h) => h.parentAsin === par.asin),
+        /** S&OP：最新预测作业的下月 P50 与补货建议 */
+        forecast: fc.get(par.asin) ?? null,
       };
     });
     const units = Object.entries(quota?.params.inventory ?? {}).map(([unit, q]) => ({ unit, total: q.total, allocated: Object.values(q.parents ?? {}).reduce((t, v) => t + v, 0), devSlots: quota?.params.dev_slots?.[unit] ?? null }));

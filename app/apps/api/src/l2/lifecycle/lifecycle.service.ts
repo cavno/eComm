@@ -149,6 +149,17 @@ export class LifecycleService implements OnModuleInit {
     return rows.map((r) => r.month);
   }
 
+  /** 市场购买量与本品购买量（父 ASIN × 月），供预测的自下而上腿使用。 */
+  async marketSeries(): Promise<Map<string, { month: string; market: number; own: number }[]>> {
+    const rows = await this.db.query<{ parentAsin: string; month: string; market: number; own: number }>(
+      `SELECT parent_asin AS "parentAsin", month, market_units::float8 AS market, own_units::float8 AS own
+         FROM l2_lifecycle.market_monthly WHERE active ORDER BY parent_asin, month`,
+    );
+    const out = new Map<string, { month: string; market: number; own: number }[]>();
+    for (const r of rows) out.set(r.parentAsin, [...(out.get(r.parentAsin) ?? []), { month: r.month, market: r.market, own: r.own }]);
+    return out;
+  }
+
   // ───────── 老品档位 ─────────
   async gears(user: AuthUser | null, period?: string) {
     const periods = await this.marketPeriods();

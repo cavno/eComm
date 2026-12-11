@@ -109,7 +109,7 @@ describe('阶段 2：规则引擎与假设参数表', () => {
 
   it('假设参数表：引用规则、修改需原因并留痕、记录检验更新状态；权限', async () => {
     const hs = await get(zhang, '/api/rules/hypotheses');
-    assert.equal(hs.length, 15); // 规则引擎首批 10 条 + 广告策略包 3 条 + 新品阶段门 2 条
+    assert.equal(hs.length, 17); // 规则引擎首批 10 条 + 广告策略包 3 条 + 新品阶段门 2 条 + 预测 2 条
     const br = hs.find((h: { code: string }) => h.code === 'HYP-ADS-BREAKER');
     assert.equal(br.status, 'untested');
     assert.deepEqual(br.rules.map((r: { setCode: string; ruleCode: string }) => `${r.setCode}/${r.ruleCode}`), ['ADS-RULES/ADS-BREAKER']);

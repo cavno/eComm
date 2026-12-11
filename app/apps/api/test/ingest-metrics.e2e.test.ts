@@ -66,8 +66,10 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
     assert.deepEqual(body.importers.map((i: { code: string }) => i.code).sort(), [
       'ads_daily',
       'annual_target',
+      'demand_monthly',
       'incentive_events',
       'incentive_metrics',
+      'inventory_snapshot',
       'launch_weekly',
       'market_monthly',
       'perf_grades',

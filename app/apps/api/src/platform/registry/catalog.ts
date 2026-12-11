@@ -204,7 +204,7 @@ export const CATALOG: DomainManifest[] = [
     prdRef: 'D6',
     apps: [
       tool('forecast_workbench', '月销预测台（F0–F6）', 'forecast_workbench', '月度装配、预测与报童安全库存'),
-      planned('replenishment', '补货建议', '阶段 3', '预测误差带驱动的安全库存与补货'),
+      { code: 'forecast-batch', name: '月销预测与补货', kind: 'native', route: '/forecast', phase: '阶段 2', description: '批量预测作业：三腿（时序 / 漏斗 / 自下而上）滚动回测、WAPE 倒数加权合成、FVA 纪律（打不过季节朴素基准即按基准报数）；花费计划取资源额度；报童模型补货建议，运营确认前过认证阻断；预测偏差进入运营考核', permission: 'l2.forecast.view' },
     ],
   },
   {

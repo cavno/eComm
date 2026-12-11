@@ -18,6 +18,7 @@ import { SalesModule } from './l2/sales/sales.module';
 import { AdsModule } from './l2/ads/ads.module';
 import { ComplianceModule } from './l2/compliance/compliance.module';
 import { LifecycleModule } from './l2/lifecycle/lifecycle.module';
+import { ForecastModule } from './l2/forecast/forecast.module';
 import { PlanningModule } from './l3/planning/planning.module';
 import { StrategyModule } from './l3/strategy/strategy.module';
 import { AttributionModule } from './l3/attribution/attribution.module';
@@ -53,6 +54,7 @@ export class AppModule {
         AdsModule,
         ComplianceModule,
         LifecycleModule,
+        ForecastModule,
         PlanningModule,
         StrategyModule,
         AttributionModule,
