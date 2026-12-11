@@ -130,7 +130,8 @@ export const CATALOG: DomainManifest[] = [
     apps: [
       { code: 'cockpit', name: '经营驾驶舱', kind: 'native', route: '/review/cockpit', phase: 'M6', description: '目标达成、毛利与资金效率、事业部与父 ASIN 排名、趋势；战略边界与假设检验；角色执行偏差；激励健康度信号', permission: 'l3.review.view' },
       { code: 'incentive-health', name: '激励健康度', kind: 'native', route: '/review/incentive-health', phase: 'M6', description: '提成成本率、分布与零发放（原因）、封顶触发率、月末异常动作、口径差异、申诉率与改判率；阈值即假设', permission: 'l3.review.incentive_health' },
-      planned('monthly-review', '月度复盘包', '阶段 2', '差异分析、战略假设检验、角色执行偏差与行动项追踪'),
+      { code: 'monthly-review', name: '月度复盘包', kind: 'native', route: '/review/packs', phase: '阶段 2', description: '目标达成、偏差 Top N 与量 / 率因子归因、异常 ASIN、战略假设检验、角色执行偏差、激励健康度、往期行动项回顾；信号一键转行动项，发布后快照冻结', permission: 'l3.review.view' },
+      { code: 'review-actions', name: '行动项', kind: 'native', route: '/review/actions', phase: '阶段 2', description: '复盘产生 → 指派责任人与截止日 → 推进与结果 → 下次复盘验收（验收人≠责任人）', permission: 'l3.review.action' },
     ],
   },
 

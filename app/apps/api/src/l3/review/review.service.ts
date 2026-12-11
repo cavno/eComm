@@ -21,6 +21,10 @@ export class ReviewService {
     private readonly health: IncentiveHealthService,
   ) {}
 
+  board(user: AuthUser, period: string) {
+    return this.metricsService.board(user, period);
+  }
+
   async cockpit(user: AuthUser, period?: string) {
     const periods = ((await this.metrics.facts?.periods()) ?? []).sort();
     const p = period ?? periods[periods.length - 1];

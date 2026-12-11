@@ -26,6 +26,8 @@ import { Payouts } from './pages/Payouts';
 import { Portfolio } from './pages/Portfolio';
 import { Cockpit } from './pages/Cockpit';
 import { IncentiveHealth } from './pages/IncentiveHealth';
+import { ReviewPacks } from './pages/ReviewPacks';
+import { Actions } from './pages/Actions';
 import { Performance } from './pages/Performance';
 import './styles.css';
 
@@ -55,6 +57,8 @@ function App() {
         <Route path="strategy/portfolio" element={<Portfolio />} />
         <Route path="review/cockpit" element={<Cockpit />} />
         <Route path="review/incentive-health" element={<IncentiveHealth />} />
+        <Route path="review/packs" element={<ReviewPacks />} />
+        <Route path="review/actions" element={<Actions />} />
         <Route path="incentive/runs" element={<Incentive />} />
         <Route path="incentive/detail" element={<IncentiveDetail />} />
         <Route path="incentive/payouts" element={<Payouts />} />
