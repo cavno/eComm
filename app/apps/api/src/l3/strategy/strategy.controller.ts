@@ -1,13 +1,24 @@
 import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, Query, Req } from '@nestjs/common';
 import type { Request } from 'express';
 import { AuthUser, RequirePermission } from '../../platform/identity/permissions';
+import { StrategyMapService } from './strategy-map.service';
 import { StrategyService } from './strategy.service';
 
 type AuthedRequest = Request & { user: AuthUser };
 
 @Controller('api/strategy')
 export class StrategyController {
-  constructor(private readonly strategy: StrategyService) {}
+  constructor(
+    private readonly strategy: StrategyService,
+    private readonly strategyMap: StrategyMapService,
+  ) {}
+
+  /** 战略地图（BSC 四个层面，指标从各模块实时取数）。 */
+  @Get('map')
+  @RequirePermission('l3.strategy.view')
+  map(@Req() req: AuthedRequest, @Query('period') period?: string) {
+    return this.strategyMap.map(req.user, period || undefined);
+  }
 
   @Get('portfolio')
   @RequirePermission('l3.strategy.view')

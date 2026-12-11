@@ -8,6 +8,7 @@ import { RegistryModule } from './platform/registry/registry.module';
 import { ToolsModule } from './platform/tools/tools.module';
 import { OrgModule } from './platform/org/org.module';
 import { MdmModule } from './platform/mdm/mdm.module';
+import { MdmGovernanceModule } from './platform/mdm/governance/governance.module';
 import { ConfigModule } from './platform/config/config.module';
 import { IngestModule } from './platform/ingest/ingest.module';
 import { MetricsModule } from './platform/metrics/metrics.module';
@@ -46,6 +47,7 @@ export class AppModule {
         ToolsModule,
         OrgModule,
         MdmModule,
+        MdmGovernanceModule,
         ConfigModule,
         IngestModule,
         MetricsModule,
