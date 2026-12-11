@@ -168,6 +168,7 @@ export const CATALOG: DomainManifest[] = [
     apps: [
       tool('keyword_structure_lab', '关键词结构分析台（M0–M6）', 'keyword_structure_lab', '杜邦归因、贝叶斯收缩与 Wilson 区间'),
       tool('keywordsgroup', '搜索词分组台', 'keywordsgroup', '词根聚合、语义意图分层、自动打标'),
+      { code: 'keyword-rule-packs', name: '关键词规则包与批处理', kind: 'native', route: '/keywords', phase: '阶段 2', description: '搜索词报告批处理：按类目规则包做意图路由（C1–C6）与多标签打标，按意图做经验贝叶斯收缩 + Wilson 区间，三层否定（前置 / 词根 / 绩效），建议审核后导出含否定实体的 Bulk 表', permission: 'l2.keywords.view' },
     ],
   },
   {

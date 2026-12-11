@@ -1,0 +1,435 @@
+﻿开始日期,结束日期,店铺,广告活动,广告组,投放,匹配类型,客户搜索词,MSKU,父ASIN,曝光量,点击量,花费,销售额,订单量
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,EXACT,kids phone,T02-A-US,,29383,311,1985.72,8950.69,54
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,EXACT,kids phone,T02-B-US,,25356,208,1342.02,6386.02,36
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,EXACT,kids phone,T02-A-US,,32220,379,2521.3,11601.17,64
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,EXACT,kids phone,T02-B-US,,26201,252,1719.0,7771.36,43
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids smart phone,EXACT,kids smart phone,T02-A-US,,19009,182,1193.88,4966.68,28
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids smart phone,EXACT,kids smart phone,T02-B-US,,15028,121,799.31,3113.35,19
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids smart phone,EXACT,kids smart phone,T02-A-US,,43136,269,1867.4,7982.99,45
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids smart phone,EXACT,kids smart phone,T02-B-US,,41689,179,1285.98,5366.89,30
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,toy phone for kids,EXACT,toy phone for kids,T02-A-US,,32419,183,1100.47,3399.37,20
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,toy phone for kids,EXACT,toy phone for kids,T02-B-US,,21376,122,705.88,2235.47,13
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,toy phone for kids,EXACT,toy phone for kids,T02-A-US,,25336,220,1384.43,1852.34,11
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,toy phone for kids,EXACT,toy phone for kids,T02-B-US,,32056,146,897.15,1294.23,7
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,kokodi kids phone,T02-B-US,,7093,37,120.55,2268.59,14
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,kokodi kids phone,T02-A-US,,7821,42,131.58,1780.44,10
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,kokodi phone,T02-B-US,,2288,17,48.6,840.78,5
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,kokodi phone,T02-A-US,,2224,23,70.41,367.69,2
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,kids smart phone for girls,T02-B-US,,10195,102,576.78,3115.08,19
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,kids smart phone for girls,T02-A-US,,19785,125,765.82,4107.1,24
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,touch screen phone for toddlers,T02-A-US,,8028,77,420.62,2464.38,15
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,touch screen phone for toddlers,T02-A-US,,8604,103,545.95,2059.07,13
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,kids phone 3-5 year old,T02-A-US,,4440,50,269.77,1753.47,11
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,kids phone 3-5 year old,T02-B-US,,6041,64,352.9,1921.63,12
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,iphone for kids,T02-B-US,,9069,49,352.37,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,iphone for kids,T02-B-US,,9212,74,563.75,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,kids phone with sim card,T02-B-US,,2647,28,182.58,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,kids phone with sim card,T02-A-US,,3638,28,180.94,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,real working phone for kids,T02-B-US,,4556,38,242.47,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,real working phone for kids,T02-B-US,,4821,48,303.4,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,kids phone 8-12,T02-B-US,,12843,70,441.92,1025.44,6
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,kids phone 8-12,T02-A-US,,15686,96,606.24,1153.52,7
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,vtech kidizoom phone,T02-A-US,,5120,48,247.0,1082.76,6
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,vtech kidizoom phone,T02-A-US,,7101,65,328.33,1943.95,12
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,leapfrog phone,T02-A-US,,4084,37,179.33,164.47,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,leapfrog phone,T02-A-US,,4771,39,196.06,174.43,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,christmas gifts for 4 year old girl,T02-B-US,,1837,11,58.35,165.56,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,christmas gifts for 4 year old girl,T02-B-US,,10549,126,625.66,3659.7,21
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,stocking stuffers for kids,T02-A-US,,688,6,26.9,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,stocking stuffers for kids,T02-A-US,,6474,76,346.92,971.01,6
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,kids camera phone,T02-A-US,,120,1,5.8,182.12,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,kids camera phone,T02-A-US,,1082,7,39.11,484.02,3
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,walkie talkie for kids,T02-A-US,,2415,16,74.99,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,walkie talkie for kids,T02-A-US,,2501,22,102.56,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,walkie talkie phone,T02-B-US,,2629,16,81.91,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,walkie talkie phone,T02-B-US,,3069,17,84.03,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,kids walkie talkie toy,T02-B-US,,1463,11,53.22,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,kids walkie talkie toy,T02-A-US,,1489,15,68.78,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,b0toyx9001,T02-A-US,,4374,38,167.02,1545.9,9
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,b0toyx9001,T02-A-US,,7980,47,205.83,845.91,5
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,b0toyx9002,T02-A-US,,3503,26,113.77,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,b0toyx9002,T02-A-US,,7093,35,156.13,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,kids phone for girls,T02-A-US,,1451,15,84.39,636.07,4
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,kids phone for girls,T02-A-US,,2020,19,103.85,531.65,3
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,kids phone 3 year old,T02-B-US,,839,7,46.39,330.53,2
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,kids phone 3 year old,T02-B-US,,1295,8,50.74,914.22,5
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,kids phone with camera,T02-A-US,,158,1,7.49,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,kids phone with camera,T02-A-US,,100,1,7.24,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,music kids phone,T02-A-US,,228,2,12.41,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,music kids phone,T02-B-US,,204,2,13.45,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,pink kids phone,T02-B-US,,900,6,29.73,181.75,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,pink kids phone,T02-A-US,,970,8,39.24,175.57,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,blue kids phone,T02-A-US,,310,2,11.57,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,blue kids phone,T02-A-US,,302,2,10.81,164.37,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,kids phone touch screen,T02-A-US,,879,7,38.97,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,kids phone touch screen,T02-A-US,,1332,9,48.98,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,kids phone mp3,T02-A-US,,773,7,46.87,182.0,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,kids phone mp3,T02-B-US,,1125,9,57.47,159.17,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,kids phone rechargeable,T02-B-US,,362,3,19.56,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,kids phone rechargeable,T02-B-US,,394,4,26.78,368.64,2
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,kids phone gift,T02-A-US,,1122,9,61.09,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,kids phone gift,T02-B-US,,2569,12,80.67,166.95,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,for girls toy phone,T02-A-US,,884,6,44.63,370.89,2
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,for girls toy phone,T02-B-US,,1249,10,68.68,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,toy phone with camera,T02-B-US,,187,2,11.6,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,toy phone with camera,T02-A-US,,460,2,10.93,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,educational toy phone,T02-A-US,,204,1,5.48,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,educational toy phone,T02-B-US,,259,2,10.55,162.14,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,toy phone pink,T02-B-US,,1550,7,50.44,318.75,2
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,toy phone pink,T02-A-US,,1027,8,59.03,181.85,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,toy phone blue,T02-A-US,,116,1,6.47,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,toy phone blue,T02-B-US,,112,1,6.53,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,toy phone rechargeable,T02-A-US,,221,2,10.42,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,toy phone rechargeable,T02-B-US,,475,2,10.24,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,smart phone for kids for girls,T02-B-US,,401,4,20.69,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,smart phone for kids for girls,T02-B-US,,621,7,38.21,160.14,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,smart phone for kids for boys,T02-B-US,,521,6,38.33,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,smart phone for kids for boys,T02-B-US,,1618,8,50.0,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,toddler smart phone for kids,T02-B-US,,989,10,49.17,486.86,3
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,toddler smart phone for kids,T02-A-US,,1450,14,67.66,164.23,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,with camera smart phone for kids,T02-B-US,,1123,8,56.46,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,with camera smart phone for kids,T02-A-US,,1185,9,61.85,179.71,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,educational smart phone for kids,T02-A-US,,454,5,30.9,168.46,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,educational smart phone for kids,T02-A-US,,479,5,29.94,176.93,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,smart phone for kids music,T02-A-US,,869,4,20.52,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,smart phone for kids music,T02-A-US,,419,5,24.7,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,smart phone for kids pink,T02-A-US,,404,2,11.29,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,smart phone for kids pink,T02-A-US,,332,2,11.68,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,smart phone for kids blue,T02-A-US,,2810,16,80.26,177.32,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,smart phone for kids blue,T02-B-US,,1966,18,89.36,716.17,4
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,smart phone for kids touch screen,T02-B-US,,334,4,22.26,182.19,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,smart phone for kids touch screen,T02-B-US,,920,4,21.36,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,smart phone for kids rechargeable,T02-A-US,,388,2,9.6,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,smart phone for kids rechargeable,T02-B-US,,312,3,13.84,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,smart phone for kids for 5 year old,T02-A-US,,5177,22,153.09,164.09,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,smart phone for kids for 5 year old,T02-A-US,,6159,26,184.45,160.82,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,for girls pretend phone,T02-B-US,,1760,21,116.01,171.04,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,for girls pretend phone,T02-A-US,,3344,27,144.84,513.81,3
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,pretend phone 3 year old,T02-A-US,,182,1,5.37,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,pretend phone 3 year old,T02-B-US,,85,1,5.19,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,with camera pretend phone,T02-B-US,,201,1,6.25,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,with camera pretend phone,T02-A-US,,112,1,6.72,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,pretend phone educational,T02-A-US,,345,3,20.84,177.63,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,pretend phone educational,T02-B-US,,392,3,20.74,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,pretend phone music,T02-A-US,,273,2,14.23,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,pretend phone music,T02-A-US,,278,2,14.47,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,blue pretend phone,T02-A-US,,441,3,15.36,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,blue pretend phone,T02-B-US,,644,4,21.74,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,pretend phone touch screen,T02-A-US,,104,1,5.44,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,pretend phone touch screen,T02-B-US,,227,1,5.11,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,mp3 pretend phone,T02-A-US,,1339,6,33.12,167.73,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,mp3 pretend phone,T02-B-US,,1521,8,42.76,333.87,2
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,games pretend phone,T02-A-US,,269,3,17.58,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,games pretend phone,T02-A-US,,598,3,17.83,160.25,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,rechargeable pretend phone,T02-A-US,,154,1,4.81,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,rechargeable pretend phone,T02-A-US,,124,1,5.21,168.9,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,pretend phone for 5 year old,T02-B-US,,144,1,5.88,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,pretend phone for 5 year old,T02-A-US,,92,1,6.17,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,pretend phone gift,T02-B-US,,1253,13,74.14,321.87,2
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,pretend phone gift,T02-B-US,,1508,16,89.7,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,baby phone toy for girls,T02-B-US,,89,1,6.9,182.76,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,baby phone toy for girls,T02-A-US,,100,1,7.12,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,toddler baby phone toy,T02-B-US,,690,7,37.71,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,toddler baby phone toy,T02-B-US,,1790,9,50.63,327.88,2
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,baby phone toy 3 year old,T02-A-US,,635,7,52.1,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,baby phone toy 3 year old,T02-B-US,,917,8,58.94,166.36,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,baby phone toy educational,T02-B-US,,194,1,5.18,158.43,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,baby phone toy educational,T02-B-US,,190,1,5.47,172.78,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,baby phone toy pink,T02-B-US,,1171,14,78.57,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,baby phone toy pink,T02-B-US,,3032,15,92.09,370.99,2
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,baby phone toy blue,T02-A-US,,1009,12,66.72,176.47,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,baby phone toy blue,T02-A-US,,1732,16,83.85,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,baby phone toy games,T02-B-US,,1686,10,67.74,365.69,2
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,baby phone toy games,T02-A-US,,3184,15,95.24,178.68,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,rechargeable baby phone toy,T02-B-US,,947,8,48.06,158.67,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,rechargeable baby phone toy,T02-B-US,,1372,10,57.76,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,baby phone toy for 5 year old,T02-A-US,,271,3,18.57,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,baby phone toy for 5 year old,T02-B-US,,362,4,23.64,164.08,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,gift baby phone toy,T02-B-US,,216,2,11.48,329.48,2
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,gift baby phone toy,T02-A-US,,226,2,11.09,185.44,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,cell phone toy for boys,T02-A-US,,830,6,29.58,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,cell phone toy for boys,T02-B-US,,786,8,41.13,550.79,3
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,cell phone toy toddler,T02-B-US,,528,3,15.65,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,cell phone toy toddler,T02-B-US,,459,3,15.58,182.67,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,cell phone toy 3 year old,T02-B-US,,157,1,6.03,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,cell phone toy 3 year old,T02-B-US,,93,1,6.22,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,cell phone toy music,T02-A-US,,2941,32,235.15,168.39,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,cell phone toy music,T02-A-US,,4399,43,291.94,347.68,2
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,cell phone toy pink,T02-B-US,,2789,14,75.66,158.53,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,cell phone toy pink,T02-A-US,,1437,17,100.16,329.03,2
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,mp3 cell phone toy,T02-A-US,,359,3,17.01,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,mp3 cell phone toy,T02-A-US,,618,4,22.36,168.43,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,cell phone toy rechargeable,T02-A-US,,1007,7,48.45,158.85,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,cell phone toy rechargeable,T02-A-US,,1708,10,64.43,492.44,3
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,cell phone toy for 5 year old,T02-B-US,,135,1,6.68,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,cell phone toy for 5 year old,T02-B-US,,89,1,6.93,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,learning phone for girls,T02-B-US,,324,3,21.03,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,learning phone for girls,T02-B-US,,430,3,20.46,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,learning phone for boys,T02-A-US,,471,2,11.14,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,learning phone for boys,T02-B-US,,187,2,10.77,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,learning phone toddler,T02-A-US,,267,2,13.0,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,learning phone toddler,T02-B-US,,220,2,13.08,160.34,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,learning phone 3 year old,T02-A-US,,967,7,52.1,339.45,2
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,learning phone 3 year old,T02-B-US,,837,8,60.27,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,learning phone pink,T02-A-US,,962,11,61.05,181.06,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,learning phone pink,T02-A-US,,1428,14,76.8,526.41,3
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,learning phone touch screen,T02-A-US,,4231,22,138.12,925.72,5
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,learning phone touch screen,T02-A-US,,2854,28,174.19,1031.3,6
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,games learning phone,T02-A-US,,725,7,45.33,184.27,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,games learning phone,T02-A-US,,1086,7,46.25,170.75,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,close-match,自动,learning phone rechargeable,T02-A-US,,1594,12,93.11,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,close-match,自动,learning phone rechargeable,T02-B-US,,2006,17,130.74,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-B-US-SP,kids phone,BROAD,learning phone gift,T02-B-US,,553,3,17.86,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童玩具手机-C2 核心精准,T02-A-US-SP,kids phone,BROAD,learning phone gift,T02-A-US,,575,4,24.65,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,EXACT,lcd writing tablet,T01-A-US,,45580,394,2249.55,11852.39,92
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,EXACT,lcd writing tablet,T01-B-US,,23794,262,1613.68,8728.88,62
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,EXACT,lcd writing tablet,T01-A-US,,51479,590,3502.08,20557.17,154
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,EXACT,lcd writing tablet,T01-B-US,,50328,394,2246.69,13503.78,103
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,drawing tablet for kids,EXACT,drawing tablet for kids,T01-A-US,,25746,250,1495.95,8090.65,54
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,drawing tablet for kids,EXACT,drawing tablet for kids,T01-B-US,,18787,166,1007.9,4833.85,36
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,drawing tablet for kids,EXACT,drawing tablet for kids,T01-A-US,,28704,338,2149.11,9545.3,74
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,drawing tablet for kids,EXACT,drawing tablet for kids,T01-B-US,,21571,226,1332.63,7225.08,50
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,doodle board,EXACT,doodle board,T01-A-US,,28896,164,1066.02,7759.23,55
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,doodle board,EXACT,doodle board,T01-B-US,,16897,109,693.04,4894.54,37
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,doodle board,EXACT,doodle board,T01-A-US,,32671,172,1073.68,2389.67,18
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,doodle board,EXACT,doodle board,T01-B-US,,21979,115,702.9,1791.28,12
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,kokodi writing tablet,T01-A-US,,5613,56,160.76,2256.59,16
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,kokodi writing tablet,T01-A-US,,13357,67,198.78,3604.21,25
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,lcd writing tablet for kids 3-5,T01-A-US,,11579,137,742.7,3614.25,28
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,lcd writing tablet for kids 3-5,T01-B-US,,15819,161,914.75,4308.81,33
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,boogie board,T01-B-US,,19504,102,601.65,1349.14,10
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,boogie board,T01-B-US,,14185,103,591.56,2053.81,15
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,magna doodle,T01-B-US,,7143,59,281.77,1160.33,8
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,magna doodle,T01-A-US,,7047,80,374.01,1030.32,8
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,drawing pad replacement pen,T01-A-US,,3419,33,152.59,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,drawing pad replacement pen,T01-A-US,,5314,39,171.77,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,writing tablet for adults,T01-B-US,,4344,36,184.28,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,writing tablet for adults,T01-B-US,,6445,49,248.16,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,christmas gifts for kids,T01-B-US,,2295,13,62.64,129.43,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,christmas gifts for kids,T01-B-US,,26332,164,783.72,4518.81,35
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,etch a sketch,T01-A-US,,4809,28,135.21,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,etch a sketch,T01-B-US,,5529,36,170.46,264.03,2
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,ipad for kids,T01-A-US,,3863,27,163.87,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,ipad for kids,T01-A-US,,3124,34,194.25,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,pizarra magica para niños,T01-A-US,,2055,24,94.24,591.87,4
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,pizarra magica para niños,T01-A-US,,3144,31,125.37,1144.8,8
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,b0toyx9101,T01-B-US,,5772,50,201.75,1806.82,13
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,b0toyx9101,T01-B-US,,4905,57,228.97,1473.8,11
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,for toddlers lcd writing tablet,T01-A-US,,95,1,6.22,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,for toddlers lcd writing tablet,T01-B-US,,218,2,12.63,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,10 inch lcd writing tablet,T01-A-US,,373,2,13.65,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,10 inch lcd writing tablet,T01-B-US,,398,2,12.61,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,12 inch lcd writing tablet,T01-A-US,,2200,20,121.96,147.66,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,12 inch lcd writing tablet,T01-A-US,,4465,33,195.25,979.4,7
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,lcd writing tablet colorful,T01-A-US,,195,1,5.25,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,lcd writing tablet colorful,T01-A-US,,116,1,5.08,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,lcd writing tablet for boys,T01-B-US,,87,1,6.15,133.05,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,lcd writing tablet for boys,T01-B-US,,134,1,6.19,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,lcd writing tablet 3 year old,T01-B-US,,284,2,8.91,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,lcd writing tablet 3 year old,T01-A-US,,292,2,8.88,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,travel lcd writing tablet,T01-A-US,,1007,8,45.58,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,travel lcd writing tablet,T01-A-US,,739,8,45.32,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,lcd writing tablet erasable,T01-B-US,,1676,20,121.02,641.52,5
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,lcd writing tablet erasable,T01-B-US,,5013,30,186.56,743.31,5
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,lcd writing tablet educational,T01-B-US,,2793,20,118.93,1028.1,7
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,lcd writing tablet educational,T01-B-US,,3455,26,159.85,1761.96,12
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,gift lcd writing tablet,T01-B-US,,89,1,5.32,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,gift lcd writing tablet,T01-A-US,,95,1,5.58,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,lcd writing tablet 2 pack,T01-B-US,,712,8,41.51,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,lcd writing tablet 2 pack,T01-B-US,,1009,11,59.78,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,with lock lcd writing tablet,T01-B-US,,100,1,4.44,144.21,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,with lock lcd writing tablet,T01-B-US,,177,1,4.47,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,drawing tablet for toddlers,T01-A-US,,319,2,13.77,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,drawing tablet for toddlers,T01-B-US,,281,3,20.23,149.46,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,drawing tablet 10 inch,T01-B-US,,94,1,4.52,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,drawing tablet 10 inch,T01-A-US,,89,1,4.54,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,drawing tablet 12 inch,T01-A-US,,594,6,36.03,272.05,2
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,drawing tablet 12 inch,T01-A-US,,1341,8,47.44,267.83,2
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,drawing tablet colorful,T01-B-US,,2514,14,73.46,703.47,5
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,drawing tablet colorful,T01-A-US,,3474,17,84.13,586.79,4
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,for boys drawing tablet,T01-A-US,,7570,32,205.36,585.23,4
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,for boys drawing tablet,T01-A-US,,5247,32,201.69,1299.9,9
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,travel drawing tablet,T01-B-US,,2804,20,98.77,743.16,5
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,travel drawing tablet,T01-A-US,,2095,23,111.85,1324.27,9
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,drawing tablet erasable,T01-A-US,,772,4,22.28,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,drawing tablet erasable,T01-A-US,,542,5,28.18,298.11,2
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,drawing tablet educational,T01-B-US,,773,7,41.17,128.29,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,drawing tablet educational,T01-B-US,,1272,8,46.42,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,gift drawing tablet,T01-A-US,,669,7,36.38,278.65,2
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,gift drawing tablet,T01-A-US,,1890,11,57.7,386.69,3
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,2 pack drawing tablet,T01-A-US,,6922,33,188.71,676.22,5
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,2 pack drawing tablet,T01-B-US,,3978,44,237.87,806.05,6
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,doodle board for kids,T01-A-US,,778,4,23.28,134.55,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,doodle board for kids,T01-B-US,,428,4,23.64,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,for boys doodle board,T01-A-US,,223,1,5.25,139.11,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,for boys doodle board,T01-B-US,,90,1,5.35,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,doodle board travel,T01-B-US,,1986,9,58.38,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,doodle board travel,T01-B-US,,1262,12,74.53,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,doodle board erasable,T01-A-US,,1107,13,56.42,894.6,6
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,doodle board erasable,T01-A-US,,1809,18,79.44,546.37,4
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,doodle board educational,T01-B-US,,172,2,10.12,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,doodle board educational,T01-B-US,,622,3,14.77,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,doodle board with lock,T01-A-US,,200,2,10.68,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,doodle board with lock,T01-B-US,,303,2,10.66,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,for girls drawing pad,T01-A-US,,184,1,6.57,136.34,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,for girls drawing pad,T01-B-US,,232,1,6.91,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,writing board 12 inch,T01-B-US,,544,6,34.27,131.47,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,writing board 12 inch,T01-B-US,,1151,9,51.99,430.66,3
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,writing board for girls,T01-A-US,,1028,7,41.78,515.32,4
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,writing board for girls,T01-B-US,,1051,9,53.82,392.23,3
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,for boys writing board,T01-B-US,,448,4,17.31,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,for boys writing board,T01-B-US,,571,6,26.03,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,writing board erasable,T01-A-US,,804,7,43.83,146.24,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,writing board erasable,T01-B-US,,1229,11,69.33,130.56,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,writing board with lock,T01-B-US,,644,7,45.98,738.18,5
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,writing board with lock,T01-A-US,,1008,7,44.21,293.37,2
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,magnetic drawing board for kids,T01-A-US,,325,3,15.18,140.98,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,magnetic drawing board for kids,T01-A-US,,356,3,13.81,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,magnetic drawing board for toddlers,T01-B-US,,162,1,6.39,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,magnetic drawing board for toddlers,T01-A-US,,200,1,6.39,136.88,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,magnetic drawing board 12 inch,T01-A-US,,1787,21,110.17,590.0,4
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,magnetic drawing board 12 inch,T01-B-US,,2560,26,129.13,693.12,5
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,magnetic drawing board colorful,T01-B-US,,1313,14,63.82,131.59,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,lcd writing tablet,BROAD,magnetic drawing board colorful,T01-A-US,,2635,15,63.38,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,for boys magnetic drawing board,T01-B-US,,860,5,22.11,147.1,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,for boys magnetic drawing board,T01-B-US,,507,6,25.49,278.43,2
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,3 year old magnetic drawing board,T01-B-US,,1712,8,42.59,143.58,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,lcd writing tablet,BROAD,3 year old magnetic drawing board,T01-B-US,,1881,9,50.67,272.54,2
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,magnetic drawing board erasable,T01-B-US,,703,6,40.0,130.99,1
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,magnetic drawing board erasable,T01-B-US,,1395,8,55.06,147.86,1
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,magnetic drawing board educational,T01-B-US,,143,1,4.59,0.0,0
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-B-US-SP,close-match,自动,magnetic drawing board educational,T01-B-US,,327,2,9.64,0.0,0
+2026-10-01,2026-10-31,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,magnetic drawing board 2 pack,T01-A-US,,3013,18,76.79,419.32,3
+2026-11-01,2026-11-30,玩具店-US,SP-儿童液晶写字板-C2 核心精准,T01-A-US-SP,close-match,自动,magnetic drawing board 2 pack,T01-A-US,,3960,21,89.59,437.39,3
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,EXACT,led strip lights,L01-A-US,,56450,490,2562.27,8768.97,87
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,EXACT,led strip lights,L01-B-US,,28844,327,1687.11,6111.2,58
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,EXACT,led strip lights,L01-A-US,,62957,729,3729.06,15301.85,151
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,EXACT,led strip lights,L01-B-US,,43805,486,2433.22,10740.26,100
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led lights for bedroom,EXACT,led lights for bedroom,L01-A-US,,32636,344,1571.89,9825.45,91
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led lights for bedroom,EXACT,led lights for bedroom,L01-B-US,,41104,230,1082.08,6022.36,61
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led lights for bedroom,EXACT,led lights for bedroom,L01-A-US,,47813,387,1743.02,8904.94,93
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led lights for bedroom,EXACT,led lights for bedroom,L01-B-US,,22969,258,1214.64,6602.26,62
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,kokodi led lights,L01-A-US,,3357,33,71.0,1199.06,11
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,kokodi led lights,L01-A-US,,3785,31,70.36,1829.97,18
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,smart led strip lights 100ft,L01-A-US,,28923,149,724.07,5152.31,46
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,smart led strip lights 100ft,L01-A-US,,20680,186,893.74,4930.91,44
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,govee led strip lights,L01-B-US,,26539,124,671.33,2113.06,22
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,govee led strip lights,L01-B-US,,19267,160,857.67,877.9,8
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,led strip connector,L01-A-US,,5102,51,202.6,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,led strip connector,L01-B-US,,13262,57,211.75,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,grow light,L01-A-US,,5237,31,133.57,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,grow light,L01-A-US,,5040,41,182.97,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,car led lights,L01-A-US,,6707,32,127.7,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,car led lights,L01-B-US,,3312,36,151.5,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,led lights for room music sync,L01-A-US,,37413,170,825.71,4216.18,38
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,led lights for room music sync,L01-B-US,,20690,221,1026.11,6479.46,59
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,christmas lights,L01-A-US,,942,10,48.61,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,christmas lights,L01-A-US,,20089,128,643.64,596.02,6
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,neon rope lights,L01-A-US,,3985,28,110.39,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,neon rope lights,L01-A-US,,2511,30,121.37,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,b0lgtx9201,L01-B-US,,4137,39,139.3,646.31,6
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,b0lgtx9201,L01-B-US,,7270,44,159.31,1096.27,11
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,led strip lights for bedroom,L01-B-US,,110,1,5.2,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,led strip lights for bedroom,L01-B-US,,101,1,5.28,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,led strip lights 100ft,L01-B-US,,1680,14,63.02,428.34,4
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,led strip lights 100ft,L01-A-US,,4016,17,78.23,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,music sync led strip lights,L01-A-US,,647,5,23.29,292.97,3
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,music sync led strip lights,L01-B-US,,744,6,28.58,325.14,3
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,led strip lights wifi,L01-A-US,,366,4,16.41,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,led strip lights wifi,L01-A-US,,750,4,17.61,100.11,1
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,led strip lights app control,L01-A-US,,1261,9,34.13,208.84,2
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,led strip lights app control,L01-A-US,,1353,9,31.62,107.26,1
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,led strip lights remote,L01-A-US,,835,8,45.44,212.18,2
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,led strip lights remote,L01-A-US,,1540,9,49.4,205.18,2
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,color changing led strip lights,L01-B-US,,86,1,4.84,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,color changing led strip lights,L01-A-US,,101,1,5.04,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,led strip lights for gaming,L01-B-US,,111,1,5.71,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,led strip lights for gaming,L01-A-US,,114,1,5.37,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,led strip lights for tv,L01-A-US,,301,2,8.45,111.04,1
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,led strip lights for tv,L01-B-US,,230,2,8.01,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,led strip lights waterproof,L01-A-US,,500,5,22.37,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,led strip lights waterproof,L01-B-US,,616,6,26.56,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,led strip lights warm white,L01-B-US,,2814,15,83.17,300.87,3
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,led strip lights warm white,L01-B-US,,3933,19,97.34,301.73,3
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,music sync led lights,L01-A-US,,272,3,12.98,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,music sync led lights,L01-B-US,,966,4,18.11,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,wifi led lights,L01-B-US,,814,5,26.12,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,wifi led lights,L01-B-US,,924,6,32.5,315.6,3
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,led lights remote,L01-B-US,,1888,17,69.06,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,led lights remote,L01-A-US,,1941,20,79.05,335.24,3
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,led lights rgb,L01-A-US,,1418,6,24.73,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,led lights rgb,L01-B-US,,920,6,23.2,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,led lights for gaming,L01-B-US,,94,1,5.1,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,led lights for gaming,L01-B-US,,97,1,4.89,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,for tv led lights,L01-B-US,,892,9,37.14,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,for tv led lights,L01-A-US,,1866,12,50.7,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,light strip 100ft,L01-A-US,,1316,6,21.94,217.34,2
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,light strip 100ft,L01-A-US,,886,6,22.31,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,light strip music sync,L01-B-US,,508,4,20.06,96.81,1
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,light strip music sync,L01-A-US,,482,4,19.48,107.18,1
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,wifi light strip,L01-B-US,,319,2,8.44,105.85,1
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,wifi light strip,L01-A-US,,204,2,8.29,202.15,2
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,remote light strip,L01-A-US,,1262,8,45.27,221.94,2
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,remote light strip,L01-A-US,,953,10,56.24,101.61,1
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,rgb light strip,L01-A-US,,2458,20,84.21,208.74,2
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,rgb light strip,L01-A-US,,6220,25,108.1,517.13,5
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,light strip color changing,L01-A-US,,676,7,27.0,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,light strip color changing,L01-B-US,,546,6,24.34,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,light strip for tv,L01-A-US,,250,3,15.3,219.83,2
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,light strip for tv,L01-B-US,,416,4,20.2,205.84,2
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,light strip alexa,L01-B-US,,782,5,29.7,103.16,1
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,light strip alexa,L01-A-US,,997,6,35.38,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,light strip warm white,L01-A-US,,903,10,40.22,109.64,1
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,light strip warm white,L01-A-US,,2366,13,52.18,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,50ft led tape lights,L01-A-US,,397,3,13.29,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,50ft led tape lights,L01-A-US,,253,3,13.8,221.57,2
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,led tape lights app control,L01-B-US,,1076,11,46.61,199.3,2
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,led tape lights app control,L01-A-US,,1982,10,41.41,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,led tape lights color changing,L01-A-US,,1205,9,47.85,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,led tape lights color changing,L01-A-US,,1997,9,46.09,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,led tape lights for gaming,L01-B-US,,159,1,5.17,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,led tape lights for gaming,L01-A-US,,90,1,5.19,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,alexa led tape lights,L01-B-US,,1468,17,83.53,213.98,2
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,alexa led tape lights,L01-B-US,,4405,23,113.57,290.75,3
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,warm white led tape lights,L01-B-US,,1953,10,43.58,110.15,1
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,warm white led tape lights,L01-A-US,,2854,14,58.11,221.81,2
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,for bedroom rgb strip,L01-B-US,,2200,9,34.11,110.78,1
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,for bedroom rgb strip,L01-B-US,,1451,12,43.61,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,100ft rgb strip,L01-A-US,,228,2,9.85,104.14,1
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,100ft rgb strip,L01-A-US,,215,2,10.84,98.45,1
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,rgb strip 32.8ft,L01-B-US,,3495,25,94.38,682.16,7
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,rgb strip 32.8ft,L01-A-US,,3042,26,90.47,750.57,7
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,rgb strip music sync,L01-B-US,,343,4,19.78,99.62,1
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,rgb strip music sync,L01-B-US,,679,6,30.69,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,wifi rgb strip,L01-B-US,,200,1,3.74,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,wifi rgb strip,L01-A-US,,97,1,3.88,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,rgb strip rgb,L01-A-US,,645,3,16.87,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,rgb strip rgb,L01-A-US,,418,3,15.64,107.88,1
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,rgb strip for gaming,L01-A-US,,1891,22,80.25,415.5,4
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,rgb strip for gaming,L01-A-US,,2561,26,94.6,215.43,2
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,rgb strip for tv,L01-A-US,,372,4,23.24,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,rgb strip for tv,L01-B-US,,398,4,23.38,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,waterproof rgb strip,L01-A-US,,121,1,4.2,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,waterproof rgb strip,L01-B-US,,216,1,4.1,99.12,1
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,alexa rgb strip,L01-B-US,,125,1,5.9,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,alexa rgb strip,L01-B-US,,91,1,5.78,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,warm white rgb strip,L01-A-US,,714,4,16.39,210.47,2
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,warm white rgb strip,L01-B-US,,366,4,17.46,222.45,2
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,tv backlight for bedroom,L01-A-US,,5934,55,263.46,855.51,8
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,tv backlight for bedroom,L01-B-US,,13094,80,394.41,1475.49,14
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,tv backlight 100ft,L01-B-US,,481,2,10.78,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,tv backlight 100ft,L01-A-US,,272,2,11.82,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,tv backlight 32.8ft,L01-B-US,,267,3,13.95,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,tv backlight 32.8ft,L01-A-US,,375,3,12.91,111.2,1
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,tv backlight wifi,L01-A-US,,338,2,8.88,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,tv backlight wifi,L01-B-US,,325,2,9.31,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,app control tv backlight,L01-A-US,,184,1,4.13,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,app control tv backlight,L01-A-US,,130,1,3.88,0.0,0
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,tv backlight remote,L01-A-US,,713,8,30.66,96.05,1
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,close-match,自动,tv backlight remote,L01-B-US,,1238,10,37.56,99.41,1
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,tv backlight for tv,L01-B-US,,743,6,21.53,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-B-US-SP,led strip lights,BROAD,tv backlight for tv,L01-B-US,,1714,8,30.9,103.39,1
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,tv backlight alexa,L01-A-US,,2258,15,56.15,0.0,0
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,led strip lights,BROAD,tv backlight alexa,L01-A-US,,3206,18,70.42,624.59,6
+2026-10-01,2026-10-31,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,tv backlight warm white,L01-A-US,,1203,11,38.81,659.14,6
+2026-11-01,2026-11-30,灯具店-US,SP-LED 灯带-C2 核心精准,L01-A-US-SP,close-match,自动,tv backlight warm white,L01-A-US,,1422,12,45.31,302.09,3

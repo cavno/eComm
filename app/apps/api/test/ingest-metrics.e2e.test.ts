@@ -75,6 +75,7 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
       'perf_grades',
       'sales_detail',
       'sales_detail_shipping',
+      'search_terms',
     ]);
     assert.deepEqual(body.modes.map((m: { code: string }) => m.code), ['merge', 'replace', 'isolate']);
   });

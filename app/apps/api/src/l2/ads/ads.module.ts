@@ -19,6 +19,6 @@ import { AdStrategySetup } from './strategy.todos';
   imports: [IngestModule, MdmModule, MetricsModule, SalesModule, RulesModule, ConfigModule, AuditModule, TodoModule],
   controllers: [AdsController, AdStrategyController],
   providers: [AdsService, AdsRuleSubjects, AdPolicyRegistry, AdStrategyService, AdStrategySetup],
-  exports: [AdsService, AdPolicyRegistry],
+  exports: [AdsService, AdPolicyRegistry, AdStrategyService],
 })
 export class AdsModule {}

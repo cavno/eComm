@@ -37,6 +37,7 @@ export function migrationModules(): ModuleMigrations[] {
     { module: 'l2_compliance', dir: join(src, 'l2', 'compliance', 'migrations') },
     { module: 'l2_lifecycle', dir: join(src, 'l2', 'lifecycle', 'migrations') },
     { module: 'l2_forecast', dir: join(src, 'l2', 'forecast', 'migrations') },
+    { module: 'l2_keywords', dir: join(src, 'l2', 'keywords', 'migrations') },
     { module: 'l3_planning', dir: join(src, 'l3', 'planning', 'migrations') },
     { module: 'l3_strategy', dir: join(src, 'l3', 'strategy', 'migrations') },
     { module: 'l3_attribution', dir: join(src, 'l3', 'attribution', 'migrations') },
