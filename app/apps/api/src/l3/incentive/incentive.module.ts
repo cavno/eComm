@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { TodoModule } from '../../platform/todo/todo.module';
+import { IncentiveTodos } from './incentive.todos';
 import { AuditModule } from '../../platform/audit/audit.module';
 import { ConfigModule } from '../../platform/config/config.module';
 import { IngestModule } from '../../platform/ingest/ingest.module';
@@ -16,9 +18,9 @@ import { PayoutService } from './payout.service';
 import { IncentiveHealthService } from './health.service';
 
 @Module({
-  imports: [IngestModule, ConfigModule, AttributionModule, SalesModule, AdsModule, MetricsModule, PerformanceModule, StrategyModule, OrgModule, MdmModule, AuditModule],
+  imports: [TodoModule, IngestModule, ConfigModule, AttributionModule, SalesModule, AdsModule, MetricsModule, PerformanceModule, StrategyModule, OrgModule, MdmModule, AuditModule],
   controllers: [IncentiveController],
-  providers: [IncentiveService, PayoutService, IncentiveHealthService],
+  providers: [IncentiveTodos, IncentiveService, PayoutService, IncentiveHealthService],
   exports: [IncentiveHealthService],
 })
 export class IncentiveModule {}

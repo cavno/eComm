@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { pickPeriod, qpId } from '../lib/deeplink';
 import { api } from '../lib/api';
 import { useSession } from '../lib/session';
 
@@ -35,7 +36,7 @@ export function ReviewPacks() {
   const [periods, setPeriods] = useState<string[]>([]);
   const [period, setPeriod] = useState('');
   const [list, setList] = useState<PackRow[]>([]);
-  const [sel, setSel] = useState<number | null>(null);
+  const [sel, setSel] = useState<number | null>(qpId('id'));
   const [p, setP] = useState<Pack | null>(null);
   const [people, setPeople] = useState<{ empNo: string; name: string; positionName: string }[]>([]);
   const [form, setForm] = useState<Record<number, { owner: string; due: string }>>({});
@@ -46,7 +47,7 @@ export function ReviewPacks() {
   useEffect(() => {
     void api<string[]>('/api/metrics/periods').then((x) => {
       setPeriods(x);
-      if (x.length) setPeriod(x[0]);
+      if (x.length) setPeriod(pickPeriod(x, x[0])!);
     });
   }, []);
   const loadList = () => void api<PackRow[]>('/api/review/packs').then((x) => {

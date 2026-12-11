@@ -1,10 +1,19 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { api } from '../lib/api';
 import { useSession } from '../lib/session';
 
 const STATUS_DOT: Record<string, string> = { available: 'dot-ok', mounted: 'dot-tool', planned: 'dot-plan' };
 
 export function Layout() {
   const { user, menu, logout } = useSession();
+  const loc = useLocation();
+  const [todo, setTodo] = useState<{ total: number; overdue: number } | null>(null);
+  const canTodo = !!user && (user.permissions.includes('*') || user.permissions.includes('platform.todo.view'));
+  // 切换页面时刷新待办数（办理完成后回到其他页面即更新）
+  useEffect(() => {
+    if (canTodo) void api<{ total: number; overdue: number }>('/api/todos/count').then(setTodo, () => setTodo(null));
+  }, [canTodo, loc.pathname]);
   return (
     <div className="shell">
       <aside className="sidebar">
@@ -47,6 +56,11 @@ export function Layout() {
             <span className="chip">本月</span>
           </div>
           <div className="user">
+            {todo && (
+              <Link to="/todos" className={`todo-badge ${todo.overdue ? 'overdue' : ''}`} title={todo.overdue ? `其中 ${todo.overdue} 项逾期` : '我的待办'}>
+                待办 <b>{todo.total}</b>
+              </Link>
+            )}
             {user?.displayName}（{user?.roles.join('、')}）
             <button onClick={() => void logout()}>退出</button>
           </div>
