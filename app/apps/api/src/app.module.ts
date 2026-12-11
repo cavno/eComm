@@ -13,6 +13,7 @@ import { IngestModule } from './platform/ingest/ingest.module';
 import { MetricsModule } from './platform/metrics/metrics.module';
 import { TodoModule } from './platform/todo/todo.module';
 import { TicketModule } from './platform/ticket/ticket.module';
+import { RulesModule } from './platform/rules/rules.module';
 import { SalesModule } from './l2/sales/sales.module';
 import { AdsModule } from './l2/ads/ads.module';
 import { ComplianceModule } from './l2/compliance/compliance.module';
@@ -46,6 +47,7 @@ export class AppModule {
         MetricsModule,
         TodoModule,
         TicketModule,
+        RulesModule,
         SalesModule,
         AdsModule,
         ComplianceModule,
