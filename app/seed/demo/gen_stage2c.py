@@ -35,12 +35,12 @@ def months(a, b):
 
 
 SEASON = {1: 0.8, 2: 0.75, 3: 0.85, 4: 0.9, 5: 0.9, 6: 0.95, 7: 1.0, 8: 1.0, 9: 1.05, 10: 1.15, 11: 1.45, 12: 1.6}
-# 父 ASIN：起始月、市场基数（件/月）、市场同比趋势、份额路径函数、品牌占比路径
+# 父 ASIN：起始月、市场基数（件/月；按本品购买量 ≈ 业务报告件数 ÷ 1.3 校准，SQP 只覆盖搜索归因）、市场同比趋势、份额路径函数、品牌占比路径
 SCEN = {
-    'B0TOYT0100': dict(start='2025-06', base=52000, trend=0.02, share=lambda i, n: 0.10 + 0.0005 * math.sin(i), brand=lambda i, n: 0.18),
-    'B0LGTL0100': dict(start='2025-06', base=61000, trend=0.05, share=lambda i, n: 0.12 if i < n - 4 else 0.12 - 0.004 * (i - (n - 5)), brand=lambda i, n: 0.20),
-    'B0TOYT0200': dict(start='2026-01', base=30000, trend=0.0, growth=0.03, share=lambda i, n: 0.06 + 0.004 * i, brand=lambda i, n: 0.12),
-    'B0LGTL0200': dict(start='2025-12', base=36000, trend=0.0, growth=0.02, share=lambda i, n: 0.09, brand=lambda i, n: 0.15 + (0.02 * (i - (n - 7)) if i >= n - 7 else 0)),
+    'B0TOYT0100': dict(start='2025-06', base=22100, trend=0.02, share=lambda i, n: 0.10 + 0.0005 * math.sin(i), brand=lambda i, n: 0.18),
+    'B0LGTL0100': dict(start='2025-06', base=25450, trend=0.05, share=lambda i, n: 0.12 if i < n - 4 else 0.12 - 0.004 * (i - (n - 5)), brand=lambda i, n: 0.20),
+    'B0TOYT0200': dict(start='2026-01', base=9240, trend=0.0, growth=0.03, share=lambda i, n: 0.06 + 0.004 * i, brand=lambda i, n: 0.12),
+    'B0LGTL0200': dict(start='2025-12', base=8010, trend=0.0, growth=0.02, share=lambda i, n: 0.09, brand=lambda i, n: 0.15 + (0.02 * (i - (n - 7)) if i >= n - 7 else 0)),
 }
 END = '2026-11'
 rows = []

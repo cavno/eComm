@@ -10,13 +10,15 @@ import { OrgModule } from '../../platform/org/org.module';
 import { TicketModule } from '../../platform/ticket/ticket.module';
 import { KpiInputRegistry } from './kpi-input.registry';
 import { TicketKpi } from './ticket.kpi';
+import { ForecastKpi } from './forecast.kpi';
+import { ForecastModule } from '../../l2/forecast/forecast.module';
 import { PerformanceController } from './performance.controller';
 import { PerformanceService } from './performance.service';
 
 @Module({
-  imports: [TodoModule, TicketModule, IngestModule, ConfigModule, MetricsModule, OrgModule, MdmModule, AuditModule],
+  imports: [TodoModule, TicketModule, IngestModule, ConfigModule, MetricsModule, OrgModule, MdmModule, AuditModule, ForecastModule],
   controllers: [PerformanceController],
-  providers: [PerformanceTodos, PerformanceService, KpiInputRegistry, TicketKpi],
+  providers: [PerformanceTodos, PerformanceService, KpiInputRegistry, TicketKpi, ForecastKpi],
   exports: [PerformanceService, KpiInputRegistry],
 })
 export class PerformanceModule {}

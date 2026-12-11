@@ -14,6 +14,8 @@ import { CERT_REQUIREMENT, DEFAULT_CERT_REQUIREMENT } from '../l2/compliance/com
 import { DEMO_ADS_RULE_SET, RULE_SET } from '../platform/rules/rules.config';
 import { AD_STRATEGY, DEFAULT_AD_STRATEGY } from '../l2/ads/strategy.config';
 import { launchWeeklyImporter, marketMonthlyImporter } from '../l2/lifecycle/lifecycle.importer';
+import { demandMonthlyImporter, inventorySnapshotImporter } from '../l2/forecast/forecast.importer';
+import { DEFAULT_FORECAST_SETTINGS, FORECAST_SETTINGS } from '../l2/forecast/forecast.logic';
 import { DEFAULT_LIFECYCLE_RULES, G0_ITEMS, LaunchParams, LIFECYCLE_RULES } from '../l2/lifecycle/lifecycle.logic';
 
 /**
@@ -419,6 +421,33 @@ export async function importStage2cDemo(pool: Pool, dir: string, log: (m: string
       }
       log(`[seed] 已写入 ${DEMO_LAUNCHES.length} 个 Demo 新品发射项目`);
     }
+    await c.query('COMMIT');
+  } catch (e) {
+    await c.query('ROLLBACK');
+    throw e;
+  } finally {
+    c.release();
+  }
+}
+
+export const DEMO_DEMAND_FILE = 'demand_monthly_2025-06_2026-11.csv';
+export const DEMO_INVENTORY_FILE = 'inventory_2026-11-30.csv';
+
+/** 阶段 2：预测与补货参数（配置）、月度需求与流量、库存快照（gen_stage2d.py 生成，虚构）。预测作业由用户在页面运行。 */
+export async function importStage2dDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
+  await runJobs(
+    pool,
+    dir,
+    [
+      [demandMonthlyImporter, DEMO_DEMAND_FILE, ''],
+      [inventorySnapshotImporter, DEMO_INVENTORY_FILE, ''],
+    ],
+    log,
+  );
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    if (await seedConfig(c, FORECAST_SETTINGS, 'FORECAST-SETTINGS', '预测与补货参数', DEFAULT_FORECAST_SETTINGS, '月销预测台 F5 / F6')) log('[seed] 已发布预测与补货参数 FORECAST-SETTINGS v1');
     await c.query('COMMIT');
   } catch (e) {
     await c.query('ROLLBACK');
