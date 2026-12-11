@@ -23,6 +23,7 @@ import { LifecycleModule } from './l2/lifecycle/lifecycle.module';
 import { ForecastModule } from './l2/forecast/forecast.module';
 import { KeywordsModule } from './l2/keywords/keywords.module';
 import { MarketingModule } from './l2/marketing/marketing.module';
+import { FinanceModule } from './l2/finance/finance.module';
 import { PlanningModule } from './l3/planning/planning.module';
 import { StrategyModule } from './l3/strategy/strategy.module';
 import { AttributionModule } from './l3/attribution/attribution.module';
@@ -64,6 +65,7 @@ export class AppModule {
         ForecastModule,
         KeywordsModule,
         MarketingModule,
+        FinanceModule,
         PlanningModule,
         StrategyModule,
         AttributionModule,

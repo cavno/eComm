@@ -44,6 +44,7 @@ import { Marketing } from './pages/Marketing';
 import { StrategyMap } from './pages/StrategyMap';
 import { ProductGovernance } from './pages/ProductGovernance';
 import { Analysis } from './pages/Analysis';
+import { Settlement } from './pages/Settlement';
 import { OrgSwitch } from './pages/OrgSwitch';
 import './styles.css';
 
@@ -98,6 +99,7 @@ function App() {
         <Route path="incentive/payouts" element={<Payouts />} />
         <Route path="performance/appraisal" element={<Performance />} />
         <Route path="finance/profit" element={<Metrics key="profit" initialTab="parents" />} />
+        <Route path="finance/settlement" element={<Settlement />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
