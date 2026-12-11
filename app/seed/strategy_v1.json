@@ -10,6 +10,16 @@
       "bounds": { "min_net_profit": 1200000, "max_inventory_capital": 3600000, "max_ad_ratio": 0.12 },
       "postures": { "玩具": "防守 + 选择性进攻", "灯具": "进攻" },
       "risks": ["认证合规零容忍", "账户健康红线（一票否决）"],
+      "scorecard": {
+        "F_SALES_ACH": { "target": 1, "theme": 0 },
+        "C_MKT_SALES": { "theme": 0 },
+        "P_LAUNCH_PACE": { "target": 0.6, "theme": 0 },
+        "C_SHARE": { "theme": 1 },
+        "F_AD_RATIO": { "theme": 1 },
+        "P_OOS": { "target": 10, "theme": 2 },
+        "P_WAPE": { "target": 0.25, "theme": 2 },
+        "F_INVENTORY": { "theme": 2 }
+      },
       "hypotheses": [
         { "code": "H1", "statement": "灯具节日场景需求进入旺季：11 月灯具销售额较 9 月增长 ≥ 20%", "metric": "category_sales_growth", "category": "灯具", "op": ">=", "value": 0.2 },
         { "code": "H2", "statement": "玩具守份额不靠砸广告：玩具广告占比 ≤ 12%", "metric": "category_ad_ratio", "category": "玩具", "op": "<=", "value": 0.12 }

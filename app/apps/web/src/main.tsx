@@ -41,6 +41,8 @@ import { LifecycleGears, LifecycleLaunch, LifecycleLaunches } from './pages/Life
 import { Forecast } from './pages/Forecast';
 import { Keywords } from './pages/Keywords';
 import { Marketing } from './pages/Marketing';
+import { StrategyMap } from './pages/StrategyMap';
+import { ProductGovernance } from './pages/ProductGovernance';
 import './styles.css';
 
 function App() {
@@ -61,6 +63,7 @@ function App() {
         <Route path="org/employees" element={<Employees />} />
         <Route path="mdm/products" element={<Products />} />
         <Route path="mdm/shops" element={<Shops />} />
+        <Route path="products/governance" element={<ProductGovernance />} />
         <Route path="platform/ingest" element={<Ingest />} />
         <Route path="platform/metrics" element={<Metrics />} />
         <Route path="planning/targets" element={<Targets />} />
@@ -72,6 +75,7 @@ function App() {
         <Route path="platform/config" element={<Config />} />
         <Route path="incentive/attribution" element={<Attribution />} />
         <Route path="strategy/portfolio" element={<Portfolio />} />
+        <Route path="strategy/map" element={<StrategyMap />} />
         <Route path="review/cockpit" element={<Cockpit />} />
         <Route path="review/incentive-health" element={<IncentiveHealth />} />
         <Route path="review/packs" element={<ReviewPacks />} />

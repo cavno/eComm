@@ -79,7 +79,7 @@ export const CATALOG: DomainManifest[] = [
       { code: 'resource-quota', name: '资源额度配置', kind: 'native', route: '/platform/config?type=resource_quota', phase: 'M6', description: '库存资金（事业部 → 父 ASIN）、月度广告预算、季度开发名额；合计受战略意图资金总上限约束', permission: 'platform.config.view' },
       { code: 'annual-plan', name: '年度经营计划', kind: 'native', route: '/planning/targets', phase: 'M3', description: '年度目标版本（年初版、调整版并存），按父 ASIN × 月', permission: 'platform.metrics.view_all' },
       { code: 'target-breakdown', name: '目标分解', kind: 'native', route: '/planning/breakdown', phase: 'M5', description: '公司 → 事业部 → 负责人 → 父 ASIN 按月拆解，按日拆分交接；自上而下分解发布新版本，负责人确认或提出异议', permission: 'l3.planning.view' },
-      planned('strategy-map', '战略地图', '阶段 2', '平衡计分卡四维目标与指标绑定'),
+      { code: 'strategy-map', name: '战略地图', kind: 'native', route: '/strategy/map', phase: '阶段 2', description: '平衡计分卡四层面（财务 / 客户 / 内部流程 / 学习与成长）KPI 自动取数、因果链、年度主题记分卡、战略假设检验状态', permission: 'l3.strategy.view' },
     ],
   },
   {
@@ -147,7 +147,7 @@ export const CATALOG: DomainManifest[] = [
     apps: [
       tool('market_diligence_scorecard', '市场尽调记分卡台（S1–S6）', 'market_diligence_scorecard', '五维加权评分与一票否决，输出立项判决书'),
       { code: 'compliance-certs', name: '认证档案与放行检查', kind: 'native', route: '/compliance/certs', phase: '阶段 2', description: 'SKU 认证档案（CPC / ASTM F963 / CPSIA / UL / ETL / FCC…）、必备认证矩阵、到期提醒、发货 / 采购放行检查与总经理特批（PRD §8.4）', permission: 'l2.compliance.view' },
-      planned('product-master', '产品主数据治理', '阶段 2', 'SPU / SKU 映射、父 ASIN 缺失治理（认证档案已上线）'),
+      { code: 'product-master', name: '产品主数据治理', kind: 'native', route: '/products/governance', phase: '阶段 2', description: '数据质量检查（父 ASIN 缺失、SKU 未映射 SPU、销售 / 广告未匹配等，各模块登记）、变更申请与审批、字段级变更日志、品类 → SPU → SKU → Listing 产品树', permission: 'platform.mdm.view' },
       planned('dev-projects', '开发项目', '阶段 3', '打样、包装、认证检测（玩具 CPC / ASTM F963）'),
     ],
   },

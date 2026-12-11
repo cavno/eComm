@@ -541,6 +541,48 @@ export async function importStage2eDemo(pool: Pool, dir: string, log: (m: string
   }
 }
 
+/** Demo 产品树（虚构）：每个父 ASIN 一个 SPU；产品线按用途。 */
+const DEMO_PRODUCT_LINES: Record<string, string> = { B0TOYT0100: '绘画写字', B0TOYT0200: '角色扮演', B0TOYT0300: '绘画写字', B0LGTL0100: '氛围灯', B0LGTL0200: '氛围灯', B0LGTL0300: '投影灯' };
+
+/**
+ * 阶段 2：产品主数据治理 Demo（虚构）——SPU / SKU 映射；两个店铺同步来的新变体 Listing 没挂父 ASIN（也没映射 SPU）；
+ * 张三已为玩具店的新变体提交“挂到儿童液晶写字板”的变更申请（待审批），灯具店的新变体无人处理（进质量待办）。
+ */
+export async function importStage2fDemo(pool: Pool, log: (m: string) => void = console.log) {
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    if (!(await c.query(`SELECT 1 FROM platform_mdm.spus LIMIT 1`)).rowCount) {
+      const parents = (await c.query<{ asin: string; name: string; category: string | null }>(`SELECT asin, name, category FROM platform_mdm.parent_asins ORDER BY asin`)).rows;
+      for (const p of parents) {
+        const code = `SPU-${p.asin.slice(2, 3)}${p.asin.slice(-4, -2)}`;
+        await c.query(`INSERT INTO platform_mdm.spus(code, name, category, product_line, parent_asin, source) VALUES ($1,$2,$3,$4,$5,'demo')`, [code, p.name, p.category, DEMO_PRODUCT_LINES[p.asin] ?? null, p.asin]);
+        await c.query(
+          `INSERT INTO platform_mdm.skus(sku, spu_code, name, source) SELECT DISTINCT ON (sku) sku, $1, name, 'demo' FROM platform_mdm.listings WHERE parent_asin = $2 AND sku IS NOT NULL ORDER BY sku`,
+          [code, p.asin],
+        );
+      }
+      await c.query(
+        `INSERT INTO platform_mdm.listings(msku, shop_code, asin, parent_asin, sku, name) VALUES
+           ('T01-C-US', '玩具店-US', 'B0TOYT01C0', NULL, 'KKD-T01-C', '儿童液晶写字板（款式C，新变体）'),
+           ('L03-C-US', '灯具店-US', 'B0LGTL03C0', NULL, 'KKD-L03-C', '星空投影灯（款式C，新变体）')
+         ON CONFLICT DO NOTHING`,
+      );
+      await c.query(
+        `INSERT INTO platform_mdm.change_requests(object_type, object_key, action, changes, reason, issue_code, parents, requested_name, requested_at)
+         VALUES ('listing', '玩具店-US|T01-C-US', 'update', '{"parent_asin": {"from": null, "to": "B0TOYT0100"}}', '店铺同步来的新颜色变体，挂到儿童液晶写字板父体下', 'listing_no_parent', '{B0TOYT0100}', '张三', '2026-12-09T10:00:00+08:00')`,
+      );
+      log(`[seed] 已写入 ${parents.length} 个 Demo SPU、2 个待治理的新变体 Listing 与 1 条待审批的主数据变更`);
+    }
+    await c.query('COMMIT');
+  } catch (e) {
+    await c.query('ROLLBACK');
+    throw e;
+  } finally {
+    c.release();
+  }
+}
+
 interface DemoTicket {
   type: string; subtype: string | null; title: string; parent_asin: string | null; priority: string; requester: string; assignee: string | null; status: string;
   sla_days: number; due_date: string; created_at: string; assigned_at: string | null; delivered_at: string | null; closed_at: string | null; rework_count: number;

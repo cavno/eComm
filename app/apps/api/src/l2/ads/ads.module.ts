@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { AdsQuality } from './ads.quality';
 import { AuditModule } from '../../platform/audit/audit.module';
 import { ConfigModule } from '../../platform/config/config.module';
 import { IngestModule } from '../../platform/ingest/ingest.module';
@@ -18,7 +19,7 @@ import { AdStrategySetup } from './strategy.todos';
 @Module({
   imports: [IngestModule, MdmModule, MetricsModule, SalesModule, RulesModule, ConfigModule, AuditModule, TodoModule],
   controllers: [AdsController, AdStrategyController],
-  providers: [AdsService, AdsRuleSubjects, AdPolicyRegistry, AdStrategyService, AdStrategySetup],
+  providers: [AdsQuality, AdsService, AdsRuleSubjects, AdPolicyRegistry, AdStrategyService, AdStrategySetup],
   exports: [AdsService, AdPolicyRegistry, AdStrategyService],
 })
 export class AdsModule {}

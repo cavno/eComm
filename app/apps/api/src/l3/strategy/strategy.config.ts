@@ -36,7 +36,37 @@ export interface StrategyIntentParams {
   risks: string[];
   hypotheses: Hypothesis[];
   role_policies: Record<Role, RolePolicy>;
+  /** 战略地图记分卡（可选）：指标编码 → 目标值与所服务的年度主题（themes 下标） */
+  scorecard?: Record<string, { target?: number | null; theme?: number | null }>;
 }
+
+export type Perspective = 'financial' | 'customer' | 'process' | 'learning';
+export const PERSPECTIVES: Record<Perspective, string> = { financial: '财务', customer: '客户', process: '内部流程', learning: '学习与成长' };
+
+/**
+ * 战略地图（BSC）指标目录（PRD v2.0 §4.2：战略地图是战略意图的展示形态，数据来自各模块）。
+ * target 为缺省目标（null = 与上月比，不退步即达标；from_bounds = 取战略意图的财务边界）；drives = 因果链上影响的下游指标。
+ */
+export const MAP_KPIS: { code: string; perspective: Perspective; name: string; direction: 'up' | 'down'; format: 'ratio' | 'multiple' | 'amount' | 'number'; target: number | null; fromBounds?: 'max_ad_ratio'; drives: string[]; source: string }[] = [
+  { code: 'F_SALES_ACH', perspective: 'financial', name: '销售额达成率', direction: 'up', format: 'ratio', target: 1, drives: [], source: '指标中心 · 年度目标' },
+  { code: 'F_GROSS_ACH', perspective: 'financial', name: '毛利额达成率', direction: 'up', format: 'ratio', target: 1, drives: [], source: '指标中心 · 年度目标' },
+  { code: 'F_ROI_R3', perspective: 'financial', name: 'ROI（滚动 3 个月）', direction: 'up', format: 'multiple', target: 2, drives: [], source: '指标中心' },
+  { code: 'F_AD_RATIO', perspective: 'financial', name: '广告花费占比', direction: 'down', format: 'ratio', target: null, fromBounds: 'max_ad_ratio', drives: ['F_ROI_R3'], source: '指标中心 · 战略意图财务边界' },
+  { code: 'F_INVENTORY', perspective: 'financial', name: '库存资金占用', direction: 'down', format: 'amount', target: null, drives: ['F_ROI_R3'], source: '待接入库存与采购单（阶段 3）' },
+  { code: 'C_SHARE', perspective: 'customer', name: '市场份额（购买量加权）', direction: 'up', format: 'ratio', target: null, drives: ['F_SALES_ACH'], source: '运营生命周期 · 市场与品牌拆分' },
+  { code: 'C_MEMBERS', perspective: 'customer', name: '会员净增长', direction: 'up', format: 'number', target: null, drives: ['C_MKT_SALES'], source: '站外营销 · 会员与私域' },
+  { code: 'C_MKT_SALES', perspective: 'customer', name: '站外归因销售额', direction: 'up', format: 'amount', target: null, drives: ['F_SALES_ACH'], source: '站外营销 · 归因' },
+  { code: 'C_RATING', perspective: 'customer', name: '评分与复购', direction: 'up', format: 'ratio', target: null, drives: ['C_SHARE'], source: '待接入客服与账户健康（D10，阶段 3）' },
+  { code: 'P_LAUNCH_PACE', perspective: 'process', name: '新品评论节奏达标率', direction: 'up', format: 'ratio', target: 0.6, drives: ['C_SHARE'], source: '运营生命周期 · 新品发射' },
+  { code: 'P_WAPE', perspective: 'process', name: '预测误差 WAPE', direction: 'down', format: 'ratio', target: 0.25, drives: ['P_OOS', 'F_INVENTORY'], source: '计划与预测 · 预测准确度' },
+  { code: 'P_OOS', perspective: 'process', name: '断货天数（父 ASIN × 天）', direction: 'down', format: 'number', target: 10, drives: ['C_SHARE'], source: '计划与预测 · 月度需求' },
+  { code: 'P_ACOS', perspective: 'process', name: '广告 ACOS', direction: 'down', format: 'ratio', target: 0.3, drives: ['F_AD_RATIO'], source: '广告日报' },
+  { code: 'P_CERT', perspective: 'process', name: '认证缺失 / 过期 SKU', direction: 'down', format: 'number', target: 0, drives: ['C_SHARE'], source: '合规与认证（风险边界：零容忍）' },
+  { code: 'L_COVERAGE', perspective: 'learning', name: '职责覆盖率', direction: 'up', format: 'ratio', target: 0.7, drives: ['L_APPRAISAL'], source: '组织与岗位' },
+  { code: 'L_APPRAISAL', perspective: 'learning', name: '考核方案覆盖岗位', direction: 'up', format: 'ratio', target: 0.6, drives: ['P_WAPE', 'P_ACOS', 'P_LAUNCH_PACE'], source: '绩效 · 考核方案' },
+  { code: 'L_HYPOTHESES', perspective: 'learning', name: '假设参数已检验比例', direction: 'up', format: 'ratio', target: 0.3, drives: ['P_ACOS', 'P_WAPE'], source: '规则引擎 · 假设参数表' },
+  { code: 'L_PRODUCTIVITY', perspective: 'learning', name: '人效（人均毛利 / 月）', direction: 'up', format: 'amount', target: null, drives: ['F_GROSS_ACH'], source: '指标中心 · 在职人数' },
+];
 
 export interface ResourceQuotaParams {
   /** 库存资金：组织单元 → { 总额度, 父 ASIN 额度 } */
@@ -65,6 +95,12 @@ export function validateIntent(raw: unknown): string[] {
     if (!h.code || !h.statement) e.push(`战略假设 #${i + 1} 需要编码与陈述`);
     if (!['category_sales_growth', 'category_ad_ratio'].includes(h.metric)) e.push(`战略假设 ${h.code ?? i + 1} 的检验口径未知：${h.metric}`);
     if (!['>=', '<='].includes(h.op) || !num(h.value)) e.push(`战略假设 ${h.code ?? i + 1} 需要比较符（>= / <=）与数值`);
+  }
+  const codes = new Set(MAP_KPIS.map((k) => k.code));
+  for (const [code, sc] of Object.entries(p.scorecard ?? {})) {
+    if (!codes.has(code)) e.push(`scorecard：未知的战略地图指标 ${code}`);
+    if (sc?.target != null && !num(sc.target)) e.push(`scorecard.${code}.target 应为数值`);
+    if (sc?.theme != null && (!Number.isInteger(sc.theme) || sc.theme < 0 || sc.theme >= (p.themes?.length ?? 0))) e.push(`scorecard.${code}.theme 应为年度主题的序号（0 起）`);
   }
   const rp = p.role_policies as Record<string, RolePolicy> | undefined;
   if (!rp || typeof rp !== 'object') e.push('角色联动 role_policies 必填');
