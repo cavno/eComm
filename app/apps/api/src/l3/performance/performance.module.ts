@@ -7,14 +7,16 @@ import { IngestModule } from '../../platform/ingest/ingest.module';
 import { MdmModule } from '../../platform/mdm/mdm.module';
 import { MetricsModule } from '../../platform/metrics/metrics.module';
 import { OrgModule } from '../../platform/org/org.module';
+import { TicketModule } from '../../platform/ticket/ticket.module';
 import { KpiInputRegistry } from './kpi-input.registry';
+import { TicketKpi } from './ticket.kpi';
 import { PerformanceController } from './performance.controller';
 import { PerformanceService } from './performance.service';
 
 @Module({
-  imports: [TodoModule, IngestModule, ConfigModule, MetricsModule, OrgModule, MdmModule, AuditModule],
+  imports: [TodoModule, TicketModule, IngestModule, ConfigModule, MetricsModule, OrgModule, MdmModule, AuditModule],
   controllers: [PerformanceController],
-  providers: [PerformanceTodos, PerformanceService, KpiInputRegistry],
+  providers: [PerformanceTodos, PerformanceService, KpiInputRegistry, TicketKpi],
   exports: [PerformanceService, KpiInputRegistry],
 })
 export class PerformanceModule {}

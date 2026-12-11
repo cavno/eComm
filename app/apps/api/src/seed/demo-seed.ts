@@ -9,6 +9,8 @@ import { targetsImporter } from '../l3/planning/targets.importer';
 import { gradesImporter } from '../l3/performance/grades.importer';
 import { eventsImporter, metricInputsImporter } from '../l3/incentive/inputs.importer';
 import { readCsv } from './csv';
+import { DEFAULT_TICKET_SLA, TICKET_SLA } from '../platform/ticket/ticket.config';
+import { CERT_REQUIREMENT, DEFAULT_CERT_REQUIREMENT } from '../l2/compliance/compliance.config';
 
 /**
  * M2 种子数据：组织版本 V1（配置基线 V1.1 第 1 节）、19 个岗位与职责落点（PRD v2.0 第 5.3 节）、
@@ -293,6 +295,69 @@ export async function importStage2Demo(pool: Pool, dir: string, log: (m: string)
     ],
     log,
   );
+}
+
+export const DEMO_TICKETS_FILE = 'tickets_demo.json';
+export const DEMO_CERTS_FILE = 'certs_demo.json';
+
+/** 阶段 2：需求单类型与时限、必备认证（配置），Demo 任务工单与认证档案（app/seed/demo，gen_stage2b.py 生成，虚构）。 */
+export async function importStage2bDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    if (await seedConfig(c, TICKET_SLA, 'TICKET-SLA', '需求单类型与时限', DEFAULT_TICKET_SLA, 'PRD v2.0 §8.3')) log('[seed] 已发布需求单类型与时限 TICKET-SLA v1');
+    if (await seedConfig(c, CERT_REQUIREMENT, 'CERT-REQ', '必备认证（玩具 / 灯具）', DEFAULT_CERT_REQUIREMENT, 'PRD v2.0 §8.4')) log('[seed] 已发布必备认证 CERT-REQ v1');
+    const emp = new Map((await c.query<{ empNo: string; id: string; name: string }>(`SELECT emp_no AS "empNo", id, name FROM platform_org.employees`)).rows.map((r) => [r.empNo, r]));
+    if (!(await c.query(`SELECT 1 FROM platform_ticket.tickets LIMIT 1`)).rowCount) {
+      const t = JSON.parse(readFileSync(join(dir, DEMO_TICKETS_FILE), 'utf8')) as { tickets: DemoTicket[] };
+      const sla = DEFAULT_TICKET_SLA.types;
+      for (const x of t.tickets) {
+        const req = emp.get(x.requester);
+        const asg = x.assignee ? emp.get(x.assignee) : undefined;
+        if (!req) throw new Error(`Demo 工单发起人不存在：${x.requester}`);
+        const { rows } = await c.query<{ id: string }>(
+          `INSERT INTO platform_ticket.tickets(type, subtype, title, parent_asin, priority, requester_id, requester_name, assignee_id, assignee_name, status, sla_days, std_hours, due_date,
+                  rework_count, created_at, assigned_at, delivered_at, closed_at, on_time, updated_at)
+           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,
+                   CASE WHEN $18::timestamptz IS NULL THEN NULL ELSE ($17::timestamptz AT TIME ZONE 'Asia/Shanghai')::date <= $13::date END, coalesce($18, $17, $16, $15))
+           RETURNING id`,
+          [x.type, x.subtype, x.title, x.parent_asin, x.priority, req.id, req.name, asg?.id ?? null, asg?.name ?? null, x.status, x.sla_days, sla[x.type]?.std_hours ?? null, x.due_date,
+           x.rework_count, x.created_at, x.assigned_at, x.delivered_at, x.closed_at],
+        );
+        await c.query(`INSERT INTO platform_ticket.events(ticket_id, action, status_to, note, actor_name, at) VALUES ($1, 'created', $2, 'Demo 种子', $3, $4)`, [rows[0].id, x.status, req.name, x.created_at]);
+        for (const d of x.deliverables) {
+          await c.query(
+            `INSERT INTO platform_ticket.deliverables(ticket_id, version, link, delivered_by, delivered_at, verdict, verdict_note, verdict_by, verdict_at) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+            [rows[0].id, d.version, d.link, asg?.name ?? '', d.delivered_at, d.verdict, d.verdict_note, d.verdict ? req.name : null, d.verdict_at],
+          );
+        }
+      }
+      log(`[seed] 已写入 ${t.tickets.length} 张 Demo 需求单`);
+    }
+    if (!(await c.query(`SELECT 1 FROM l2_compliance.certificates LIMIT 1`)).rowCount) {
+      const cs = JSON.parse(readFileSync(join(dir, DEMO_CERTS_FILE), 'utf8')) as { certificates: { cert_type: string; cert_no: string; lab: string; marketplaces: string[]; skus: string[]; issued_on: string; expires_on: string }[] };
+      for (const x of cs.certificates) {
+        const { rows } = await c.query<{ id: string }>(
+          `INSERT INTO l2_compliance.certificates(cert_type, cert_no, lab, marketplaces, issued_on, expires_on, note, created_by) VALUES ($1,$2,$3,$4,$5,$6,'Demo 种子（虚构）','system') RETURNING id`,
+          [x.cert_type, x.cert_no, x.lab, x.marketplaces, x.issued_on, x.expires_on],
+        );
+        for (const s of x.skus) await c.query(`INSERT INTO l2_compliance.certificate_skus(cert_id, sku) VALUES ($1,$2)`, [rows[0].id, s]);
+      }
+      log(`[seed] 已写入 ${cs.certificates.length} 张 Demo 认证`);
+    }
+    await c.query('COMMIT');
+  } catch (e) {
+    await c.query('ROLLBACK');
+    throw e;
+  } finally {
+    c.release();
+  }
+}
+
+interface DemoTicket {
+  type: string; subtype: string | null; title: string; parent_asin: string | null; priority: string; requester: string; assignee: string | null; status: string;
+  sla_days: number; due_date: string; created_at: string; assigned_at: string | null; delivered_at: string | null; closed_at: string | null; rework_count: number;
+  deliverables: { version: number; delivered_at: string; verdict: string | null; verdict_at: string | null; verdict_note: string | null; link: string }[];
 }
 
 async function runJobs(pool: Pool, demoDir: string, jobs: [Importer, string, string][], log: (m: string) => void) {

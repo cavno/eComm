@@ -1,0 +1,201 @@
+{
+ "source": "gen_stage2b.py（虚构 Demo）",
+ "certificates": [
+  {
+   "cert_type": "CPC",
+   "cert_no": "CPC-DEMO-T01",
+   "lab": "Demo 检测实验室 A",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-T01-A",
+    "KKD-T01-B"
+   ],
+   "issued_on": "2025-09-01",
+   "expires_on": "2027-08-31"
+  },
+  {
+   "cert_type": "ASTM F963",
+   "cert_no": "ASTM-DEMO-T01",
+   "lab": "Demo 检测实验室 A",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-T01-A",
+    "KKD-T01-B"
+   ],
+   "issued_on": "2025-07-01",
+   "expires_on": "2027-06-30"
+  },
+  {
+   "cert_type": "CPSIA",
+   "cert_no": "CPSIA-DEMO-T01",
+   "lab": "Demo 检测实验室 A",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-T01-A",
+    "KKD-T01-B"
+   ],
+   "issued_on": "2025-07-01",
+   "expires_on": "2027-06-30"
+  },
+  {
+   "cert_type": "CPC",
+   "cert_no": "CPC-DEMO-T02",
+   "lab": "Demo 检测实验室 A",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-T02-A",
+    "KKD-T02-B"
+   ],
+   "issued_on": "2025-04-01",
+   "expires_on": "2027-03-31"
+  },
+  {
+   "cert_type": "ASTM F963",
+   "cert_no": "ASTM-DEMO-T02",
+   "lab": "Demo 检测实验室 B",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-T02-A",
+    "KKD-T02-B"
+   ],
+   "issued_on": "2025-01-21",
+   "expires_on": "2027-01-20"
+  },
+  {
+   "cert_type": "CPSIA",
+   "cert_no": "CPSIA-DEMO-T02",
+   "lab": "Demo 检测实验室 B",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-T02-A",
+    "KKD-T02-B"
+   ],
+   "issued_on": "2025-05-01",
+   "expires_on": "2027-05-01"
+  },
+  {
+   "cert_type": "CPC",
+   "cert_no": "CPC-DEMO-T03",
+   "lab": "Demo 检测实验室 B",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-T03-A",
+    "KKD-T03-B"
+   ],
+   "issued_on": "2025-12-29",
+   "expires_on": "2026-12-28"
+  },
+  {
+   "cert_type": "ASTM F963",
+   "cert_no": "ASTM-DEMO-T03",
+   "lab": "Demo 检测实验室 B",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-T03-A",
+    "KKD-T03-B"
+   ],
+   "issued_on": "2025-04-02",
+   "expires_on": "2027-04-01"
+  },
+  {
+   "cert_type": "CPSIA",
+   "cert_no": "CPSIA-DEMO-T03",
+   "lab": "Demo 检测实验室 B",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-T03-A",
+    "KKD-T03-B"
+   ],
+   "issued_on": "2025-04-02",
+   "expires_on": "2027-04-01"
+  },
+  {
+   "cert_type": "UL",
+   "cert_no": "UL-DEMO-L01",
+   "lab": "Demo 认证机构 C",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-L01-A",
+    "KKD-L01-B"
+   ],
+   "issued_on": "2024-10-01",
+   "expires_on": "2027-09-30"
+  },
+  {
+   "cert_type": "FCC",
+   "cert_no": "FCC-DEMO-L01",
+   "lab": "Demo 认证机构 C",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-L01-A",
+    "KKD-L01-B"
+   ],
+   "issued_on": "2025-01-01",
+   "expires_on": "2028-01-01"
+  },
+  {
+   "cert_type": "ETL",
+   "cert_no": "ETL-DEMO-L02",
+   "lab": "Demo 认证机构 D",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-L02-A",
+    "KKD-L02-B"
+   ],
+   "issued_on": "2024-02-16",
+   "expires_on": "2027-02-15"
+  },
+  {
+   "cert_type": "FCC",
+   "cert_no": "FCC-DEMO-L02",
+   "lab": "Demo 认证机构 D",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-L02-A",
+    "KKD-L02-B"
+   ],
+   "issued_on": "2023-12-01",
+   "expires_on": "2026-11-30"
+  },
+  {
+   "cert_type": "FCC",
+   "cert_no": "FCC-DEMO-L03",
+   "lab": "Demo 认证机构 C",
+   "marketplaces": [
+    "US"
+   ],
+   "skus": [
+    "KKD-L03-A",
+    "KKD-L03-B"
+   ],
+   "issued_on": "2025-07-01",
+   "expires_on": "2027-07-01"
+  }
+ ]
+}
