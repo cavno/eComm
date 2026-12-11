@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { pickPeriod } from '../lib/deeplink';
 import { api } from '../lib/api';
 import { useSession } from '../lib/session';
 
@@ -42,7 +43,7 @@ export function Incentive() {
     void api<string[]>('/api/metrics/periods').then((p) => {
       const asc = [...p].sort();
       setPeriods(asc);
-      if (asc.length) setPeriod(asc[0]);
+      if (asc.length) setPeriod(pickPeriod(asc, asc[0])!);
     });
   }, []);
   const load = () => {

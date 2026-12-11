@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { TodoModule } from '../../platform/todo/todo.module';
+import { StrategyTodos } from './strategy.todos';
 import { AuditModule } from '../../platform/audit/audit.module';
 import { ConfigModule } from '../../platform/config/config.module';
 import { MdmModule } from '../../platform/mdm/mdm.module';
@@ -8,9 +10,9 @@ import { StrategyController } from './strategy.controller';
 import { StrategyService } from './strategy.service';
 
 @Module({
-  imports: [ConfigModule, MdmModule, MetricsModule, PlanningModule, AuditModule],
+  imports: [TodoModule, ConfigModule, MdmModule, MetricsModule, PlanningModule, AuditModule],
   controllers: [StrategyController],
-  providers: [StrategyService],
+  providers: [StrategyTodos, StrategyService],
   exports: [StrategyService],
 })
 export class StrategyModule {}

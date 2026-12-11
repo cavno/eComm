@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { pickPeriod, qpId } from '../lib/deeplink';
 import { api } from '../lib/api';
 import { useSession } from '../lib/session';
 
@@ -28,7 +29,7 @@ export function Performance() {
   const [period, setPeriod] = useState('');
   const [rows, setRows] = useState<Row[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
-  const [sel, setSel] = useState<number | null>(null);
+  const [sel, setSel] = useState<number | null>(qpId('id'));
   const [d, setD] = useState<Detail | null>(null);
   const [edit, setEdit] = useState<Record<string, string>>({});
   const [comment, setComment] = useState('');
@@ -40,7 +41,7 @@ export function Performance() {
   useEffect(() => {
     void api<string[]>('/api/metrics/periods').then((p) => {
       setPeriods(p);
-      if (p.length) setPeriod(p[0]);
+      if (p.length) setPeriod(pickPeriod(p, p[0])!);
     });
   }, []);
   const loadList = () => {

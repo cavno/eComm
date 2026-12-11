@@ -61,7 +61,7 @@ export const CATALOG: DomainManifest[] = [
     prdRef: '第 11 章',
     apps: [
       { code: 'home', name: '我的工作台', kind: 'native', route: '/', phase: 'M1', description: '平台首页与建设进度总览', permission: 'platform.workbench.view' },
-      planned('todo-center', '待办中心', 'M5', '审批、补货提醒、广告异常、绩效自评、提成确认，按责任归属自动派发（P11）'),
+      { code: 'todo-center', name: '待办中心', kind: 'native', route: '/todos', phase: 'M5', description: '配置审批、目标确认、提成确认与发放、绩效自评与评分、组合评审、复盘行动项，按单据状态与职责自动派发；统计待办阻塞时长（P11）', permission: 'platform.todo.view' },
     ],
   },
 
@@ -77,7 +77,7 @@ export const CATALOG: DomainManifest[] = [
       { code: 'portfolio', name: '组合角色与资源额度', kind: 'native', route: '/strategy/portfolio', phase: 'M6', description: '父 ASIN 的现角色、建议角色与依据、关键指标；库存资金 / 广告预算 / 开发名额额度与消耗；月度组合评审与联动', permission: 'l3.strategy.view' },
       { code: 'resource-quota', name: '资源额度配置', kind: 'native', route: '/platform/config?type=resource_quota', phase: 'M6', description: '库存资金（事业部 → 父 ASIN）、月度广告预算、季度开发名额；合计受战略意图资金总上限约束', permission: 'platform.config.view' },
       { code: 'annual-plan', name: '年度经营计划', kind: 'native', route: '/planning/targets', phase: 'M3', description: '年度目标版本（年初版、调整版并存），按父 ASIN × 月', permission: 'platform.metrics.view_all' },
-      planned('target-breakdown', '目标分解', 'M5', '公司 → 事业部 → 负责人 → 父 ASIN 按月拆解，按日拆分交接'),
+      { code: 'target-breakdown', name: '目标分解', kind: 'native', route: '/planning/breakdown', phase: 'M5', description: '公司 → 事业部 → 负责人 → 父 ASIN 按月拆解，按日拆分交接；自上而下分解发布新版本，负责人确认或提出异议', permission: 'l3.planning.view' },
       planned('strategy-map', '战略地图', '阶段 2', '平衡计分卡四维目标与指标绑定'),
     ],
   },

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { pickPeriod, qpId } from '../lib/deeplink';
 import { api } from '../lib/api';
 import { useSession } from '../lib/session';
 
@@ -37,7 +38,7 @@ export function Portfolio() {
   const [period, setPeriod] = useState('');
   const [data, setData] = useState<Portfolio | null>(null);
   const [reviews, setReviews] = useState<ReviewSummary[]>([]);
-  const [sel, setSel] = useState<number | null>(null);
+  const [sel, setSel] = useState<number | null>(qpId('review'));
   const [d, setD] = useState<ReviewDetail | null>(null);
   const [draft, setDraft] = useState<Record<string, { toRole: string; reason: string; effectiveFrom: string }>>({});
   const [msg, setMsg] = useState('');
@@ -46,7 +47,7 @@ export function Portfolio() {
   useEffect(() => {
     void api<string[]>('/api/metrics/periods').then((p) => {
       setPeriods(p);
-      if (p.length) setPeriod(p[0]);
+      if (p.length) setPeriod(pickPeriod(p, p[0])!);
     });
   }, []);
   const load = () => {

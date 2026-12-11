@@ -31,6 +31,8 @@ import { AdsDaily } from './pages/AdsDaily';
 import { CaliberDiff } from './pages/CaliberDiff';
 import { Actions } from './pages/Actions';
 import { Performance } from './pages/Performance';
+import { Todos } from './pages/Todos';
+import { Breakdown } from './pages/Breakdown';
 import './styles.css';
 
 function App() {
@@ -54,6 +56,8 @@ function App() {
         <Route path="platform/ingest" element={<Ingest />} />
         <Route path="platform/metrics" element={<Metrics />} />
         <Route path="planning/targets" element={<Targets />} />
+        <Route path="planning/breakdown" element={<Breakdown />} />
+        <Route path="todos" element={<Todos />} />
         <Route path="platform/config" element={<Config />} />
         <Route path="incentive/attribution" element={<Attribution />} />
         <Route path="strategy/portfolio" element={<Portfolio />} />

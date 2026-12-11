@@ -11,6 +11,7 @@ import { MdmModule } from './platform/mdm/mdm.module';
 import { ConfigModule } from './platform/config/config.module';
 import { IngestModule } from './platform/ingest/ingest.module';
 import { MetricsModule } from './platform/metrics/metrics.module';
+import { TodoModule } from './platform/todo/todo.module';
 import { SalesModule } from './l2/sales/sales.module';
 import { AdsModule } from './l2/ads/ads.module';
 import { PlanningModule } from './l3/planning/planning.module';
@@ -41,6 +42,7 @@ export class AppModule {
         ConfigModule,
         IngestModule,
         MetricsModule,
+        TodoModule,
         SalesModule,
         AdsModule,
         PlanningModule,

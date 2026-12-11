@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { TodoModule } from '../../platform/todo/todo.module';
+import { ReviewTodos } from './review.todos';
 import { MdmModule } from '../../platform/mdm/mdm.module';
 import { MetricsModule } from '../../platform/metrics/metrics.module';
 import { OrgModule } from '../../platform/org/org.module';
@@ -10,8 +12,8 @@ import { PackService } from './pack.service';
 import { ReviewService } from './review.service';
 
 @Module({
-  imports: [MetricsModule, MdmModule, OrgModule, AuditModule, StrategyModule, IncentiveModule],
+  imports: [TodoModule, MetricsModule, MdmModule, OrgModule, AuditModule, StrategyModule, IncentiveModule],
   controllers: [ReviewController],
-  providers: [ReviewService, PackService],
+  providers: [ReviewTodos, ReviewService, PackService],
 })
 export class ReviewModule {}

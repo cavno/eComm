@@ -71,8 +71,11 @@ export class PlanningService implements OnModuleInit {
       for (const r of rows) {
         await c.query(
           `INSERT INTO l3_planning.targets(batch_id, fp, period, scope, country, parent_asin, parent_name, owner_name, units, sales, gross, ad_spend, role, source, inventory_quota)
-           VALUES (NULL, $1, $2, $3, $4, $5, $6, $7, 0, $8, $9, $10, $11, $12, $13)`,
-          [`${r.source}|${scope}|${r.period}|${r.parentAsin}`, r.period, scope, r.country ?? '', r.parentAsin, r.parentName, r.owner ?? '', r.sales, r.gross, r.adSpend, r.role, r.source, r.inventoryQuota ?? null],
+           VALUES (NULL, $1, $2, $3, $4, $5, $6, $7, $14, $8, $9, $10, $11, $12, $13)`,
+          [
+            `${r.source}|${scope}|${r.period}|${r.parentAsin || r.parentName}`, r.period, scope, r.country ?? '', r.parentAsin, r.parentName, r.owner ?? '',
+            r.sales, r.gross, r.adSpend, r.role, r.source, r.inventoryQuota ?? null, r.units ?? 0,
+          ],
         );
       }
       return { scope, rows: rows.length };
@@ -82,6 +85,7 @@ export class PlanningService implements OnModuleInit {
 
 export interface PublishTargetRow {
   period: string;
+  units?: number;
   parentAsin: string;
   parentName: string;
   owner?: string;

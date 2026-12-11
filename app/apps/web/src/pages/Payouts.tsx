@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { pickPeriod } from '../lib/deeplink';
 import { api, getToken } from '../lib/api';
 import { useSession } from '../lib/session';
 
@@ -27,7 +28,7 @@ export function Payouts() {
     void api<string[]>('/api/metrics/periods').then((p) => {
       const asc = [...p].sort();
       setPeriods(asc);
-      if (asc.length) setPeriod(asc[0]);
+      if (asc.length) setPeriod(pickPeriod(asc, asc[0])!);
     });
   }, []);
   const load = () => void api<Payout[]>('/api/incentive/payouts').then(setList, (e) => setMsg((e as Error).message));
