@@ -67,17 +67,17 @@ export function Settlement() {
     <div>
       <h2>结算中心</h2>
       <p className="muted">
-        亚马逊结算交易明细（Date Range Transaction Report，按店铺导入）按“交易类型 + 描述 + 金额列”的规则归入 42 列销售明细的费用项，
+        亚马逊结算报告（Flat File V2）或交易报告（Date Range Transaction）按店铺导入后，按“交易类型 + 描述 + 金额列”的规则归入 42 列销售明细的费用项，
         换算成 {d?.currency ?? 'CNY'} 后与销售明细（结算口径）逐店铺、逐父 ASIN × 月对账。广告、仓储、优惠券等账户级费用在结算报告里不带 MSKU，只在店铺层对账。
         规则、汇率与容差在<Link to="/platform/config?type=settlement_settings">结算对账参数</Link>中维护（当前 {d?.source ?? '…'}
         {d?.tolerance ? `，容差 max(${d.tolerance.abs} 元, ${(d.tolerance.rel * 100).toFixed(1)}%)` : ''}）。
       </p>
       <div className="form-row">
         月份 <select value={cur} onChange={(e) => set('period', e.target.value)}>{(d?.periods ?? []).map((p) => <option key={p}>{p}</option>)}</select>
-        <Link to="/platform/ingest">导入结算交易明细（批次标签填店铺编码）</Link>
+        <Link to="/platform/ingest">导入结算报告（批次标签填店铺编码）</Link>
       </div>
       {msg && <p className="notice">{msg}</p>}
-      {d && !d.period && <p className="notice">还没有结算交易数据。请在导入中心选择“结算交易明细（亚马逊）”，批次标签填店铺编码。</p>}
+      {d && !d.period && <p className="notice">还没有结算交易数据。请在导入中心选择“结算报告 Flat File V2（亚马逊）”或“结算交易明细（亚马逊）”，批次标签填店铺编码。</p>}
       {(d?.warnings ?? []).map((w) => <p key={w} className="notice">{w}</p>)}
       {sm && (
         <div className="stats">

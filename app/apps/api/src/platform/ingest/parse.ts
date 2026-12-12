@@ -5,6 +5,9 @@ export type Cell = string | number | Date | null;
 /** CSV 文本 → 二维数组；支持 BOM、双引号转义、CRLF。 */
 export function parseCsvText(input: string): string[][] {
   const text = input.replace(/^﻿/, '');
+  // 亚马逊结算报告（Flat File V2）等是制表符分隔：首个非空行里制表符多于逗号时按制表符拆分
+  const first = text.split(/\r?\n/).find((l) => l.trim()) ?? '';
+  const sep = (first.match(/\t/g)?.length ?? 0) > (first.match(/,/g)?.length ?? 0) ? '\t' : ',';
   const rows: string[][] = [];
   let row: string[] = [];
   let field = '';
@@ -18,7 +21,7 @@ export function parseCsvText(input: string): string[][] {
       } else if (ch === '"') quoted = false;
       else field += ch;
     } else if (ch === '"') quoted = true;
-    else if (ch === ',') {
+    else if (ch === sep) {
       row.push(field);
       field = '';
     } else if (ch === '\n' || ch === '\r') {

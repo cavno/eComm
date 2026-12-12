@@ -159,6 +159,65 @@ describe('阶段 3 ①：结算中心（结算交易导入、费用项归类、�
     assert.equal(t.rows[0].total, -gap[0].transferred);
   });
 
+  it('结算报告 Flat File V2（制表符 .txt）：分项落到同一套列与规则，表头行记为存款，退款按商品行计件', async () => {
+    const H = ['settlement-id', 'settlement-start-date', 'settlement-end-date', 'deposit-date', 'total-amount', 'currency', 'transaction-type', 'order-id', 'merchant-order-id', 'adjustment-id', 'shipment-id', 'marketplace-name', 'shipment-fee-type', 'shipment-fee-amount', 'order-fee-type', 'order-fee-amount', 'fulfillment-id', 'posted-date', 'order-item-code', 'merchant-order-item-id', 'merchant-adjustment-item-id', 'sku', 'quantity-purchased', 'price-type', 'price-amount', 'item-related-fee-type', 'item-related-fee-amount', 'misc-fee-amount', 'other-fee-amount', 'other-fee-reason-description', 'promotion-id', 'promotion-type', 'promotion-amount', 'direct-payment-type', 'direct-payment-amount', 'other-amount'];
+    const row = (o: Record<string, string>) => H.map((h) => o[h] ?? '').join('\t');
+    const S = '9000000001';
+    const it = { 'settlement-id': S, 'transaction-type': 'Order', 'order-id': '111-9000000-0000001', 'marketplace-name': 'Amazon.com', 'fulfillment-id': 'AFN', 'posted-date': '2027-01-05T10:00:00+00:00', 'order-item-code': '70001', sku: 'T02-A-US' };
+    const rf = { ...it, 'transaction-type': 'Refund', 'adjustment-id': 'A1', 'merchant-adjustment-item-id': 'MA1', 'posted-date': '2027-01-09T10:00:00+00:00' };
+    const fee = (type: string, amt: string, day = '12') => row({ 'settlement-id': S, 'transaction-type': type, 'posted-date': `2027-01-${day}T08:00:00+00:00`, 'other-amount': amt });
+    const lines = [
+      row({ ...it, 'quantity-purchased': '2' }),
+      row({ ...it, 'price-type': 'Principal', 'price-amount': '40.00' }),
+      row({ ...it, 'price-type': 'Tax', 'price-amount': '2.80' }),
+      row({ ...it, 'item-related-fee-type': 'MarketplaceFacilitatorTax-Principal', 'item-related-fee-amount': '-2.80' }),
+      row({ ...it, 'item-related-fee-type': 'Commission', 'item-related-fee-amount': '-6.00' }),
+      row({ ...it, 'item-related-fee-type': 'FBAPerUnitFulfillmentFee', 'item-related-fee-amount': '-7.00' }),
+      row({ ...it, 'promotion-type': 'Principal', 'promotion-amount': '-2.00' }),
+      row({ ...rf, 'price-type': 'Principal', 'price-amount': '-20.00' }),
+      row({ ...rf, 'item-related-fee-type': 'RefundCommission', 'item-related-fee-amount': '0.60' }),
+      fee('Subscription Fee', '-39.99', '02'),
+      fee('Cost of Advertising', '-50.00'),
+      fee('Storage Fee', '-10.00'),
+      fee('Previous Reserve Amount Balance', '5.00', '01'),
+      fee('Current Reserve Amount', '-5.00', '20'),
+    ];
+    const net = 40 + 2.8 - 2.8 - 6 - 7 - 2 - 20 + 0.6 - 39.99 - 50 - 10;
+    const header = row({ 'settlement-id': S, 'settlement-start-date': '2027-01-01T00:00:00+00:00', 'settlement-end-date': '2027-01-15T00:00:00+00:00', 'deposit-date': '2027-01-17T00:00:00+00:00', 'total-amount': net.toFixed(2), currency: 'USD' });
+    const txt = [H.join('\t'), header, ...lines].join('\n');
+    const up = { importer: 'settlement_v2', fileName: 'settlement.txt', content: Buffer.from(txt).toString('base64'), label: '玩具店-US' };
+    const pv = (await request(server()).post('/api/ingest/preview').set(admin).send(up).expect(201)).body;
+    assert.deepEqual(pv.issues.unknown, []);
+    assert.deepEqual(pv.periods, ['2027-01']);
+    await request(server()).post('/api/ingest/batches').set(admin).send(up).expect(201);
+    const b = await get(fin, `/api/finance/settlement/breakdown?period=2027-01`);
+    const items = Object.fromEntries((b.items as { item: string; amountCny: number }[]).map((x) => [x.item, x.amountCny]));
+    const cny = (usd: number) => Math.round(usd * 7.1 * 100) / 100;
+    assert.equal(items['销售额'], cny(40));
+    assert.equal(items['平台费'], cny(-6 + 0.6));
+    assert.equal(items['FBA发货费'], cny(-7));
+    assert.equal(items['促销折扣'], cny(-2));
+    assert.equal(items['退款金额'], cny(-20));
+    assert.equal(items['平台其他费'], cny(-39.99));
+    assert.equal(items['广告费'], cny(-50));
+    assert.equal(items['月仓储'], cny(-10));
+    assert.equal(items['回款'], cny(-net));
+    assert.equal(items['未分类'], undefined);
+    const d = (await get(fin, '/api/finance/settlement/reconcile?period=2027-01')) as Rec;
+    const toy = d.shops.find((x) => x.shop === '玩具店-US')!;
+    assert.equal(toy.currency, 'USD');
+    assert.equal(toy.items.find((i) => i.item === '销量')!.settlement, 2, '数量只计一次');
+    assert.equal(toy.items.find((i) => i.item === '退款量')!.settlement, 1, '退款没有数量时按商品行计 1 件');
+    assert.equal(d.integrity.badRows, 0);
+    const st = (await get(fin, `/api/finance/settlement/settlements?shop=${encodeURIComponent('玩具店-US')}`)).rows as { settlementId: string; status: string; net: number; transferred: number }[];
+    const x = st.find((r) => r.settlementId === S)!;
+    assert.equal(x.status, 'paid', JSON.stringify(x));
+    assert.equal(x.transferred, Math.round(net * 100) / 100);
+    // 重复下载同一份报告：全部去重
+    const again = (await request(server()).post('/api/ingest/batches').set(admin).send(up).expect(201)).body;
+    assert.equal(again.inserted, 0);
+  });
+
   it('导入中心：按店铺导入新月份、重复下载去重、行合计不平被标出；未匹配 MSKU 进主数据质量检查；权限', async () => {
     const line = (when: string, id: string, typ: string, order: string, sku: string, qty: string, sales: string, fee: string, total: string) =>
       `"${when}","${id}","${typ}","${order}","${sku}","x","${qty}","amazon.com","Standard Orders","Amazon","","","","MarketplaceFacilitator","${sales}",${z(9)},"0","${fee}","0","0","0","${total}"`;
@@ -178,7 +237,7 @@ describe('阶段 3 ①：结算中心（结算交易导入、费用项归类、�
     const d = (await get(fin, '/api/finance/settlement/reconcile?period=2026-12')) as Rec;
     assert.equal(d.period, '2026-12');
     assert.equal(d.integrity.badRows, 1, '880.00 ≠ 1039.98 − 156.00');
-    assert.deepEqual(await get(fin, '/api/finance/settlement/periods'), ['2026-12', '2026-11']);
+    assert.deepEqual(await get(fin, '/api/finance/settlement/periods'), ['2027-01', '2026-12', '2026-11']);
 
     const q = (await get(admin, '/api/mdm/governance/quality')).checks as { code: string; issues: { key: string }[] }[];
     assert.deepEqual(q.find((c) => c.code === 'settlement_unmatched_msku')?.issues.map((i) => i.key), ['灯具店-US|L09-X-US']);
