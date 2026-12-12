@@ -4,7 +4,7 @@ import { ConfigRegistry } from '../../platform/config/config.registry';
 import { DbService } from '../../platform/db/db.service';
 import { IngestRegistry } from '../../platform/ingest/ingest.registry';
 import { SalesService } from '../sales/sales.service';
-import { settlementImporter } from './settlement.importer';
+import { settlementImporter, settlementV2Importer } from './settlement.importer';
 import {
   compileRules,
   DEFAULT_SETTLEMENT_SETTINGS,
@@ -64,6 +64,7 @@ export class SettlementService implements OnModuleInit {
 
   onModuleInit() {
     this.ingest.register(settlementImporter);
+    this.ingest.register(settlementV2Importer);
     this.configTypes.register({
       code: SETTLEMENT_SETTINGS,
       name: '结算对账参数',
@@ -94,14 +95,22 @@ export class SettlementService implements OnModuleInit {
     return p ?? ps[0] ?? null;
   }
 
-  /** 店铺币种：配置指定 > 交易最多的商城 > 默认币种。 */
+  /** 店铺币种：配置指定 > 报告自带的币种 > 交易最多的商城 > 默认币种。 */
   private async shopCurrencies(s: SettlementSettings, period: string | null) {
-    const rows = await this.db.query<{ shop: string; marketplace: string; n: number }>(
-      `SELECT shop, lower(marketplace) AS marketplace, count(*)::int AS n FROM l2_finance.settlement_txns
-        WHERE active AND marketplace <> '' ${period ? 'AND period = $1' : ''} GROUP BY 1, 2 ORDER BY 1, 3 DESC`,
-      period ? [period] : [],
-    );
+    const [rows, own] = await Promise.all([
+      this.db.query<{ shop: string; marketplace: string; n: number }>(
+        `SELECT shop, lower(marketplace) AS marketplace, count(*)::int AS n FROM l2_finance.settlement_txns
+          WHERE active AND marketplace <> '' ${period ? 'AND period = $1' : ''} GROUP BY 1, 2 ORDER BY 1, 3 DESC`,
+        period ? [period] : [],
+      ),
+      this.db.query<{ shop: string; currency: string; n: number }>(
+        `SELECT shop, currency, count(*)::int AS n FROM l2_finance.settlement_txns
+          WHERE active AND currency <> '' ${period ? 'AND period = $1' : ''} GROUP BY 1, 2 ORDER BY 1, 3 DESC`,
+        period ? [period] : [],
+      ),
+    ]);
     const out = new Map<string, string>();
+    for (const r of own) if (!out.has(r.shop)) out.set(r.shop, r.currency);
     for (const r of rows) if (!out.has(r.shop) && s.marketplace_currency[r.marketplace]) out.set(r.shop, s.marketplace_currency[r.marketplace]);
     return (shop: string) => s.shop_currency[shop] ?? out.get(shop) ?? s.default_currency;
   }

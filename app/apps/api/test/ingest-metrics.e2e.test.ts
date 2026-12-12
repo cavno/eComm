@@ -80,6 +80,7 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
       'sales_detail_shipping',
       'search_terms',
       'settlement_txn',
+      'settlement_v2',
     ]);
     assert.deepEqual(body.modes.map((m: { code: string }) => m.code), ['merge', 'replace', 'isolate']);
   });

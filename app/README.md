@@ -31,7 +31,7 @@ app/
 │   └── src/l2/marketing       L2 站外营销与品牌（D13）：导入器 mkt_attribution（Amazon Attribution 标签 / 优惠码归因）/ mkt_edm_sends（邮件发送）/ mkt_members（会员与私域，月汇总）；营销活动（计划 → 按数据范围审批 → 结案复盘），归因按标识 × 活动期 + 14 天归到活动；按人指标经 l3/performance/marketing.kpi.ts 登记为考核专项指标「营销」
 │   └── src/l3/planning        L3 经营计划：年度目标导入器（批次标签 = 规划版本）；目标分解（公司 → 事业部 → 负责人 → 父 ASIN × 月，负责人份额取自业绩归属规则、按日拆分交接；事业部目标自上而下分解为新版本；负责人确认 / 异议 / 答复）
 │   └── src/l3/strategy        L3 战略与组合：战略意图（strategy_intent）与资源额度（resource_quota，合计受资金总上限约束）为配置类型；组合角色按月生效；月度组合评审分级批准（总监 / 总经理），批准后联动额度草案、下期目标草案（发布为目标版本，行上记录角色）、激励适用范围（方案 apply_roles）；战略地图（平衡计分卡四层面 18 个 KPI 自动取数、因果链，目标取战略意图的 scorecard）
-│   └── src/l2/finance         L2 财务 · 结算中心（D11，阶段 3 ①只读切片）：导入器 settlement_txn（亚马逊 Date Range Transaction Report，批次标签 = 店铺编码）；配置 settlement_settings（汇率、容差、类型 + 描述 + 列 → 42 列费用项规则）；在数据库内按 (店铺, MSKU, 类型, 描述) 聚合后归类，与销售明细逐店铺 / 父 ASIN × 月对账；结算批次与回款；未匹配 MSKU 经 MdmQualityRegistry 登记
+│   └── src/l2/finance         L2 财务 · 结算中心（D11，阶段 3 ①只读切片）：导入器 settlement_txn（Date Range Transaction Report）与 settlement_v2（结算报告 Flat File V2），批次标签 = 店铺编码；配置 settlement_settings（汇率、容差、类型 + 描述 + 列 → 42 列费用项规则）；在数据库内按 (店铺, MSKU, 类型, 描述) 聚合后归类，与销售明细逐店铺 / 父 ASIN × 月对账；结算批次与回款；未匹配 MSKU 经 MdmQualityRegistry 登记
 │   └── src/l3/analysis        L3 自助分析：基于指标中心口径的透视（行 ≤ 3、列 1 个维度，负责人 / 归属角色按业绩归属份额拆分），下钻到销售明细，保存 / 共享视图（l3_analysis.views），导出 XLSX
 │   └── src/l3/attribution     L3 业绩归属引擎：规则来自配置治理（attribution_rule），结果逐行落库并记录口径，与 11 号逐行一致；口径差异对账（结算 vs 发货，按人 / 父 ASIN，按原因分解，持续同向告警）
 │   └── src/l3/performance     L3 绩效：考核方案（appraisal_scheme，成对指标校验）、考核单流程（取数冻结 → 自评 → 评分 → 校准 → 发布 → 确认 / 申诉 → 归档）；归档等级优先于导入的考核结果
@@ -145,7 +145,9 @@ pnpm test                       # 后端端到端测试（每次重建测试库�
 
 ### 结算中心（阶段 3 ①，只读切片）
 
-- **导入** `/platform/ingest` 选“结算交易明细（亚马逊）”：Seller Central → 付款 → 报告库 → 交易（Date Range Transaction Report）的 CSV，原样上传（表头前的说明行自动跳过，千分位、12 小时制 PST 时间、中文表头均可识别）。**批次标签填店铺编码**，作为隔离范围；同一区间重复下载按指纹去重。
+- **两种报告格式都能导入**，落同一张表、用同一套规则：
+  - **结算报告 Flat File V2**（导入器“结算报告 Flat File V2（亚马逊）”，制表符 .txt / .csv / .xlsx，SP-API `GET_V2_SETTLEMENT_REPORT_DATA_FLAT_FILE_V2` 同格式）：每个金额分项一行，按分项类型落到交易报告的金额列（Principal → 商品销售额、Commission → 销售佣金、FBA* → FBA 费、MarketplaceFacilitatorTax → 代扣税…）；结算表头行（存款日、存款金额、币种）记为回款。同一商品行的数量只计一次，退款没有数量时按商品行计 1 件。
+  - **交易报告 Date Range Transaction**：Seller Central → 付款 → 报告库 → 交易 的 CSV，原样上传（表头前的说明行自动跳过，千分位、12 小时制 PST 时间、中文表头均可识别）。**批次标签填店铺编码**，作为隔离范围；同一区间重复下载按指纹去重。
 - **对账** `/finance/settlement`：每笔交易的数量与 15 个金额列按“交易类型 + 描述 + 列”的规则归入 42 列费用项（转账为回款，代收代缴税忽略），按店铺币种换算后与销售明细（结算口径）比较。店铺层比较全部费用项；广告、仓储、优惠券等账户级费用在结算报告里不带 MSKU，只在店铺层对账；父 ASIN 层只比较 SKU 级费用项。超出容差 max(abs, rel) 的项标出。
 - **待处理**：解析不到父 ASIN 的 MSKU（同时进主数据质量检查）、没有命中规则的交易（补一条规则发布新版本即时生效，无需重导）、total 与各金额列之和不平的行。
 - **结算批次与回款**：每个店铺 × 结算编号的净额与已转账金额，状态为已回款 / 回款差额（预留金、负余额扣款）/ 未回款，点编号下钻逐笔交易。
