@@ -20,6 +20,7 @@ import { searchTermImporter } from '../l2/keywords/keywords.importer';
 import { attributionImporter, edmSendsImporter, memberMonthlyImporter } from '../l2/marketing/marketing.importer';
 import { DEFAULT_RULE_PACK, KEYWORD_RULE_PACK, RulePack } from '../l2/keywords/keywords.logic';
 import { settlementImporter } from '../l2/finance/settlement.importer';
+import { shipmentsImporter } from '../l2/finance/shipments.importer';
 import { DEFAULT_SETTLEMENT_SETTINGS, SETTLEMENT_SETTINGS } from '../l2/finance/settlement.logic';
 import { DEFAULT_LIFECYCLE_RULES, G0_ITEMS, LaunchParams, LIFECYCLE_RULES } from '../l2/lifecycle/lifecycle.logic';
 
@@ -590,6 +591,11 @@ export const DEMO_SETTLEMENT_FILES: [string, string][] = [
   ['settlement_toys_2026-11.csv', '玩具店-US'],
   ['settlement_lights_2026-11.csv', '灯具店-US'],
 ];
+/** 逐单计提台账：FBA 发货报告（gen_stage3b.py 由结算交易反推，虚构，个人信息列为空）。 */
+export const DEMO_SHIPMENT_FILES: [string, string][] = [
+  ['shipments_toys_2026-11.txt', '玩具店-US'],
+  ['shipments_lights_2026-11.txt', '灯具店-US'],
+];
 export async function importStage3aDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
   const c = await pool.connect();
   try {
@@ -602,7 +608,15 @@ export async function importStage3aDemo(pool: Pool, dir: string, log: (m: string
   } finally {
     c.release();
   }
-  await runJobs(pool, dir, DEMO_SETTLEMENT_FILES.map(([f, shop]) => [settlementImporter, f, shop] as [Importer, string, string]), log);
+  await runJobs(
+    pool,
+    dir,
+    [
+      ...DEMO_SETTLEMENT_FILES.map(([f, shop]) => [settlementImporter, f, shop] as [Importer, string, string]),
+      ...DEMO_SHIPMENT_FILES.map(([f, shop]) => [shipmentsImporter, f, shop] as [Importer, string, string]),
+    ],
+    log,
+  );
 }
 
 interface DemoTicket {

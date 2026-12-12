@@ -20,6 +20,18 @@ interface StlRow {
   net: number; transferred: number; gap: number; netCny: number; transferredCny: number; gapCny: number; transferAt: string | null; status: 'open' | 'paid' | 'gap';
 }
 interface Stl { rows: StlRow[]; summary: { open: number; openCny: number; gaps: number; gapCny: number; transferredCny: number } }
+interface Roll { month: string; partial: boolean; begin: number; added: number; reversed: number; end: number; estimated: number }
+interface Step { code: string; name: string; sign: number; lines: number; qty: number; amount: number }
+interface Accrual {
+  period: string | null; months: string[]; currency: string; settings: { overdue_days: number; lookback_days: number; default_net_rate: number };
+  cutoffs: { shop: string; cutoff: string | null; firstShip: string; lastShip: string }[]; statusNames: Record<string, string>;
+  roll: Roll[]; bridge: { shipped: Omit<Step, 'code' | 'name' | 'sign'>; steps: Step[]; settled: Omit<Step, 'code' | 'name' | 'sign'>; check: number; partial: boolean } | null;
+  byStatus: { code: string; name: string; lines: number; qty: number; amount: number }[];
+}
+interface LedgerLine {
+  shop: string; orderId: string; msku: string; shipDate: string | null; postDate: string | null; shipQty: number; postQty: number; value: number | null; estimated: boolean;
+  refund: number | null; status: string; statusName: string; daysOpen: number | null; sids: string | null;
+}
 interface Txn { id: number; shop: string; postedAt: string; settlementId: string; txnType: string; orderId: string; msku: string; description: string; quantity: number; productSales: number; sellingFees: number; fbaFees: number; other: number; total: number }
 
 const money = (v: number | null | undefined) => (v == null ? '—' : v.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
@@ -36,6 +48,10 @@ export function Settlement() {
   const [s, setS] = useState<Stl | null>(null);
   const [txns, setTxns] = useState<{ title: string; total: number; rows: Txn[] } | null>(null);
   const [onlyDiff, setOnlyDiff] = useState(true);
+  const [ac, setAc] = useState<Accrual | null>(null);
+  const [ledger, setLedger] = useState<{ total: number; rows: LedgerLine[] } | null>(null);
+  const lstatus = qs.get('status') || 'overdue';
+  const lshop = qs.get('shop') || '';
   const [msg, setMsg] = useState('');
   const period = qs.get('period') || '';
   const set = (k: string, v: string) => {
@@ -50,7 +66,16 @@ export function Settlement() {
     api<Reconcile>(`/api/finance/settlement/reconcile${period ? `?period=${period}` : ''}`).then(setD, (e) => setMsg((e as Error).message));
     if (tab === 'breakdown') api<Breakdown>(`/api/finance/settlement/breakdown${period ? `?period=${period}` : ''}`).then(setB, (e) => setMsg((e as Error).message));
     if (tab === 'payouts') api<Stl>('/api/finance/settlement/settlements').then(setS, (e) => setMsg((e as Error).message));
+    if (tab === 'ledger') api<Accrual>(`/api/finance/settlement/accrual${period ? `?period=${period}` : ''}`).then(setAc, (e) => setMsg((e as Error).message));
   }, [period, tab]);
+  useEffect(() => {
+    if (tab !== 'ledger' || !ac?.period) return;
+    const p = new URLSearchParams({ status: lstatus, limit: '200' });
+    if (['same', 'later', 'transit', 'overdue'].includes(lstatus)) p.set('shipMonth', ac.period);
+    else p.set('postMonth', ac.period);
+    if (lshop) p.set('shop', lshop);
+    api<{ total: number; rows: LedgerLine[] }>(`/api/finance/settlement/ledger?${p}`).then(setLedger, (e) => setMsg((e as Error).message));
+  }, [tab, ac?.period, lstatus, lshop]);
   const drill = (title: string, q: Record<string, string>) => {
     const p = new URLSearchParams({ ...q, limit: '200' });
     api<{ total: number; rows: Txn[] }>(`/api/finance/settlement/txns?${p}`).then((r) => setTxns({ title, ...r }), (e) => setMsg((e as Error).message));
@@ -61,6 +86,7 @@ export function Settlement() {
     ['reconcile', `对账${sm ? `（差异 ${sm.shopDiffs + sm.parentDiffs}）` : ''}`],
     ['breakdown', '费用构成'],
     ['payouts', '结算批次与回款'],
+    ['ledger', '逐单计提台账'],
     ['issues', `待处理${sm ? `（${sm.unmatched + sm.unclassified + (d?.integrity.badRows ? 1 : 0)}）` : ''}`],
   ];
   return (
@@ -187,6 +213,70 @@ export function Settlement() {
               </tbody>
             </table>
           </div>
+        </>
+      )}
+
+      {tab === 'ledger' && ac && !ac.period && <p className="notice">还没有发货数据。请在导入中心选择“FBA 发货报告（亚马逊）”，批次标签填店铺编码。</p>}
+      {tab === 'ledger' && ac?.period && ac.bridge && (
+        <>
+          <p className="small muted">
+            FBA 发货报告与结算交易按 店铺 × 订单号 × MSKU 对上，金额为订单行的结算合计（订单净额）。未结算订单按近 {ac.settings.lookback_days} 天同 MSKU 已结算订单的单件净额估计，
+            发货超过 {ac.settings.overdue_days} 天仍未结算算超期。结算数据截至：{ac.cutoffs.map((c) => `${c.shop} ${c.cutoff ?? '—'}（发货数据 ${c.firstShip} ~ ${c.lastShip}）`).join('；')}。
+          </p>
+          <div className="stats">
+            <div className="stat">期末计提余额<b>{money(ac.roll.find((r) => r.month === ac.period)?.end)}</b><span className="small">已发货、月末尚未结算的订单</span></div>
+            <div className="stat">其中按估计<b>{money(ac.roll.find((r) => r.month === ac.period)?.estimated)}</b><span className="small">在途 + 超期（尚无结算金额）</span></div>
+            <div className={`stat ${ac.byStatus.find((x) => x.code === 'overdue')?.lines ? 'warn' : ''}`}>超期未结算<b>{ac.byStatus.find((x) => x.code === 'overdue')?.lines ?? 0}</b><span className="small">个订单行，需追查（丢件、漏结算、扣留）</span></div>
+          </div>
+          <h3>{ac.period} 发货口径 → 结算口径（订单净额，{ac.currency}）</h3>
+          {ac.bridge.partial && <p className="notice">本月发货数据从月中开始，发货口径不完整。</p>}
+          <table className="compact">
+            <tbody>
+              <tr><td><b>本月发货的订单</b></td><td className="num">{ac.bridge.shipped.lines.toLocaleString('zh-CN')} 行</td><td className="num"><b>{money(ac.bridge.shipped.amount)}</b></td></tr>
+              {ac.bridge.steps.map((x) => (
+                <tr key={x.code} className={x.code === 'overdue' && x.lines ? 'warn' : ''}>
+                  <td>{x.sign > 0 ? '＋' : '－'} {x.name}</td><td className="num">{x.lines.toLocaleString('zh-CN')} 行</td><td className="num">{money(x.amount)}</td>
+                </tr>
+              ))}
+              <tr><td><b>＝ 本月结算的订单</b></td><td className="num">{ac.bridge.settled.lines.toLocaleString('zh-CN')} 行</td><td className="num"><b>{money(ac.bridge.settled.amount)}</b></td></tr>
+            </tbody>
+          </table>
+          {Math.abs(ac.bridge.check) > 0.05 && <p className="warn small">桥接不平：{money(ac.bridge.check)}</p>}
+          <h3>月度计提（发货月确认，结算月转回）</h3>
+          <table className="compact">
+            <thead><tr><th>月份</th><th className="num">期初</th><th className="num">＋ 本月新增</th><th className="num">－ 本月转回</th><th className="num">＝ 期末</th><th className="num">其中按估计</th></tr></thead>
+            <tbody>
+              {ac.roll.map((r) => (
+                <tr key={r.month}><td>{r.month}{r.partial ? <span className="muted small">（发货数据不完整）</span> : ''}</td><td className="num">{money(r.begin)}</td><td className="num">{money(r.added)}</td><td className="num">{money(r.reversed)}</td><td className="num"><b>{money(r.end)}</b></td><td className="num">{money(r.estimated)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <h3>台账明细</h3>
+          <div className="tabs">
+            {ac.byStatus.map((x) => (
+              <button key={x.code} className={lstatus === x.code ? 'on' : ''} onClick={() => set('status', x.code)}>{x.name}（{x.lines.toLocaleString('zh-CN')}）</button>
+            ))}
+          </div>
+          {ledger && (
+            <div className="table-wrap">
+              <p className="small muted">共 {ledger.total.toLocaleString('zh-CN')} 行{ledger.total > ledger.rows.length ? `，显示前 ${ledger.rows.length} 行` : ''}{lshop ? ` · 店铺 ${lshop}` : ''}</p>
+              <table className="compact">
+                <thead><tr><th>店铺</th><th>订单号</th><th>MSKU</th><th>发货日</th><th>结算日</th><th className="num">发货数量</th><th className="num">结算数量</th><th className="num">订单净额（原币）</th><th className="num">退款</th><th>状态</th><th className="num">未结算天数</th></tr></thead>
+                <tbody>
+                  {ledger.rows.map((r) => (
+                    <tr key={`${r.shop}|${r.orderId}|${r.msku}`} className={r.status === 'overdue' ? 'warn' : ''}>
+                      <td>{r.shop}</td>
+                      <td className="small"><a href="#" onClick={(e) => { e.preventDefault(); drill(`订单 ${r.orderId}`, { orderId: r.orderId }); }}>{r.orderId}</a></td>
+                      <td>{r.msku}</td><td className="small">{r.shipDate ?? '—'}</td><td className="small">{r.postDate ?? '—'}</td>
+                      <td className="num">{r.shipQty || '—'}</td><td className="num">{r.postQty || '—'}</td>
+                      <td className="num">{money(r.value)}{r.estimated ? <span className="muted small">（估）</span> : ''}</td>
+                      <td className="num">{r.refund ? money(r.refund) : ''}</td><td>{r.statusName}</td><td className="num">{r.daysOpen ?? ''}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </>
       )}
 

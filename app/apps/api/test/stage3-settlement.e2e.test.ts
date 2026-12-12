@@ -10,6 +10,7 @@ import { loadConfig } from '../src/config';
 import { importDemoFacts, importStage3aDemo, seedDemo } from '../src/seed/demo-seed';
 import { parseTxnTime, settlementImporter } from '../src/l2/finance/settlement.importer';
 import { compileRules, DEFAULT_SETTLEMENT_SETTINGS, validateSettlementSettings } from '../src/l2/finance/settlement.logic';
+import { shipmentsImporter } from '../src/l2/finance/shipments.importer';
 import { resetDb } from './helpers';
 
 const DB_URL = process.env.TEST_DATABASE_URL ?? 'postgres://ecomm:ecomm@localhost:5432/ecomm_test';
@@ -157,6 +158,54 @@ describe('阶段 3 ①：结算中心（结算交易导入、费用项归类、�
     const t = await get(fin, `/api/finance/settlement/txns?settlementId=${gap[0].settlementId}&type=transfer`);
     assert.equal(t.total, 1);
     assert.equal(t.rows[0].total, -gap[0].transferred);
+  });
+
+  it('逐单计提台账：发货 ↔ 结算按订单对上；在途 / 超期 / 无发货记录 / 前期发货本月结算；计提滚动与桥接平衡', async () => {
+    const a = await get(fin, '/api/finance/settlement/accrual?period=2026-11');
+    assert.equal(a.period, '2026-11');
+    assert.deepEqual(a.months, ['2026-11', '2026-10']);
+    const step = (code: string) => (a.bridge.steps as { code: string; lines: number; amount: number }[]).find((x) => x.code === code)!;
+    assert.equal(step('transit').lines, 48);
+    assert.equal(step('overdue').lines, 4);
+    assert.equal(step('no_ship').lines, 4);
+    assert.ok(step('reversed').lines > 0);
+    assert.equal(a.bridge.check, 0, '发货口径 ± 各项 = 结算口径');
+    const [oct, nov] = a.roll as { month: string; partial: boolean; begin: number; added: number; reversed: number; end: number; estimated: number }[];
+    assert.equal(oct.partial, true, '发货数据从 10 月下旬开始');
+    assert.equal(nov.begin, oct.end);
+    assert.equal(nov.reversed, step('reversed').amount);
+    assert.ok(Math.abs(nov.begin + nov.added - nov.reversed - nov.end) < 0.02);
+    assert.ok(Math.abs(nov.estimated - (step('transit').amount + step('overdue').amount)) < 0.02);
+    const od = await get(fin, '/api/finance/settlement/ledger?status=overdue');
+    assert.equal(od.total, 4);
+    for (const r of od.rows) {
+      assert.equal(r.shop, '灯具店-US');
+      assert.equal(r.estimated, true);
+      assert.ok(r.daysOpen > 14 && r.value > 0, JSON.stringify(r));
+    }
+    const ns = await get(fin, '/api/finance/settlement/ledger?status=no_ship');
+    assert.deepEqual([...new Set(ns.rows.map((r: { msku: string }) => r.msku))], ['L09-X-US']);
+    // 待办：财务看到“超期未结算”，运营看不到
+    const kinds = async (h: H) => ((await get(h, '/api/todos')).items as { kind: string }[]).map((x) => x.kind);
+    assert.ok((await kinds(fin)).includes('settlement_overdue'));
+    assert.ok(!(await kinds(zhang)).includes('settlement_overdue'));
+    await request(server()).get('/api/finance/settlement/ledger?status=bogus').set(fin).expect(400);
+  });
+
+  it('FBA 发货报告导入器：买家 / 收件人个人信息不入库；计提参数校验', () => {
+    const aoa = [
+      ['amazon-order-id', 'shipment-item-id', 'shipment-date', 'buyer-email', 'buyer-name', 'recipient-name', 'ship-address-1', 'ship-phone-number', 'sku', 'quantity-shipped', 'item-price', 'currency'],
+      ['111-0000000-0000009', 'DX1', '2026-11-03T10:00:00-08:00', 'someone@example.com', 'Someone', 'Someone', '1 Main St', '555-0100', 'T01-A-US', '2', '39.20', 'usd'],
+    ];
+    const p = shipmentsImporter.parse(aoa, { label: '玩具店-US' });
+    assert.equal(p.fatal, undefined);
+    assert.deepEqual(p.issues.unknown, []);
+    assert.equal(p.rows.length, 1);
+    const flat = JSON.stringify(p.rows[0].values);
+    for (const pii of ['someone@example.com', 'Someone', '1 Main St', '555-0100']) assert.ok(!flat.includes(pii), pii);
+    assert.deepEqual(p.periods, ['2026-11']);
+    assert.equal(p.rows[0].values[shipmentsImporter.columns.indexOf('currency')], 'USD');
+    assert.equal(validateSettlementSettings({ ...DEFAULT_SETTLEMENT_SETTINGS, accrual: { overdue_days: 0, lookback_days: 3, default_net_rate: 2 } }).length, 3);
   });
 
   it('结算报告 Flat File V2（制表符 .txt）：分项落到同一套列与规则，表头行记为存款，退款按商品行计件', async () => {

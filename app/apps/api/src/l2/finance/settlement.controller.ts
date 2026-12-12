@@ -1,10 +1,27 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { RequirePermission } from '../../platform/identity/permissions';
+import { AccrualService } from './accrual.service';
 import { SettlementService } from './settlement.service';
 
 @Controller('api/finance/settlement')
 export class SettlementController {
-  constructor(private readonly svc: SettlementService) {}
+  constructor(
+    private readonly svc: SettlementService,
+    private readonly accrual: AccrualService,
+  ) {}
+
+  /** 逐单计提台账：月度计提滚动、发货口径 → 结算口径桥接、状态分布。 */
+  @Get('accrual')
+  @RequirePermission('l2.finance.settlement.view')
+  accrualSummary(@Query('period') period?: string) {
+    return this.accrual.summary(period || undefined);
+  }
+
+  @Get('ledger')
+  @RequirePermission('l2.finance.settlement.view')
+  ledger(@Query() q: { status?: string; shop?: string; shipMonth?: string; postMonth?: string; msku?: string; orderId?: string; limit?: string; offset?: string }) {
+    return this.accrual.lines(q);
+  }
 
   @Get('periods')
   @RequirePermission('l2.finance.settlement.view')
