@@ -43,7 +43,16 @@ export interface SettlementSettings {
   /** 参与对账的 42 列费用项 */
   items: string[];
   rules: SettlementRule[];
+  /** 逐单计提台账：发货后超过 overdue_days 天仍未结算算“超期”；未结算订单按近 lookback_days 天同 MSKU 已结算订单的单件净额估计，没有时按发货金额 × default_net_rate */
+  accrual?: AccrualSettings;
 }
+
+export interface AccrualSettings {
+  overdue_days: number;
+  lookback_days: number;
+  default_net_rate: number;
+}
+export const DEFAULT_ACCRUAL: AccrualSettings = { overdue_days: 14, lookback_days: 60, default_net_rate: 0.6 };
 
 const TAX_COLUMNS = ['product_sales_tax', 'shipping_credits_tax', 'giftwrap_credits_tax', 'regulatory_fee_tax', 'promo_rebates_tax', 'withheld_tax'];
 
@@ -62,6 +71,7 @@ export const DEFAULT_SETTLEMENT_SETTINGS: SettlementSettings = {
   tolerance: { abs: 20, rel: 0.003 },
   ignore_columns: TAX_COLUMNS,
   items: ['销量', '销售额', '买家运费', '促销折扣', '退款金额', '退款量', '其它收入', 'FBA库存赔偿', '平台费', 'FBA发货费', '其他订单费用', '月仓储', '长期仓储', 'FBA销毁费', 'FBA移除费', '其他仓储费', '广告费', '推广费', '调整费', '平台其他费', '入库配置费'],
+  accrual: DEFAULT_ACCRUAL,
   rules: [
     { type: '^transfer$', item: PAYOUT_ITEM },
     { type: '^order$', column: 'quantity', item: '销量' },
@@ -138,6 +148,12 @@ export function validateSettlementSettings(raw: unknown): string[] {
   if (!t || !isNum(t.abs) || t.abs < 0 || !isNum(t.rel) || t.rel < 0 || t.rel > 0.05) e.push('tolerance 应为 { abs ≥ 0, rel ∈ [0, 0.05] }');
   if (!Array.isArray(p.ignore_columns) || p.ignore_columns.some((c) => !TXN_COLUMNS.includes(c))) e.push(`ignore_columns 只能是这些列：${TXN_COLUMNS.join('、')}`);
   if (!Array.isArray(p.items) || !p.items.length || p.items.some((x) => !SALES_ITEMS.includes(x))) e.push('items 应为 42 列销售明细里的数值列名');
+  if (p.accrual != null) {
+    const a = p.accrual;
+    if (!Number.isInteger(a.overdue_days) || a.overdue_days < 1 || a.overdue_days > 90) e.push('accrual.overdue_days 应为 1–90 的整数');
+    if (!Number.isInteger(a.lookback_days) || a.lookback_days < 7 || a.lookback_days > 365) e.push('accrual.lookback_days 应为 7–365 的整数');
+    if (!isNum(a.default_net_rate) || a.default_net_rate <= 0 || a.default_net_rate > 1) e.push('accrual.default_net_rate 应在 (0, 1]');
+  }
   if (!Array.isArray(p.rules) || !p.rules.length) e.push('rules 至少要有一条');
   else
     p.rules.forEach((r, i) => {

@@ -96,7 +96,7 @@ export class SettlementService implements OnModuleInit {
   }
 
   /** 店铺币种：配置指定 > 报告自带的币种 > 交易最多的商城 > 默认币种。 */
-  private async shopCurrencies(s: SettlementSettings, period: string | null) {
+  async shopCurrencies(s: SettlementSettings, period: string | null) {
     const [rows, own] = await Promise.all([
       this.db.query<{ shop: string; marketplace: string; n: number }>(
         `SELECT shop, lower(marketplace) AS marketplace, count(*)::int AS n FROM l2_finance.settlement_txns

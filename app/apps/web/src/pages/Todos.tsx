@@ -9,7 +9,7 @@ interface KindStat { kind: string; name: string; module: string; slaDays: number
 interface Stats { kinds: KindStat[]; byAssignee: { assignee: string; open: number; avgAgeDays: number | null; maxAgeDays: number | null; overdue: number }[] }
 
 const MODULE: Record<string, string> = {
-  'platform.config': '配置治理', 'platform.mdm': '产品主数据', 'platform.org': '组织与岗位', 'platform.ticket': '任务与工单', 'l2.compliance': '合规与认证', 'l2.ads': '广告', 'l2.lifecycle': '运营生命周期', 'l2.forecast': '计划与预测', 'l2.keywords': '流量与关键词', 'l2.marketing': '站外营销', 'platform.rules': '规则引擎', 'l3.planning': '经营计划', 'l3.strategy': '战略与组合', 'l3.incentive': '提成激励', 'l3.performance': '绩效考核', 'l3.review': '经营复盘',
+  'platform.config': '配置治理', 'platform.mdm': '产品主数据', 'platform.org': '组织与岗位', 'platform.ticket': '任务与工单', 'l2.compliance': '合规与认证', 'l2.ads': '广告', 'l2.lifecycle': '运营生命周期', 'l2.forecast': '计划与预测', 'l2.keywords': '流量与关键词', 'l2.marketing': '站外营销', 'l2.finance': '财务', 'platform.rules': '规则引擎', 'l3.planning': '经营计划', 'l3.strategy': '战略与组合', 'l3.incentive': '提成激励', 'l3.performance': '绩效考核', 'l3.review': '经营复盘',
 };
 const fmtDay = (s: string | null) => (s ? new Date(s).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—');
 const days = (x: number | null) => (x == null ? '—' : `${x} 天`);

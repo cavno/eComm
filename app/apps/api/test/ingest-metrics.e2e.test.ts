@@ -67,6 +67,7 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
       'ads_daily',
       'annual_target',
       'demand_monthly',
+      'fba_shipments',
       'incentive_events',
       'incentive_metrics',
       'inventory_snapshot',
