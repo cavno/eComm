@@ -11,6 +11,8 @@ export interface SupplierScoring {
   grades: { grade: string; min: number }[];
   /** 统计期内应到采购明细少于 min_lines 的供应商不评级 */
   min_lines: number;
+  /** 补货建议确认后多少天内下的采购单算“采纳”（缺省 30） */
+  adoption_window_days?: number;
 }
 
 export const DEFAULT_SUPPLIER_SCORING: SupplierScoring = {
@@ -24,6 +26,7 @@ export const DEFAULT_SUPPLIER_SCORING: SupplierScoring = {
     { grade: 'C', min: 0.6 },
   ],
   min_lines: 3,
+  adoption_window_days: 30,
 };
 
 const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
@@ -40,5 +43,6 @@ export function validateSupplierScoring(raw: unknown): string[] {
   if (!Array.isArray(p.grades) || !p.grades.length || p.grades.some((g) => !g || typeof g.grade !== 'string' || !isNum(g.min) || g.min < 0 || g.min > 1)) e.push('grades 应为 { grade, min ∈ [0, 1] } 列表');
   else if (p.grades.some((g, i) => i > 0 && g.min >= p.grades![i - 1].min)) e.push('grades 应按 min 从高到低排列');
   if (!Number.isInteger(p.min_lines) || p.min_lines! < 1) e.push('min_lines 应为正整数');
+  if (p.adoption_window_days != null && (!Number.isInteger(p.adoption_window_days) || p.adoption_window_days < 1 || p.adoption_window_days > 120)) e.push('adoption_window_days 应为 1–120 的整数');
   return e;
 }

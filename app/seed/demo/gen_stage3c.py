@@ -16,6 +16,7 @@
   ④ 义乌市彩虹文具 10 月起议价降 2%，准时，评分最高
   ⑤ 智能氛围灯 FBA 库龄 180 天以上占比高、预计冗余多；深圳仓有 SKU 低于安全库存
   ⑥ 一张作废的采购单（不参与绩效）
+  ⑦ 智能氛围灯 11 月采购单部分到货，在库 + 在途 + 未到货采购接近资源额度（≥ 90%）
 
 用法：python3 gen_stage3c.py
 """
@@ -156,7 +157,7 @@ def main():
                 lines.append((var, qty))
 
             # 分批到货：大单分两次（先到 60%，5 天后到余量）
-            split = sum(q for _, q in lines) >= 4000
+            split = sum(q for _, q in lines) >= 4000 or (sup == 'SUP004' and month == '2026-11')  # ⑦ 星辰 11 月单分批，余量 12 月初到
             deliveries = [(arrive, 0.6), (arrive + timedelta(days=5), 0.4)] if split else [(arrive, 1.0)]
             arrived = [(t, f) for t, f in deliveries if t <= CUTOFF]
             frac_recv = sum(f for _, f in arrived) * short

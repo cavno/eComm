@@ -230,6 +230,88 @@ describe('阶段 3 ②：供应链只读镜像（领星采购单 / 入库单 / �
     await request(server()).get('/api/supply/inventory?snap=2026-11').set(buyer).expect(400);
   });
 
+  it('考核取数：采购员 / 采购经理 / 计划 / 运营的「供应链」专项指标', async () => {
+    const d = await get(buyer, '/api/supply/kpi?period=2026-11');
+    const m = (e: string) => d.rows.find((r: { empNo: string }) => r.empNo === e)?.metrics as Record<string, number>;
+    const yan = m('E902');
+    assert.ok(yan['准时交付率'] < 0.5, '中山两张单应到未到 + 已到的迟到');
+    assert.ok(yan['质检合格率'] > 0.98 && yan['质检合格率'] < 1);
+    assert.equal(yan['团队应到明细数'], yan['应到明细数'] + m('E901')['应到明细数']);
+    assert.ok(yan['供应商评分'] < 0.7, '严采购跟进中山、东莞、宁波');
+    assert.equal(yan['D级供应商数'], 1);
+    const qian = m('E901');
+    assert.ok(qian['降本额'] < 0, '深圳星辰 11 月涨价');
+    assert.ok(qian['供应商评分'] > 0.85);
+    assert.ok(m('E203')['超龄库存货值占比'] > 0.2, '孙七负责智能氛围灯');
+    assert.ok(m('E203')['冗余库存成本'] > 100000);
+    assert.equal(m('E102')['超龄库存货值占比'], 0);
+    const plan = m('E501');
+    assert.ok(plan['冗余库存货值占比'] > 0.1 && plan['年化库存周转（系统）'] > 5);
+    await request(server()).get('/api/supply/kpi?period=2026-1').set(buyer).expect(400);
+
+    // 生成 11 月考核单：采购员的考核项按「供应链」自动取数
+    await request(server()).post('/api/performance/periods/2026-11/generate').set(admin).expect(201);
+    const list = (await request(server()).get('/api/performance/appraisals?period=2026-11').set(admin).expect(200)).body as { id: number; empNo: string }[];
+    const ap = (await request(server()).get(`/api/performance/appraisals/${list.find((a) => a.empNo === 'E902')!.id}`).set(admin).expect(200)).body as { schemeCode: string; items: { code: string; actual: number | null; auto: boolean }[] };
+    assert.equal(ap.schemeCode, 'KPI-POS-17');
+    const ontime = ap.items.find((i) => i.code === 'ontime')!;
+    assert.equal(ontime.auto, true);
+    assert.equal(ontime.actual, yan['准时交付率']);
+    const sun = (await request(server()).get(`/api/performance/appraisals/${list.find((a) => a.empNo === 'E203')!.id}`).set(admin).expect(200)).body as { items: { code: string; actual: number | null; auto: boolean }[] };
+    assert.equal(sun.items.find((i) => i.code === 'aging180')!.auto, true);
+  });
+
+  it('库存资金占用对照资源额度：智能氛围灯接近额度；战略地图读到库存资金', async () => {
+    const cap = await get(admin, '/api/strategy/inventory-capital');
+    assert.equal(cap.fbaDate, '2026-11-30');
+    assert.equal(cap.quota, 'QUOTA-2026 v1');
+    assert.equal(cap.bound, 3600000);
+    const all = cap.units.flatMap((u: { parents: { parentAsin: string; status: string; ratio: number; openPo: number; actual: number; fba: number; inbound: number; local: number }[] }) => u.parents);
+    const l2 = all.find((p: { parentAsin: string }) => p.parentAsin === 'B0LGTL0200');
+    assert.equal(l2.status, 'near');
+    assert.ok(l2.openPo > 0, '11 月单部分到货，余量计入未到货采购');
+    assert.ok(Math.abs(l2.actual - (l2.fba + l2.inbound + l2.local + l2.openPo)) < 0.05);
+    const raw = await get(buyer, '/api/supply/capital');
+    assert.equal(raw.total, cap.total);
+    const map = await get(admin, '/api/strategy/map?period=2026-11');
+    const inv = map.perspectives.flatMap((x: { kpis: unknown[] }) => x.kpis).find((k: { code: string }) => k.code === 'F_INVENTORY');
+    assert.equal(inv.actual, cap.total);
+    assert.equal(inv.target, 3600000);
+    assert.equal(inv.status, 'ok');
+  });
+
+  it('补货建议采纳：确认后窗口内的采购单按父 ASIN 对上', async () => {
+    const [{ id: run }] = (await pool.query(`INSERT INTO l2_forecast.runs(as_of, horizon, settings, settings_ref, created_by) VALUES ('2026-11', 3, '{}', 'test', 'test') RETURNING id::int`)).rows;
+    const today = (await pool.query(`SELECT (now() AT TIME ZONE 'Asia/Shanghai')::date::text AS d`)).rows[0].d as string;
+    await pool.query(
+      `INSERT INTO l2_forecast.replenishments(run_id, parent_asin, calc, suggested_qty, status, final_qty, decided_by, decided_at)
+       VALUES ($1, 'B0TOYT0300', '{}', 1200, 'confirmed', 1000, '冯计划', now()), ($1, 'B0LGTL0300', '{}', 500, 'confirmed', 500, '冯计划', now())`,
+      [run],
+    );
+    let a = await get(buyer, '/api/supply/adoption');
+    assert.equal(a.summary.suggestions, 2);
+    assert.equal(a.summary.notOrdered, 2);
+    assert.equal(a.summary.rate, 0);
+    // 确认后下单：磁性画板 600 + 300 件
+    const csv = [
+      '采购单号,供应商,采购员,下单时间,采购状态,到货量/采购量',
+      '图片,明细编号,品名/SKU,单价,采购量,到货量,预计到货时间',
+      `PO-ADOPT-1,义乌市彩虹文具有限公司,钱采购,${today} 10:00:00,待到货,0/900`,
+      `,PO-ADOPT-1-1,磁性画板（款式A）/KKD-T03-A,21.32,600,0,${today}`,
+      `,PO-ADOPT-1-2,磁性画板（款式B）/KKD-T03-B,21.32,300,0,${today}`,
+    ].join('\n');
+    await request(server()).post('/api/ingest/batches').set(admin).send({ importer: 'lx_purchase', fileName: 'po2.csv', content: Buffer.from(csv).toString('base64'), mode: 'merge' }).expect(201);
+    a = await get(buyer, '/api/supply/adoption');
+    const t3 = a.rows.find((r: { parentAsin: string }) => r.parentAsin === 'B0TOYT0300');
+    assert.equal(t3.ordered, 900);
+    assert.equal(t3.rate, 0.9);
+    assert.deepEqual(t3.pos, ['PO-ADOPT-1']);
+    assert.equal(a.summary.rate, Math.round((900 / 1500) * 1e4) / 1e4);
+    assert.equal(a.summary.notOrdered, 1);
+    const kpi = await get(buyer, `/api/supply/kpi?period=${today.slice(0, 7)}`);
+    assert.equal(kpi.rows.find((r: { empNo: string }) => r.empNo === 'E501').metrics['补货建议采纳率'], a.summary.rate);
+  });
+
   it('权限：仓储（新增 warehouse 角色）可看，运营专员看不到；评分参数是可配置类型', async () => {
     const wh = await account('E801', 'kongcc');
     await request(server()).get('/api/supply/inventory').set(wh).expect(200);

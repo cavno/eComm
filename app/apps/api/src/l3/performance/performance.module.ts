@@ -13,14 +13,16 @@ import { TicketKpi } from './ticket.kpi';
 import { ForecastKpi } from './forecast.kpi';
 import { ForecastModule } from '../../l2/forecast/forecast.module';
 import { MarketingKpi } from './marketing.kpi';
+import { SupplyKpi } from './supply.kpi';
+import { SupplyModule } from '../../l2/supply/supply.module';
 import { MarketingModule } from '../../l2/marketing/marketing.module';
 import { PerformanceController } from './performance.controller';
 import { PerformanceService } from './performance.service';
 
 @Module({
-  imports: [TodoModule, TicketModule, IngestModule, ConfigModule, MetricsModule, OrgModule, MdmModule, AuditModule, ForecastModule, MarketingModule],
+  imports: [TodoModule, TicketModule, IngestModule, ConfigModule, MetricsModule, OrgModule, MdmModule, AuditModule, ForecastModule, MarketingModule, SupplyModule],
   controllers: [PerformanceController],
-  providers: [PerformanceTodos, PerformanceService, KpiInputRegistry, TicketKpi, ForecastKpi, MarketingKpi],
+  providers: [PerformanceTodos, PerformanceService, KpiInputRegistry, TicketKpi, ForecastKpi, MarketingKpi, SupplyKpi],
   exports: [PerformanceService, KpiInputRegistry],
 })
 export class PerformanceModule {}
