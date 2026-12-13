@@ -1,4 +1,4 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { BadRequestException, Controller, Get, Query } from '@nestjs/common';
 import { RequirePermission } from '../../platform/identity/permissions';
 import { SupplyService } from './supply.service';
 
@@ -24,5 +24,27 @@ export class SupplyController {
   @RequirePermission('l2.supply.view')
   inventory(@Query('snap') snap?: string) {
     return this.svc.inventory(snap || undefined);
+  }
+
+  /** 补货建议采纳：已确认的补货建议与确认后窗口内的采购单对照。 */
+  @Get('adoption')
+  @RequirePermission('l2.supply.view')
+  adoption(@Query('from') from?: string, @Query('to') to?: string) {
+    return this.svc.adoption({ from: from || undefined, to: to || undefined });
+  }
+
+  /** 库存资金占用（在库 + 在途 + 已下单）按父 ASIN。 */
+  @Get('capital')
+  @RequirePermission('l2.supply.view')
+  capital(@Query('snap') snap?: string) {
+    return this.svc.capital(snap || undefined);
+  }
+
+  /** 「供应链」专项指标预览（按人，考核单生成时同样取这份数）。 */
+  @Get('kpi')
+  @RequirePermission('l2.supply.view')
+  async kpi(@Query('period') period: string) {
+    if (!/^\d{4}-\d{2}$/.test(period ?? '')) throw new BadRequestException('period 应为 YYYY-MM');
+    return { period, rows: await this.svc.kpiPreview(period) };
   }
 }

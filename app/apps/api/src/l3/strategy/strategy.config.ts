@@ -47,12 +47,12 @@ export const PERSPECTIVES: Record<Perspective, string> = { financial: '财务', 
  * 战略地图（BSC）指标目录（PRD v2.0 §4.2：战略地图是战略意图的展示形态，数据来自各模块）。
  * target 为缺省目标（null = 与上月比，不退步即达标；from_bounds = 取战略意图的财务边界）；drives = 因果链上影响的下游指标。
  */
-export const MAP_KPIS: { code: string; perspective: Perspective; name: string; direction: 'up' | 'down'; format: 'ratio' | 'multiple' | 'amount' | 'number'; target: number | null; fromBounds?: 'max_ad_ratio'; drives: string[]; source: string }[] = [
+export const MAP_KPIS: { code: string; perspective: Perspective; name: string; direction: 'up' | 'down'; format: 'ratio' | 'multiple' | 'amount' | 'number'; target: number | null; fromBounds?: 'max_ad_ratio' | 'max_inventory_capital'; drives: string[]; source: string }[] = [
   { code: 'F_SALES_ACH', perspective: 'financial', name: '销售额达成率', direction: 'up', format: 'ratio', target: 1, drives: [], source: '指标中心 · 年度目标' },
   { code: 'F_GROSS_ACH', perspective: 'financial', name: '毛利额达成率', direction: 'up', format: 'ratio', target: 1, drives: [], source: '指标中心 · 年度目标' },
   { code: 'F_ROI_R3', perspective: 'financial', name: 'ROI（滚动 3 个月）', direction: 'up', format: 'multiple', target: 2, drives: [], source: '指标中心' },
   { code: 'F_AD_RATIO', perspective: 'financial', name: '广告花费占比', direction: 'down', format: 'ratio', target: null, fromBounds: 'max_ad_ratio', drives: ['F_ROI_R3'], source: '指标中心 · 战略意图财务边界' },
-  { code: 'F_INVENTORY', perspective: 'financial', name: '库存资金占用', direction: 'down', format: 'amount', target: null, drives: ['F_ROI_R3'], source: '待接入库存与采购单（阶段 3）' },
+  { code: 'F_INVENTORY', perspective: 'financial', name: '库存资金占用', direction: 'down', format: 'amount', target: null, fromBounds: 'max_inventory_capital', drives: ['F_ROI_R3'], source: '供应链镜像（FBA 在库 + 在途 + 本地仓 + 未到货采购）· 战略意图财务边界' },
   { code: 'C_SHARE', perspective: 'customer', name: '市场份额（购买量加权）', direction: 'up', format: 'ratio', target: null, drives: ['F_SALES_ACH'], source: '运营生命周期 · 市场与品牌拆分' },
   { code: 'C_MEMBERS', perspective: 'customer', name: '会员净增长', direction: 'up', format: 'number', target: null, drives: ['C_MKT_SALES'], source: '站外营销 · 会员与私域' },
   { code: 'C_MKT_SALES', perspective: 'customer', name: '站外归因销售额', direction: 'up', format: 'amount', target: null, drives: ['F_SALES_ACH'], source: '站外营销 · 归因' },

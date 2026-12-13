@@ -20,6 +20,13 @@ export class StrategyController {
     return this.strategyMap.map(req.user, period || undefined);
   }
 
+  /** 库存资金占用对照资源额度（父 ASIN / 事业部）与战略意图财务边界。 */
+  @Get('inventory-capital')
+  @RequirePermission('l3.strategy.view')
+  inventoryCapital(@Query('period') period?: string) {
+    return this.strategyMap.inventoryCapital(period || undefined);
+  }
+
   @Get('portfolio')
   @RequirePermission('l3.strategy.view')
   portfolio(@Query('period') period?: string) {

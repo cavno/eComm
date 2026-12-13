@@ -1,5 +1,5 @@
 {
- "source": "eComm-OS-handoff/02_config 配置基线 V1.1 第 2 节（岗位考核模板），按 PRD v2.0 §6.2 补护栏；KPI-POS-06 / 07 按 PRD v2.0 D13 新增",
+ "source": "eComm-OS-handoff/02_config 配置基线 V1.1 第 2 节（岗位考核模板），按 PRD v2.0 §6.2 补护栏；KPI-POS-06 / 07 按 PRD v2.0 D13 新增；KPI-POS-16 / 17 与 POS-02 库龄、POS-03 冗余库存按阶段 3 ② 接入供应链镜像",
  "schemes": [
   {
    "code": "KPI-POS-20",
@@ -332,12 +332,16 @@
      },
      {
       "code": "aging180",
-      "name": "库龄 > 180 天货值占比",
-      "source": "manual",
+      "name": "库龄 > 180 天货值占比（负责的 FBA 库存）",
+      "source": "input",
       "rule": "lower",
       "weight": 10,
       "target": 0.1,
-      "format": "ratio"
+      "format": "ratio",
+      "input": {
+       "type": "供应链",
+       "key": "超龄库存货值占比"
+      }
      },
      {
       "code": "manager",
@@ -439,12 +443,16 @@
      },
      {
       "code": "redundant",
-      "name": "冗余库存货值占比",
-      "source": "manual",
+      "name": "冗余库存货值占比（FBA）",
+      "source": "input",
       "rule": "lower",
       "weight": 10,
       "target": 0.1,
-      "format": "ratio"
+      "format": "ratio",
+      "input": {
+       "type": "供应链",
+       "key": "冗余库存货值占比"
+      }
      },
      {
       "code": "sop",
@@ -901,6 +909,234 @@
       "guards": [
        "msg_reply"
       ]
+     }
+    ],
+    "grade_bands": [
+     [
+      110,
+      null,
+      "S"
+     ],
+     [
+      100,
+      110,
+      "A"
+     ],
+     [
+      85,
+      100,
+      "B"
+     ],
+     [
+      70,
+      85,
+      "C"
+     ],
+     [
+      null,
+      70,
+      "D"
+     ]
+    ],
+    "cap": 1.2
+   }
+  },
+  {
+   "code": "KPI-POS-16",
+   "name": "采购经理 KPI",
+   "params": {
+    "positions": [
+     "POS-16"
+    ],
+    "intent": {
+     "encourages": "供应商结构与团队交付：供应商评分、团队降本与准时交付",
+     "risks": "为降本压价换来质量与交期下滑（以团队质检合格率、准时交付率对冲）；只给好供应商下单美化评分（评分按采购金额加权，D 级供应商数单列）"
+    },
+    "items": [
+     {
+      "code": "sup_score",
+      "name": "供应商评分（跟进供应商，滚动 3 个月）",
+      "source": "input",
+      "input": {
+       "type": "供应链",
+       "key": "供应商评分"
+      },
+      "rule": "higher",
+      "weight": 30,
+      "target": 0.85,
+      "format": "ratio",
+      "guards": [
+       "team_qc"
+      ]
+     },
+     {
+      "code": "team_cost",
+      "name": "团队降本率",
+      "source": "input",
+      "input": {
+       "type": "供应链",
+       "key": "团队降本率"
+      },
+      "rule": "higher",
+      "weight": 25,
+      "target": 0.01,
+      "format": "ratio",
+      "guards": [
+       "team_qc"
+      ]
+     },
+     {
+      "code": "team_ontime",
+      "name": "团队准时交付率",
+      "source": "input",
+      "input": {
+       "type": "供应链",
+       "key": "团队准时交付率"
+      },
+      "rule": "higher",
+      "weight": 20,
+      "target": 0.95,
+      "format": "ratio",
+      "guards": [
+       "team_qc"
+      ]
+     },
+     {
+      "code": "team_qc",
+      "name": "团队质检合格率",
+      "source": "input",
+      "input": {
+       "type": "供应链",
+       "key": "团队质检合格率"
+      },
+      "rule": "higher",
+      "weight": 15,
+      "target": 0.98,
+      "format": "ratio",
+      "guards": [
+       "team_ontime"
+      ]
+     },
+     {
+      "code": "manager",
+      "name": "上级评价",
+      "source": "qualitative",
+      "rule": "qualitative",
+      "weight": 10
+     }
+    ],
+    "grade_bands": [
+     [
+      110,
+      null,
+      "S"
+     ],
+     [
+      100,
+      110,
+      "A"
+     ],
+     [
+      85,
+      100,
+      "B"
+     ],
+     [
+      70,
+      85,
+      "C"
+     ],
+     [
+      null,
+      70,
+      "D"
+     ]
+    ],
+    "cap": 1.2
+   }
+  },
+  {
+   "code": "KPI-POS-17",
+   "name": "采购主管/采购员 KPI",
+   "params": {
+    "positions": [
+     "POS-17"
+    ],
+    "intent": {
+     "encourages": "本人采购单准时、足量、合格到货，持续降本",
+     "risks": "为降本换低价低质供应商（以质检合格率对冲）；为准时把预计到货日填晚（预计到货以下单时录入为准，交期在供应商绩效中可见）"
+    },
+    "items": [
+     {
+      "code": "ontime",
+      "name": "准时交付率（预计到货在当月的明细）",
+      "source": "input",
+      "input": {
+       "type": "供应链",
+       "key": "准时交付率"
+      },
+      "rule": "higher",
+      "weight": 30,
+      "target": 0.95,
+      "format": "ratio",
+      "guards": [
+       "qc_pass"
+      ]
+     },
+     {
+      "code": "qc_pass",
+      "name": "质检合格率（当月入库）",
+      "source": "input",
+      "input": {
+       "type": "供应链",
+       "key": "质检合格率"
+      },
+      "rule": "higher",
+      "weight": 25,
+      "target": 0.98,
+      "format": "ratio",
+      "guards": [
+       "ontime"
+      ]
+     },
+     {
+      "code": "cost_down",
+      "name": "降本率（当月下单）",
+      "source": "input",
+      "input": {
+       "type": "供应链",
+       "key": "降本率"
+      },
+      "rule": "higher",
+      "weight": 20,
+      "target": 0.01,
+      "format": "ratio",
+      "guards": [
+       "qc_pass"
+      ]
+     },
+     {
+      "code": "fill",
+      "name": "到货率",
+      "source": "input",
+      "input": {
+       "type": "供应链",
+       "key": "到货率"
+      },
+      "rule": "higher",
+      "weight": 15,
+      "target": 0.97,
+      "format": "ratio",
+      "guards": [
+       "ontime"
+      ]
+     },
+     {
+      "code": "manager",
+      "name": "上级评价",
+      "source": "qualitative",
+      "rule": "qualitative",
+      "weight": 10
      }
     ],
     "grade_bands": [

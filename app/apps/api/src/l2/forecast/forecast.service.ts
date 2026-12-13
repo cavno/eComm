@@ -329,6 +329,19 @@ export class ForecastService implements OnModuleInit {
     );
   }
 
+  /** 已确认的补货建议（按确认日所在月，上海时区），供供应链镜像对照采购单算采纳率。 */
+  async confirmedReplenishments(from: string | null, to: string | null) {
+    return this.db.query<{ id: number; parentAsin: string; finalQty: number; decidedOn: string; decidedBy: string | null }>(
+      `SELECT id::int, parent_asin AS "parentAsin", final_qty::int AS "finalQty", (decided_at AT TIME ZONE 'Asia/Shanghai')::date::text AS "decidedOn", decided_by AS "decidedBy"
+         FROM l2_forecast.replenishments
+        WHERE status = 'confirmed' AND final_qty > 0
+          AND ($1::text IS NULL OR to_char(decided_at AT TIME ZONE 'Asia/Shanghai', 'YYYY-MM') >= $1)
+          AND ($2::text IS NULL OR to_char(decided_at AT TIME ZONE 'Asia/Shanghai', 'YYYY-MM') <= $2)
+        ORDER BY decided_at DESC, id`,
+      [from, to],
+    );
+  }
+
   /** 作业详情（按数据范围过滤父 ASIN）；id 缺省为最新作业。 */
   async runDetail(user: AuthUser, id?: number) {
     const runId = id ?? (await this.latestRunId());

@@ -25,6 +25,20 @@ interface Inventory {
   totals: { fbaUnits: number; fbaCost: number; aged180Share: number | null; excessCost: number; storage30d: number; localCost: number };
 }
 
+interface CapParent { parentAsin: string; parentName: string; quota: number | null; actual: number; fba: number; inbound: number; local: number; openPo: number; ratio: number | null; status: string }
+interface Capital {
+  period: string | null; fbaDate: string | null; localDate: string | null; quota: string | null; total: number; bound: number | null; boundStatus: string; over: string[];
+  units: { unit: string; quota: number | null; actual: number; ratio: number | null; status: string; parents: CapParent[] }[];
+}
+interface RawCapital { fbaDate: string | null; localDate: string | null; total: number; parents: (Omit<CapParent, 'quota' | 'actual' | 'ratio' | 'status'> & { unit: string | null; total: number })[] }
+interface Adoption {
+  windowDays: number;
+  rows: { id: number; parentAsin: string; parentName: string | null; decidedAt: string; decidedBy: string | null; finalQty: number; ordered: number; adopted: number; rate: number | null; poCount: number; pos: string[]; over: boolean }[];
+  summary: { suggestions: number; finalQty: number; ordered: number; adopted: number; rate: number | null; notOrdered: number; over: number };
+}
+interface KpiRow { empNo: string; name: string; position: string | null; metrics: Record<string, number> }
+const CAP_STATUS: Record<string, [string, string]> = { ok: ['额度内', 'active'], near: ['接近额度', 'pending'], over: ['超额度', 'rejected'], none: ['未设额度', ''] };
+
 const money = (v: number | null | undefined) => (v == null ? '—' : v.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 const int = (v: number | null | undefined) => (v == null ? '—' : Math.round(v).toLocaleString('zh-CN'));
 const pct = (v: number | null | undefined, d = 1) => (v == null ? '—' : `${(v * 100).toFixed(d)}%`);
@@ -79,6 +93,11 @@ export function Supply() {
   const oSupplier = qs.get('supplier') || '';
   const oStatus = qs.get('status') || '';
   const snap = qs.get('snap') || '';
+  const [cap, setCap] = useState<Capital | null>(null);
+  const [rawCap, setRawCap] = useState<RawCapital | null>(null);
+  const [ad, setAd] = useState<Adoption | null>(null);
+  const [kpi, setKpi] = useState<{ period: string; rows: KpiRow[] } | null>(null);
+  const kPeriod = qs.get('kperiod') || '';
   const set = (k: string, v: string) => {
     const n = new URLSearchParams(qs);
     if (v) n.set(k, v);
@@ -105,12 +124,32 @@ export function Supply() {
     api<Inventory>(`/api/supply/inventory${snap ? `?snap=${snap}` : ''}`).then(setInv, (e) => setMsg((e as Error).message));
   }, [tab, snap]);
 
+  useEffect(() => {
+    if (tab !== 'capital') return;
+    api<Capital>('/api/strategy/inventory-capital').then(
+      (r) => { setCap(r); setRawCap(null); },
+      () => api<RawCapital>('/api/supply/capital').then((r) => { setRawCap(r); setCap(null); }, (e) => setMsg((e as Error).message)),
+    );
+  }, [tab]);
+  useEffect(() => {
+    if (tab === 'adoption') api<Adoption>('/api/supply/adoption').then(setAd, (e) => setMsg((e as Error).message));
+  }, [tab]);
+  const kp = kPeriod || perf?.periods[0] || '';
+  useEffect(() => {
+    if (tab === 'kpi' && kp) api<{ period: string; rows: KpiRow[] }>(`/api/supply/kpi?period=${kp}`).then(setKpi, (e) => setMsg((e as Error).message));
+  }, [tab, kp]);
+
   const sc = perf?.scoring;
   const tabs: [string, string][] = [
     ['performance', `供应商绩效${perf?.late.length ? `（迟到 ${perf.late.length}）` : ''}`],
     ['orders', '采购单'],
     ['inventory', '库存镜像'],
+    ['capital', '库存资金与额度'],
+    ['adoption', '补货建议采纳'],
+    ['kpi', '考核取数'],
   ];
+  const kpiKeys = [...new Set((kpi?.rows ?? []).flatMap((r) => Object.keys(r.metrics)))];
+  const fmtKpi = (k: string, v: number) => (/率|占比|评分/.test(k) ? pct(v, 1) : /额|成本/.test(k) ? money(v) : Number.isInteger(v) ? String(v) : v.toFixed(2));
   const snapDates = [...new Set((inv?.snapshots ?? []).map((s) => s.snapDate))];
   const suppliers = [...new Set((perf?.suppliers ?? []).map((s) => s.key))];
   return (
@@ -251,7 +290,89 @@ export function Supply() {
               </div>
             </>
           )}
-          <p className="small muted">补货建议在<Link to="/forecast">需求预测</Link>；按岗位接入考核（采购准时率、库存周转、冗余库存等）在下一批。</p>
+          <p className="small muted">补货建议在<Link to="/forecast">需求预测</Link>；库存资金对照资源额度见“库存资金与额度”。</p>
+        </>
+      )}
+      {tab === 'capital' && (cap || rawCap) && (
+        <>
+          <p className="small muted">
+            库存资金 = FBA 在库成本 + FBA 在途 ×（采购 + 头程）+ 本地 / 海外仓库存成本 + 未到货采购（待到货量 × 单价）。快照：FBA {(cap ?? rawCap)!.fbaDate ?? '—'}，本地仓 {(cap ?? rawCap)!.localDate ?? '—'}；未到货采购取最新采购单。
+            {cap ? <> 额度来自<Link to="/platform/config?type=resource_quota">资源额度</Link>（{cap.quota ?? '未设'}），≥ 90% 记为接近。</> : ' 查看额度对照需要战略与组合的查看权限。'}
+          </p>
+          <div className="stats">
+            <div className="stat">库存资金合计<b>{money((cap ?? rawCap)!.total)}</b>{cap?.bound != null && <span className="small">财务边界 ≤ {money(cap.bound)}（{pct(cap.total / cap.bound)}）</span>}</div>
+            {cap && <div className={`stat ${cap.over.length ? 'warn' : ''}`}>超额度父 ASIN<b>{cap.over.length}</b><span className="small">{cap.units.reduce((t, u) => t + u.parents.filter((p) => p.status === 'near').length, 0)} 个接近额度</span></div>}
+          </div>
+          <div className="table-wrap">
+            <table className="compact">
+              <thead><tr><th>事业部 / 父 ASIN</th><th className="num">FBA 在库</th><th className="num">FBA 在途</th><th className="num">本地仓</th><th className="num">未到货采购</th><th className="num">合计</th>{cap && <><th className="num">额度</th><th className="num">占用</th><th>状态</th></>}</tr></thead>
+              <tbody>
+                {cap
+                  ? cap.units.map((u) => [
+                      <tr key={u.unit}><td><b>{u.unit}</b></td><td colSpan={4}></td><td className="num"><b>{money(u.actual)}</b></td><td className="num">{money(u.quota)}</td><td className="num">{pct(u.ratio)}</td><td>{u.status !== 'none' && <span className={`badge ${CAP_STATUS[u.status][1]}`}>{CAP_STATUS[u.status][0]}</span>}</td></tr>,
+                      ...u.parents.map((p) => (
+                        <tr key={`${u.unit}|${p.parentAsin}`} className={p.status === 'over' ? 'warn' : ''}>
+                          <td>&nbsp;&nbsp;{p.parentAsin || '—'} <span className="muted small">{p.parentName}</span></td><td className="num">{money(p.fba)}</td><td className="num">{money(p.inbound)}</td><td className="num">{money(p.local)}</td>
+                          <td className="num">{money(p.openPo)}</td><td className="num">{money(p.actual)}</td><td className="num">{money(p.quota)}</td><td className="num">{pct(p.ratio)}</td>
+                          <td>{p.status !== 'none' && <span className={`badge ${CAP_STATUS[p.status][1]}`}>{CAP_STATUS[p.status][0]}</span>}</td>
+                        </tr>
+                      )),
+                    ])
+                  : rawCap!.parents.map((p) => (
+                      <tr key={p.parentAsin}><td>{p.parentAsin || '—'} <span className="muted small">{p.parentName}</span></td><td className="num">{money(p.fba)}</td><td className="num">{money(p.inbound)}</td><td className="num">{money(p.local)}</td><td className="num">{money(p.openPo)}</td><td className="num">{money(p.total)}</td></tr>
+                    ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="small muted">合计同时进入战略地图的“库存资金占用”，目标取战略意图的最大库存资金占用。</p>
+        </>
+      )}
+
+      {tab === 'adoption' && ad && (
+        <>
+          <p className="small muted">需求预测里确认的补货建议，与确认后 {ad.windowDays} 天内该父 ASIN 下的采购单对照（窗口在供应商评分参数 adoption_window_days 中配置）。采纳量 = min(下单量, 确认量)；下单量超过确认量 20% 标为超量。</p>
+          <div className="stats">
+            <div className="stat">已确认建议<b>{ad.summary.suggestions}</b><span className="small">确认量 {int(ad.summary.finalQty)}</span></div>
+            <div className="stat">采纳率<b>{pct(ad.summary.rate)}</b><span className="small">下单 {int(ad.summary.ordered)} 件</span></div>
+            <div className={`stat ${ad.summary.notOrdered ? 'warn' : ''}`}>未下单<b>{ad.summary.notOrdered}</b><span className="small">超量 {ad.summary.over}</span></div>
+          </div>
+          <div className="table-wrap">
+            <table className="compact">
+              <thead><tr><th>确认日</th><th>父 ASIN</th><th>确认人</th><th className="num">确认量</th><th className="num">窗口内下单</th><th className="num">采纳率</th><th>采购单</th></tr></thead>
+              <tbody>
+                {ad.rows.map((r) => (
+                  <tr key={r.id} className={!r.poCount || r.over ? 'warn' : ''}>
+                    <td>{r.decidedAt}</td><td>{r.parentAsin} <span className="muted small">{r.parentName}</span></td><td>{r.decidedBy ?? '—'}</td><td className="num">{int(r.finalQty)}</td>
+                    <td className="num">{int(r.ordered)}{r.over && <span className="muted small">（超量）</span>}</td><td className="num">{pct(r.rate)}</td><td className="small">{r.pos.join('、') || '—'}</td>
+                  </tr>
+                ))}
+                {!ad.rows.length && <tr><td colSpan={7} className="muted">还没有确认过的补货建议。在<Link to="/forecast">需求预测</Link>里运行作业并确认补货建议后，这里会对照之后的采购单。</td></tr>}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      {tab === 'kpi' && (
+        <>
+          <div className="form-row">
+            月份 <select value={kp} onChange={(e) => set('kperiod', e.target.value)}>{(perf?.periods ?? []).map((p) => <option key={p}>{p}</option>)}</select>
+            <span className="small muted">
+              生成考核单时按专项指标“供应链”自动取数（采购经理 KPI-POS-16、采购员 KPI-POS-17、计划的冗余库存、运营的超龄库存）。准时 / 到货按预计到货在当月的明细，合格率按当月入库，降本按当月下单；
+              库存类取当月最后一份 FBA 快照，跟进人的供应商评分取滚动 3 个月。采购员按采购单上的姓名、运营按 FBA 库存的负责人对上员工。
+            </span>
+          </div>
+          <div className="table-wrap">
+            <table className="compact">
+              <thead><tr><th>员工</th><th>岗位</th>{kpiKeys.map((k) => <th key={k} className="num">{k}</th>)}</tr></thead>
+              <tbody>
+                {(kpi?.rows ?? []).map((r) => (
+                  <tr key={r.empNo}><td>{r.name} <span className="muted small">{r.empNo}</span></td><td className="small">{r.position ?? '—'}</td>{kpiKeys.map((k) => <td key={k} className="num">{r.metrics[k] == null ? '' : fmtKpi(k, r.metrics[k])}</td>)}</tr>
+                ))}
+                {kpi && !kpi.rows.length && <tr><td colSpan={2 + kpiKeys.length} className="muted">当月没有可取的供应链指标。</td></tr>}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
     </div>

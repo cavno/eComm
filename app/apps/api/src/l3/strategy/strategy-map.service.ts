@@ -3,6 +3,7 @@ import { AdsService } from '../../l2/ads/ads.service';
 import { ComplianceService } from '../../l2/compliance/compliance.service';
 import { ForecastService } from '../../l2/forecast/forecast.service';
 import { LifecycleService } from '../../l2/lifecycle/lifecycle.service';
+import { SupplyService } from '../../l2/supply/supply.service';
 import { MarketingService } from '../../l2/marketing/marketing.service';
 import { ConfigService } from '../../platform/config/config.service';
 import { DbService } from '../../platform/db/db.service';
@@ -36,6 +37,8 @@ interface Reading {
   scope?: string;
 }
 
+const lastDayOf = (p: string) => new Date(Date.UTC(Number(p.slice(0, 4)), Number(p.slice(5, 7)), 0)).toISOString().slice(0, 10);
+
 export type MapStatus = 'ok' | 'warn' | 'bad' | 'na';
 
 /**
@@ -58,6 +61,7 @@ export class StrategyMapService {
     private readonly ads: AdsService,
     private readonly compliance: ComplianceService,
     private readonly marketing: MarketingService,
+    private readonly supply: SupplyService,
   ) {}
 
   private async guard<T>(f: () => Promise<T>): Promise<T | null> {
@@ -88,7 +92,11 @@ export class StrategyMapService {
     out.F_GROSS_ACH = fin.cur?.grossAch != null ? { actual: fin.cur.grossAch, prior: fin.pre?.grossAch ?? null, scope, basis: `毛利 ${Math.round(fin.cur.gross)} ÷ 目标 ${Math.round(fin.cur.grossTarget ?? 0)}` } : { actual: null, na: '没有年度目标或当月销售数据' };
     out.F_ROI_R3 = fin.cur?.roiR3 != null ? { actual: fin.cur.roiR3, prior: fin.pre?.roiR3 ?? null, scope, basis: `回款毛利 ÷ 投入（滚动 ${fin.cur.windowMonthsWithData} 个月）` } : { actual: null, na: '没有销售数据' };
     out.F_AD_RATIO = fin.ad != null ? { actual: fin.ad, prior: fin.adPrev, scope, basis: '广告费 ÷ 销售额（结算口径）' } : { actual: null, na: '没有销售数据' };
-    out.F_INVENTORY = { actual: null, na: '库存资金（在库 + 在途 + 已下单）待接入库存与采购单（阶段 3），目前只有资源额度' };
+    const capSnap = ((await this.guard(() => this.supply.snapshots())) ?? []).filter((x) => x.kind === 'fba' && x.snapDate <= lastDayOf(p)).map((x) => x.snapDate).sort().pop();
+    const cap = capSnap ? await this.guard(() => this.supply.capital(capSnap)) : null;
+    out.F_INVENTORY = cap
+      ? { actual: cap.total, basis: `FBA 在库 + 在途 + 本地仓 + 未到货采购（${capSnap} 快照）` }
+      : { actual: null, na: '没有库存快照：在导入中心导入领星 FBA 库存与库存明细' };
 
     // 客户
     const share = async (m: string) => {
@@ -235,6 +243,41 @@ export class StrategyMapService {
         kpis: kpis.filter((k) => k.theme === i).map((k) => ({ code: k.code, name: k.name, status: k.status })),
       })),
       hypotheses,
+    };
+  }
+
+  /**
+   * 库存资金占用对照资源额度：父 ASIN 与事业部的实际占用（供应链镜像）÷ 当月生效的库存资金额度；
+   * 公司合计对照战略意图财务边界的最大库存资金占用。≥ 90% 记为接近，> 100% 记为超额度。
+   */
+  async inventoryCapital(period?: string) {
+    if (period && !PERIOD_RE.test(period)) throw new BadRequestException('period 应为 YYYY-MM');
+    const cap = await this.supply.capital(period ? lastDayOf(period) : undefined);
+    const p = period ?? (cap.fbaDate ?? '').slice(0, 7);
+    const [quota, intent] = p ? await Promise.all([this.strategy.quota(p), this.strategy.intent(p)]) : [null, null];
+    const q = quota?.params.inventory ?? {};
+    const status = (actual: number, limit: number | null) => (limit == null || limit <= 0 ? 'none' : actual > limit ? 'over' : actual >= limit * 0.9 ? 'near' : 'ok');
+    const units = new Map<string, { unit: string; quota: number | null; actual: number; parents: { parentAsin: string; parentName: string; quota: number | null; actual: number; fba: number; inbound: number; local: number; openPo: number; ratio: number | null; status: string }[] }>();
+    for (const x of cap.parents) {
+      const unit = x.unit ?? Object.keys(q).find((u) => q[u].parents?.[x.parentAsin] != null) ?? '（未归事业部）';
+      const u = units.get(unit) ?? { unit, quota: q[unit]?.total ?? null, actual: 0, parents: [] };
+      const limit = q[unit]?.parents?.[x.parentAsin] ?? null;
+      u.actual += x.total;
+      u.parents.push({ parentAsin: x.parentAsin, parentName: x.parentName, quota: limit, actual: x.total, fba: x.fba, inbound: x.inbound, local: x.local, openPo: x.openPo, ratio: limit ? Math.round((x.total / limit) * 1e4) / 1e4 : null, status: status(x.total, limit) });
+      units.set(unit, u);
+    }
+    const rows = [...units.values()].map((u) => ({ ...u, actual: Math.round(u.actual * 100) / 100, ratio: u.quota ? Math.round((u.actual / u.quota) * 1e4) / 1e4 : null, status: status(u.actual, u.quota) })).sort((a, b) => a.unit.localeCompare(b.unit));
+    const bound = intent?.params.bounds.max_inventory_capital ?? null;
+    return {
+      period: p || null,
+      fbaDate: cap.fbaDate,
+      localDate: cap.localDate,
+      quota: quota ? `${quota.schemeCode} v${quota.versionNo}` : null,
+      units: rows,
+      total: cap.total,
+      bound,
+      boundStatus: status(cap.total, bound),
+      over: rows.flatMap((u) => u.parents.filter((x) => x.status === 'over').map((x) => x.parentAsin)),
     };
   }
 }
