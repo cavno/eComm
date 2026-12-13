@@ -214,7 +214,10 @@ export const CATALOG: DomainManifest[] = [
     layer: 'L2',
     description: '采购申请、采购单、到货质检、费用分摊、供应商绩效、对账付款',
     prdRef: 'D7',
-    apps: [planned('purchase-orders', '采购单', '阶段 3', '多 SKU、分批交货、预付 / 尾款、变更单'), planned('suppliers', '供应商管理', '阶段 3', '档案、报价、供应商绩效评分')],
+    apps: [
+      { code: 'supplier-performance', name: '供应商绩效与采购单镜像', kind: 'native', route: '/supply?tab=performance', phase: '阶段 3', description: '领星采购单、入库单、供应商导入（只读镜像）；按供应商 / 采购员的准时交付率、到货率、质检合格率（无质检数据时以退换货近似）、降本额与评分（权重可配置）；迟到明细', permission: 'l2.supply.view' },
+      planned('purchase-orders', '采购单执行', '阶段 3', '多 SKU、分批交货、预付 / 尾款、变更单（执行替换，暂缓）'),
+    ],
   },
   {
     code: 'd8-inventory',
@@ -222,7 +225,10 @@ export const CATALOG: DomainManifest[] = [
     layer: 'L2',
     description: '仓库设置、收货质检、出入库、库存视图、海外仓、库存对账',
     prdRef: 'D8',
-    apps: [planned('stock', '库存视图', '阶段 3', '即时库存、FBA 可售 / 预留 / 在途、批次流水'), planned('stock-moves', '出入库单据', '阶段 3', '入库、出库、调拨、盘点')],
+    apps: [
+      { code: 'stock', name: '库存镜像', kind: 'native', route: '/supply?tab=inventory', phase: '阶段 3', description: '领星 FBA 库存与本地 / 海外仓库存快照：按父 ASIN 的库龄 > 180 天占比、预计冗余及成本、30 天仓储费、可售天数与周转；按仓库的库存成本与低于安全库存', permission: 'l2.supply.view' },
+      planned('stock-moves', '出入库单据', '阶段 3', '入库、出库、调拨、盘点（执行替换，暂缓）'),
+    ],
   },
   {
     code: 'd9-logistics',

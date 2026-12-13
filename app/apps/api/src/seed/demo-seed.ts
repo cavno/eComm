@@ -22,6 +22,8 @@ import { DEFAULT_RULE_PACK, KEYWORD_RULE_PACK, RulePack } from '../l2/keywords/k
 import { settlementImporter } from '../l2/finance/settlement.importer';
 import { shipmentsImporter } from '../l2/finance/shipments.importer';
 import { DEFAULT_SETTLEMENT_SETTINGS, SETTLEMENT_SETTINGS } from '../l2/finance/settlement.logic';
+import { fbaStockImporter, inboundImporter, localStockImporter, purchaseImporter, supplierImporter } from '../l2/supply/supply.importers';
+import { DEFAULT_SUPPLIER_SCORING, SUPPLIER_SCORING } from '../l2/supply/supply.config';
 import { DEFAULT_LIFECYCLE_RULES, G0_ITEMS, LaunchParams, LIFECYCLE_RULES } from '../l2/lifecycle/lifecycle.logic';
 
 /**
@@ -617,6 +619,29 @@ export async function importStage3aDemo(pool: Pool, dir: string, log: (m: string
     ],
     log,
   );
+}
+
+/** 阶段 3 ②：领星供应链导出（gen_stage3c.py 生成，虚构）。快照类批次标签 = 快照日期。 */
+export const DEMO_SUPPLY_FILES: [Importer, string, string][] = [
+  [supplierImporter, 'lx_suppliers.csv', ''],
+  [purchaseImporter, 'lx_purchase_2026-09_11.csv', ''],
+  [inboundImporter, 'lx_inbound_2026-09_11.csv', ''],
+  [fbaStockImporter, 'lx_fba_stock_2026-11-30.csv', '2026-11-30'],
+  [localStockImporter, 'lx_local_stock_2026-11-30.csv', '2026-11-30'],
+];
+export async function importStage3cDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    if (await seedConfig(c, SUPPLIER_SCORING, 'SUPPLIER', '供应商评分参数', DEFAULT_SUPPLIER_SCORING, '阶段 3 ROI 评估 §2.2')) log('[seed] 已发布供应商评分参数 SUPPLIER v1');
+    await c.query('COMMIT');
+  } catch (e) {
+    await c.query('ROLLBACK');
+    throw e;
+  } finally {
+    c.release();
+  }
+  await runJobs(pool, dir, DEMO_SUPPLY_FILES, log);
 }
 
 interface DemoTicket {
