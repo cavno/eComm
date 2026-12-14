@@ -1,0 +1,5 @@
+approval-date	reimbursement-id	case-id	amazon-order-id	reason	sku	fnsku	asin	product-name	condition	currency-unit	amount-per-unit	amount-total	quantity-reimbursed-cash	quantity-reimbursed-inventory	quantity-reimbursed-total	original-reimbursement-id	original-reimbursement-type
+2026-10-20T08:15:00+00:00	5203217001	17100000001		Lost_Inbound	L01-A-US	X00L01A9K	B0LGTL01A0	LED Strip Lights (Style A)	NewItem	USD	18.20	36.40	2	0	2		
+2026-11-15T19:10:00+00:00	5203217002			Lost_Warehouse	L02-B-US	X00L02B9K	B0LGTL02B0	Smart Ambient Light (Style B)	NewItem	USD	39.75	39.75	1	0	1		
+2026-11-22T17:30:00+00:00	5203217003			Lost_Warehouse	L03-B-US	X00L03B9K	B0LGTL03B0	Galaxy Star Projector (Style B)	NewItem	USD	5.33	5.33	1	0	1		
+2026-11-25T08:15:00+00:00	5203217004			Reimbursement_Reversal	L01-B-US	X00L01B9K	B0LGTL01B0	LED Strip Lights (Style B)	NewItem	USD	-14.60	-14.60	1	0	1	5203216990	Lost_Warehouse

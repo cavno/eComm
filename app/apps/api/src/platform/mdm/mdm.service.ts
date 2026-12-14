@@ -53,6 +53,23 @@ export class MdmService {
     return { all: false, employeeId: ctx.employeeId, units: await this.org.unitSubtree(deptUnits) };
   }
 
+  /**
+   * 数据范围内的父 ASIN（null = 全部）：全量 / 部门子树（父 ASIN 所属事业部）/ 本人当前的归属。
+   * 与指标看板同一口径，供各业务模块按父 ASIN 过滤（客服 Review 主题、Listing 变更日志等）。
+   */
+  async parentsInScope(user: AuthUser, viewAllPermission = 'platform.metrics.view_all'): Promise<Set<string> | null> {
+    const scope = await this.scopeFor(user, viewAllPermission);
+    if (scope.all) return null;
+    const rows = await this.db.query<{ asin: string }>(
+      `SELECT p.asin FROM platform_mdm.parent_asins p
+        WHERE p.bu_unit = ANY($1)
+           OR EXISTS (SELECT 1 FROM platform_mdm.ownerships o WHERE o.object_type = 'parent_asin' AND o.object_id = p.asin AND o.employee_id = $2
+                       AND o.valid_from <= current_date AND (o.valid_to IS NULL OR o.valid_to >= current_date))`,
+      [scope.units, scope.employeeId],
+    );
+    return new Set(rows.map((r) => r.asin));
+  }
+
   /** 父 ASIN 主数据（名称、类目、所属事业部）。 */
   async parentList() {
     return this.db.query<{ asin: string; name: string; category: string | null; buUnit: string | null }>(

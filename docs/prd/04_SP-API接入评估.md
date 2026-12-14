@@ -117,7 +117,7 @@ SP-API 连接器（platform.connector）
 |---|---|---|
 | S1（本批） | 客服第一批：Feedback、FBA 退货、自发货退货（A-to-Z 标记）、账户健康（V2 JSON + V1 XML）四类按 SP-API 原格式导入；导入中心支持 JSON / XML；`/cs` 客服看板；未回复差评待办；客服专项指标进考核 | 无（文件即可） |
 | S2 | SP-API 连接器骨架：凭据、LWA、报告生命周期、调度、节流；先接结算 V2、FBA 发货、S1 四类（已完成，`platform/connector`，离线测试验证，待开发者应用注册后接真实店铺） | 决定 4 |
-| S3 | Review 主题（Customer Feedback API）；FBA 库存 / 库龄（取代 `lx_fba_stock`）；赔偿报告进结算中心；Listing 变更日志 | S2（Review 主题、FBA 库存 / 库龄已完成：`sp_review_topics` / `sp_review_trends`、`sp_fba_inventory`；赔偿报告、Listing 变更日志待做） |
+| S3 | Review 主题（Customer Feedback API）；FBA 库存 / 库龄（取代 `lx_fba_stock`）；赔偿报告进结算中心；Listing 变更日志 | S2（已完成：`sp_review_topics` / `sp_review_trends`、`sp_fba_inventory`、`sp_reimbursements`（结算中心“FBA 赔偿”页签：逐笔对账 + 待索赔线索）、`sp_listings_all`（`/listing/changes` 变更日志 + 不可售待办）） |
 | S4 | 订单报告 + Data Kiosk 经济数据重建销售明细，成本列取系统成本表 | S2、决定 1 |
 | S5 | Amazon Ads API：广告日报、搜索词 | 决定 2 |
 

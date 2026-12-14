@@ -33,6 +33,8 @@ function fakeAmazon() {
     GET_V1_SELLER_PERFORMANCE_REPORT: 'cs_health_v1_toys_2026-11.xml',
     GET_AMAZON_FULFILLED_SHIPMENTS_DATA_GENERAL: 'shipments_toys_2026-11.txt',
     GET_FBA_INVENTORY_PLANNING_DATA: 'sp_fba_inventory_toys_2026-12-07.txt',
+    GET_FBA_REIMBURSEMENTS_DATA: 'sp_reimbursements_toys_2026-12-07.txt',
+    GET_MERCHANT_LISTINGS_ALL_DATA: 'listings/sp_listings_toys_2026-12-07.txt',
   };
   // Customer Feedback API：按 ASIN 返回 Demo 响应；没有的 ASIN 返回 404（Review 不足）
   const cf = {
@@ -231,6 +233,30 @@ describe('SP-API 连接器（离线：录制式假接口）：授权店铺 → �
     assert.equal(t, 6);
     const st = (await request(server()).get('/api/connector/status').set(admin).expect(200)).body;
     assert.equal(st.reports.find((r: { code: string }) => r.code === 'review_topics').everyDays, 7);
+  });
+
+  it('赔偿报告按 30 天窗口拉取；全部 Listing 报告只传一个站点、以请求日为快照日', async () => {
+    await pool.query(`DELETE FROM platform_connector.jobs`);
+    await request(server())
+      .post('/api/connector/accounts')
+      .set(admin)
+      .send({ shopCode: '玩具店-US', region: 'na', marketplaceIds: ['ATVPDKIKX0DER', 'A2EUQ1WTGCTBG2'], refreshTokenEnv: 'SPAPI_REFRESH_TOKEN_TOYS_US', reports: ['reimbursements', 'listings'] })
+      .expect(201);
+    assert.equal(await svc.plan(new Date('2026-12-08T08:00:00Z')), 2);
+    for (let i = 0; i < 4; i++) await due();
+    const jobs = (await pool.query(`SELECT report_code AS code, status, error FROM platform_connector.jobs ORDER BY id`)).rows;
+    for (const j of jobs) assert.equal(j.status, 'imported', `${j.code} ${j.error}`);
+    const creates = fake.calls.filter((c) => c.url.endsWith('/reports/2021-06-30/reports') && c.method === 'POST').map((c) => JSON.parse(c.body!));
+    const lst = creates.filter((b) => b.reportType === 'GET_MERCHANT_LISTINGS_ALL_DATA').at(-1);
+    assert.deepEqual(lst.marketplaceIds, ['ATVPDKIKX0DER']);
+    assert.equal(lst.dataStartTime, undefined);
+    const rb = creates.filter((b) => b.reportType === 'GET_FBA_REIMBURSEMENTS_DATA').at(-1);
+    assert.equal(rb.marketplaceIds.length, 2);
+    assert.equal(rb.dataStartTime, '2026-11-08T00:00:00.000Z');
+    const [snap] = (await pool.query(`SELECT shop, snap_date::text AS d, count(*)::int AS n FROM l2_listing.snapshots WHERE active GROUP BY 1, 2`)).rows;
+    assert.deepEqual(snap, { shop: '玩具店-US', d: '2026-12-08', n: 6 });
+    const [{ n }] = (await pool.query(`SELECT count(*)::int AS n FROM l2_finance.reimbursements WHERE active AND shop = '玩具店-US'`)).rows;
+    assert.equal(n, 4);
   });
 
   it('限流 429 顺延重试；缺凭据直接失败并可重试；令牌桶不足时不发请求', async () => {

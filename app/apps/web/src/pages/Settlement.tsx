@@ -32,10 +32,30 @@ interface LedgerLine {
   shop: string; orderId: string; msku: string; shipDate: string | null; postDate: string | null; shipQty: number; postQty: number; value: number | null; estimated: boolean;
   refund: number | null; status: string; statusName: string; daysOpen: number | null; sids: string | null;
 }
+interface RLine { id: number; shop: string; approvalDate: string; reimbursementId: string; caseId: string; orderId: string; reason: string; msku: string; currency: string; amount: number; qtyCash: number; qtyInventory: number; originalId: string }
+interface Reimb {
+  period: string | null; periods: string[]; source: string; currency?: string; params: { claim_after_days: number; claim_until_days: number; post_lag_days: number };
+  shops: { shop: string; currency: string; lines: number; amount: number; amountCny: number; qtyCash: number; qtyInventory: number; reversal: number }[];
+  reasons: { group: string; reasons: string[]; lines: number; amountCny: number; qtyCash: number; qtyInventory: number }[];
+  parents: { parentAsin: string | null; parentName: string | null; lines: number; qtyCash: number; qtyInventory: number; amount: number }[];
+  reconcile: {
+    window: { from: string; to: string };
+    summary: { lines: number; matched: number; pending: number; missing: number; orphans: number; reportAmount: number; matchedAmount: number; orphanAmount: number };
+    lines: (RLine & { status: 'matched' | 'pending' | 'missing'; settlementId: string | null; postedDate: string | null; lagDays: number | null; settlementCutoff: string | null })[];
+    orphans: { id: number; shop: string; msku: string; posted: string; settlementId: string; description: string; amount: number }[];
+  } | null;
+}
+interface Leads {
+  today: string; params: Reimb['params']; total: number;
+  shops: { shop: string; refunds: number; matured: number; returnedMatured: number; returnRate: number | null; usable: boolean; eligible: number; waiting: number; expired: number; eligibleAmount: number }[];
+  rows: { shop: string; orderId: string; msku: string; refundDate: string; amount: number; qty: number; ageDays: number; status: 'waiting' | 'eligible' | 'expired'; claimFrom: string; claimUntil: string }[];
+}
 interface Txn { id: number; shop: string; postedAt: string; settlementId: string; txnType: string; orderId: string; msku: string; description: string; quantity: number; productSales: number; sellingFees: number; fbaFees: number; other: number; total: number }
 
 const money = (v: number | null | undefined) => (v == null ? '—' : v.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 const STATUS: Record<StlRow['status'], [string, string]> = { open: ['未回款', 'pending'], paid: ['已回款', 'paid'], gap: ['回款差额', 'rejected'] };
+const RSTATUS: Record<string, [string, string]> = { matched: ['已到账', 'paid'], pending: ['待结算', 'pending'], missing: ['结算中未找到', 'rejected'] };
+const LSTATUS: Record<string, string> = { eligible: '可申请', waiting: '观察中', expired: '已过期' };
 const isQty = (item: string) => item === '销量' || item === '退款量';
 const fmt = (item: string, v: number) => (isQty(item) ? v.toLocaleString('zh-CN') : money(v));
 
@@ -52,6 +72,10 @@ export function Settlement() {
   const [ledger, setLedger] = useState<{ total: number; rows: LedgerLine[] } | null>(null);
   const lstatus = qs.get('status') || 'overdue';
   const lshop = qs.get('shop') || '';
+  const [rb, setRb] = useState<Reimb | null>(null);
+  const [leads, setLeads] = useState<Leads | null>(null);
+  const [rlines, setRlines] = useState<{ title: string; rows: RLine[] } | null>(null);
+  const leadStatus = qs.get('leads') || 'eligible';
   const [msg, setMsg] = useState('');
   const period = qs.get('period') || '';
   const set = (k: string, v: string) => {
@@ -68,6 +92,19 @@ export function Settlement() {
     if (tab === 'payouts') api<Stl>('/api/finance/settlement/settlements').then(setS, (e) => setMsg((e as Error).message));
     if (tab === 'ledger') api<Accrual>(`/api/finance/settlement/accrual${period ? `?period=${period}` : ''}`).then(setAc, (e) => setMsg((e as Error).message));
   }, [period, tab]);
+  const rperiod = qs.get('rperiod') || '';
+  useEffect(() => {
+    if (tab === 'reimbursements') api<Reimb>(`/api/finance/settlement/reimbursements${rperiod ? `?period=${rperiod}` : ''}`).then(setRb, (e) => setMsg((e as Error).message));
+  }, [tab, rperiod]);
+  useEffect(() => {
+    if (tab !== 'reimbursements') return;
+    const p = new URLSearchParams({ status: leadStatus });
+    if (lshop) p.set('shop', lshop);
+    api<Leads>(`/api/finance/settlement/reimbursements/leads?${p}`).then(setLeads, (e) => setMsg((e as Error).message));
+  }, [tab, leadStatus, lshop]);
+  const showLines = (title: string, q: Record<string, string>) => {
+    api<RLine[]>(`/api/finance/settlement/reimbursements/lines?${new URLSearchParams(q)}`).then((rows) => setRlines({ title, rows }), (e) => setMsg((e as Error).message));
+  };
   useEffect(() => {
     if (tab !== 'ledger' || !ac?.period) return;
     const p = new URLSearchParams({ status: lstatus, limit: '200' });
@@ -87,6 +124,7 @@ export function Settlement() {
     ['breakdown', '费用构成'],
     ['payouts', '结算批次与回款'],
     ['ledger', '逐单计提台账'],
+    ['reimbursements', 'FBA 赔偿'],
     ['issues', `待处理${sm ? `（${sm.unmatched + sm.unclassified + (d?.integrity.badRows ? 1 : 0)}）` : ''}`],
   ];
   return (
@@ -276,6 +314,155 @@ export function Settlement() {
                 </tbody>
               </table>
             </div>
+          )}
+        </>
+      )}
+
+      {tab === 'reimbursements' && rb && !rb.period && <p className="notice">还没有赔偿数据。请在导入中心选择“FBA 赔偿报告（亚马逊）”，批次标签填店铺编码；接了 SP-API 的店铺由连接器每天拉取。</p>}
+      {tab === 'reimbursements' && rb?.period && rb.reconcile && (
+        <>
+          <p className="small muted">
+            FBA 赔偿报告（GET_FBA_REIMBURSEMENTS_DATA）按批准日归月。现金赔偿与结算交易里归入“FBA库存赔偿”的行按 店铺 + MSKU + 金额 逐笔对上，过账日在批准日前 3 天到后 {rb.params.post_lag_days} 天内；
+            库存赔偿（补回库存）没有现金，不进结算。参数在<Link to="/platform/config?type=settlement_settings">结算对账参数</Link>的 reimbursement 段（当前 {rb.source}）。
+          </p>
+          <div className="form-row">
+            赔偿批准月 <select value={rb.period} onChange={(e) => set('rperiod', e.target.value)}>{rb.periods.map((p) => <option key={p}>{p}</option>)}</select>
+            <Link to="/platform/ingest">导入 FBA 赔偿报告（批次标签填店铺编码）</Link>
+          </div>
+          <div className="stats">
+            <div className="stat">赔偿金额<b>{money(rb.shops.reduce((t, x) => t + x.amountCny, 0))}</b><span className="small">{rb.currency ?? 'CNY'}，{rb.shops.reduce((t, x) => t + x.lines, 0)} 行</span></div>
+            <div className="stat">赔偿件数<b>{rb.shops.reduce((t, x) => t + x.qtyCash + x.qtyInventory, 0)}</b><span className="small">现金 {rb.shops.reduce((t, x) => t + x.qtyCash, 0)} · 补库存 {rb.shops.reduce((t, x) => t + x.qtyInventory, 0)}</span></div>
+            <div className={`stat ${rb.reconcile.summary.missing + rb.reconcile.summary.orphans ? 'warn' : ''}`}>
+              对账<b>{rb.reconcile.summary.matched} / {rb.reconcile.summary.lines}</b>
+              <span className="small">待结算 {rb.reconcile.summary.pending} · 未找到 {rb.reconcile.summary.missing} · 结算有报告无 {rb.reconcile.summary.orphans}</span>
+            </div>
+            <div className={`stat ${leads?.shops.some((x) => x.eligible) ? 'warn' : ''}`}>
+              待索赔线索<b>{leads?.shops.reduce((t, x) => t + x.eligible, 0) ?? '…'}</b>
+              <span className="small">退款未退货也未赔偿、已满 {rb.params.claim_after_days} 天</span>
+            </div>
+          </div>
+          <h3>按店铺</h3>
+          <table className="compact">
+            <thead><tr><th>店铺</th><th>币种</th><th className="num">行数</th><th className="num">原币金额</th><th className="num">其中冲回</th><th className="num">{rb.currency ?? 'CNY'}</th><th className="num">现金件数</th><th className="num">补库存件数</th></tr></thead>
+            <tbody>
+              {rb.shops.map((x) => (
+                <tr key={x.shop}>
+                  <td><a href="#" onClick={(e) => { e.preventDefault(); showLines(`${x.shop} · ${rb.period}`, { period: rb.period!, shop: x.shop }); }}>{x.shop}</a></td>
+                  <td>{x.currency}</td><td className="num">{x.lines}</td><td className="num">{money(x.amount)}</td><td className="num">{x.reversal ? money(x.reversal) : ''}</td>
+                  <td className="num">{money(x.amountCny)}</td><td className="num">{x.qtyCash}</td><td className="num">{x.qtyInventory}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h3>按原因</h3>
+          <table className="compact">
+            <thead><tr><th>原因归类</th><th>亚马逊原因代码</th><th className="num">行数</th><th className="num">{rb.currency ?? 'CNY'}</th><th className="num">现金件数</th><th className="num">补库存件数</th></tr></thead>
+            <tbody>
+              {rb.reasons.map((x) => (
+                <tr key={x.group}>
+                  <td><a href="#" onClick={(e) => { e.preventDefault(); showLines(`${x.group} · ${rb.period}`, { period: rb.period!, group: x.group }); }}>{x.group}</a></td>
+                  <td className="small muted">{x.reasons.join('、')}</td><td className="num">{x.lines}</td><td className="num">{money(x.amountCny)}</td><td className="num">{x.qtyCash}</td><td className="num">{x.qtyInventory}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h3>按父 ASIN</h3>
+          <table className="compact">
+            <thead><tr><th>父 ASIN</th><th className="num">行数</th><th className="num">现金件数</th><th className="num">补库存件数</th><th className="num">原币金额</th></tr></thead>
+            <tbody>
+              {rb.parents.map((x) => (
+                <tr key={x.parentAsin ?? ''}><td>{x.parentName ?? x.parentAsin ?? <span className="warn">未匹配父 ASIN</span>}</td><td className="num">{x.lines}</td><td className="num">{x.qtyCash}</td><td className="num">{x.qtyInventory}</td><td className="num">{money(x.amount)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          {rlines && (
+            <>
+              <h3>赔偿明细：{rlines.title} <span className="muted small">{rlines.rows.length} 行</span> <button onClick={() => setRlines(null)}>收起</button></h3>
+              <div className="table-wrap">
+                <table className="compact">
+                  <thead><tr><th>批准日</th><th>赔偿编号</th><th>案例号</th><th>订单号</th><th>原因</th><th>MSKU</th><th className="num">现金件数</th><th className="num">补库存件数</th><th className="num">金额</th><th>原赔偿</th></tr></thead>
+                  <tbody>
+                    {rlines.rows.map((x) => (
+                      <tr key={x.id}>
+                        <td className="small">{x.approvalDate}</td><td className="small">{x.reimbursementId}</td><td className="small">{x.caseId}</td><td className="small">{x.orderId}</td><td className="small">{x.reason}</td>
+                        <td>{x.msku}</td><td className="num">{x.qtyCash || ''}</td><td className="num">{x.qtyInventory || ''}</td><td className="num">{money(x.amount)} {x.currency}</td><td className="small muted">{x.originalId}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+          <h3>现金赔偿 ↔ 结算交易 <span className="muted small">结算候选窗口 {rb.reconcile.window.from} ~ {rb.reconcile.window.to}</span></h3>
+          <div className="table-wrap">
+            <table className="compact">
+              <thead><tr><th>店铺</th><th>批准日</th><th>赔偿编号</th><th>原因</th><th>MSKU</th><th className="num">金额</th><th>状态</th><th>结算编号</th><th>过账日</th><th className="num">间隔天数</th></tr></thead>
+              <tbody>
+                {rb.reconcile.lines.map((x) => (
+                  <tr key={x.id} className={x.status === 'missing' ? 'warn' : ''}>
+                    <td>{x.shop}</td><td className="small">{x.approvalDate}</td><td className="small">{x.reimbursementId}</td><td className="small">{x.reason}</td><td>{x.msku}</td>
+                    <td className="num">{money(x.amount)} {x.currency}</td><td><span className={`badge ${RSTATUS[x.status][1]}`}>{RSTATUS[x.status][0]}</span></td>
+                    <td className="small">{x.settlementId ?? (x.status === 'pending' ? `结算数据截至 ${x.settlementCutoff ?? '—'}` : '')}</td><td className="small">{x.postedDate ?? ''}</td><td className="num">{x.lagDays ?? ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {rb.reconcile.orphans.length > 0 && (
+            <>
+              <h4>结算里有、赔偿报告里没有（{money(rb.reconcile.summary.orphanAmount)}）</h4>
+              <p className="small muted">通常是赔偿报告没下载全（时间窗不够），补导入覆盖该日期的赔偿报告即可。</p>
+              <table className="compact">
+                <thead><tr><th>店铺</th><th>过账日</th><th>结算编号</th><th>MSKU</th><th>描述</th><th className="num">金额</th></tr></thead>
+                <tbody>
+                  {rb.reconcile.orphans.map((x) => (
+                    <tr key={x.id}><td>{x.shop}</td><td className="small">{x.posted}</td><td className="small">{x.settlementId}</td><td>{x.msku}</td><td className="small">{x.description}</td><td className="num">{money(x.amount)}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+          <h3>待索赔线索：FBA 退款后未退货、也未赔偿</h3>
+          <p className="small muted">
+            买家退款后 {rb.params.claim_after_days} 天仍未退回（FBA 退货报告里没有该订单）、赔偿报告里也没有该订单的，可在 Seller Central 申请赔偿；退款超过 {rb.params.claim_until_days} 天视为过期（以 Seller Central 当期政策为准）。
+            依赖客服模块的 FBA 退货报告：某店铺退款满 30 天的订单里，能在退货报告中找到的不足 20%，视为退货数据不全，不出线索。
+          </p>
+          {leads && (
+            <>
+              <table className="compact">
+                <thead><tr><th>店铺</th><th className="num">FBA 退款订单</th><th className="num">满 30 天</th><th className="num">其中已退货</th><th>退货数据</th><th className="num">可申请</th><th className="num">观察中</th><th className="num">已过期</th><th className="num">可申请金额（原币）</th></tr></thead>
+                <tbody>
+                  {leads.shops.map((g) => (
+                    <tr key={g.shop} className={!g.usable ? 'warn' : ''}>
+                      <td>{g.shop}</td><td className="num">{g.refunds}</td><td className="num">{g.matured}</td><td className="num">{g.returnedMatured}{g.returnRate != null ? `（${(g.returnRate * 100).toFixed(0)}%）` : ''}</td>
+                      <td className="small">{g.usable ? '可用' : '不全，未出线索'}</td><td className="num">{g.eligible}</td><td className="num">{g.waiting}</td><td className="num">{g.expired}</td><td className="num">{money(g.eligibleAmount)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div className="tabs">
+                {Object.entries(LSTATUS).map(([k, n]) => <button key={k} className={leadStatus === k ? 'on' : ''} onClick={() => set('leads', k)}>{n}</button>)}
+                {lshop && <button onClick={() => set('shop', '')}>全部店铺（当前 {lshop}）</button>}
+              </div>
+              {leads.rows.length ? (
+                <div className="table-wrap">
+                  <p className="small muted">共 {leads.total} 单{leads.total > leads.rows.length ? `，显示前 ${leads.rows.length} 单` : ''}</p>
+                  <table className="compact">
+                    <thead><tr><th>店铺</th><th>订单号</th><th>MSKU</th><th>退款日</th><th className="num">退款金额</th><th className="num">数量</th><th className="num">已过天数</th><th>可申请日</th><th>截止日</th><th>状态</th></tr></thead>
+                    <tbody>
+                      {leads.rows.map((x) => (
+                        <tr key={`${x.shop}|${x.orderId}|${x.msku}`}>
+                          <td>{x.shop}</td>
+                          <td className="small"><a href="#" onClick={(e) => { e.preventDefault(); drill(`订单 ${x.orderId}`, { orderId: x.orderId }); }}>{x.orderId}</a></td>
+                          <td>{x.msku}</td><td className="small">{x.refundDate}</td><td className="num">{money(x.amount)}</td><td className="num">{x.qty}</td><td className="num">{x.ageDays}</td>
+                          <td className="small">{x.claimFrom}</td><td className="small">{x.claimUntil}</td><td>{LSTATUS[x.status]}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : <p className="muted">无。</p>}
+            </>
           )}
         </>
       )}

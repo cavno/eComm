@@ -92,7 +92,9 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
       'sp_fba_inventory',
       'sp_fba_returns',
       'sp_feedback',
+      'sp_listings_all',
       'sp_mfn_returns',
+      'sp_reimbursements',
       'sp_review_topics',
       'sp_review_trends',
     ]);

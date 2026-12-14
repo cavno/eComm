@@ -37,8 +37,8 @@ export async function compare(c: PoolClient, importer: Importer, p: Prepared) {
     p.parsed.scopes,
   ]);
   const same = await c.query<{ id: string }>(
-    `SELECT id FROM platform_ingest.batches WHERE importer = $1 AND file_sha256 = $2 AND status = 'active' ORDER BY id`,
-    [importer.code, p.sha256],
+    `SELECT id FROM platform_ingest.batches WHERE importer = $1 AND file_sha256 = $2 AND label = $3 AND status = 'active' ORDER BY id`,
+    [importer.code, p.sha256, p.label],
   );
   return { duplicates: dup.rows[0].n, isolateWouldDeactivate: iso.rows[0].n, sameFileBatches: same.rows.map((r) => Number(r.id)) };
 }

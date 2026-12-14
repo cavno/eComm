@@ -48,6 +48,7 @@ import { Analysis } from './pages/Analysis';
 import { Settlement } from './pages/Settlement';
 import { Supply } from './pages/Supply';
 import { Cs } from './pages/Cs';
+import { ListingChanges } from './pages/ListingChanges';
 import { OrgSwitch } from './pages/OrgSwitch';
 import './styles.css';
 
@@ -106,6 +107,7 @@ function App() {
         <Route path="finance/settlement" element={<Settlement />} />
         <Route path="supply" element={<Supply />} />
         <Route path="cs" element={<Cs />} />
+        <Route path="listing/changes" element={<ListingChanges />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
