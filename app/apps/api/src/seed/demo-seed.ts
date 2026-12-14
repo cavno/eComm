@@ -24,6 +24,8 @@ import { shipmentsImporter } from '../l2/finance/shipments.importer';
 import { DEFAULT_SETTLEMENT_SETTINGS, SETTLEMENT_SETTINGS } from '../l2/finance/settlement.logic';
 import { fbaStockImporter, inboundImporter, localStockImporter, purchaseImporter, supplierImporter } from '../l2/supply/supply.importers';
 import { DEFAULT_SUPPLIER_SCORING, SUPPLIER_SCORING } from '../l2/supply/supply.config';
+import { accountHealthImporter, fbaReturnsImporter, feedbackImporter, mfnReturnsImporter } from '../l2/cs/cs.importers';
+import { CS_SETTINGS, CsSettings, DEFAULT_CS_SETTINGS } from '../l2/cs/cs.config';
 import { DEFAULT_LIFECYCLE_RULES, G0_ITEMS, LaunchParams, LIFECYCLE_RULES } from '../l2/lifecycle/lifecycle.logic';
 
 /**
@@ -642,6 +644,40 @@ export async function importStage3cDemo(pool: Pool, dir: string, log: (m: string
     c.release();
   }
   await runJobs(pool, dir, DEMO_SUPPLY_FILES, log);
+}
+
+/** 阶段 3 ③：客服与账户健康（gen_stage3d.py 生成，虚构，SP-API 报告原格式）。批次标签 = 店铺编码。 */
+export const DEMO_CS_FILES: [Importer, string, string][] = [
+  [feedbackImporter, 'cs_feedback_toys_2026-09_11.txt', '玩具店-US'],
+  [feedbackImporter, 'cs_feedback_lights_2026-09_11.txt', '灯具店-US'],
+  [fbaReturnsImporter, 'cs_fba_returns_toys_2026-09_11.txt', '玩具店-US'],
+  [fbaReturnsImporter, 'cs_fba_returns_lights_2026-09_11.txt', '灯具店-US'],
+  [mfnReturnsImporter, 'cs_mfn_returns_lights_2026-09_11.txt', '灯具店-US'],
+  ...(['2026-09', '2026-10', '2026-11'] as const).flatMap((p) =>
+    (['toys', 'lights'] as const).flatMap((t) => {
+      const shop = t === 'toys' ? '玩具店-US' : '灯具店-US';
+      return [
+        [accountHealthImporter, `cs_health_v2_${t}_${p}.json`, shop],
+        [accountHealthImporter, `cs_health_v1_${t}_${p}.xml`, shop],
+      ] as [Importer, string, string][];
+    }),
+  ),
+];
+/** Demo 客服参数：玩具店 → E602 许客服，灯具店 → E603 何客服；客服经理 E601 不登记店铺（按全部店铺取数）。 */
+export const DEMO_CS_SETTINGS: CsSettings = { ...DEFAULT_CS_SETTINGS, shop_agents: { '玩具店-US': ['E602'], '灯具店-US': ['E603'] }, return_rate_alert: 0.06 };
+export async function importStage3dDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    if (await seedConfig(c, CS_SETTINGS, 'CS', '客服参数', DEMO_CS_SETTINGS, '阶段 3 ③ / SP-API 接入评估 §2')) log('[seed] 已发布客服参数 CS v1');
+    await c.query('COMMIT');
+  } catch (e) {
+    await c.query('ROLLBACK');
+    throw e;
+  } finally {
+    c.release();
+  }
+  await runJobs(pool, dir, DEMO_CS_FILES, log);
 }
 
 interface DemoTicket {

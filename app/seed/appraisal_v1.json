@@ -862,22 +862,30 @@
     ],
     "intent": {
      "encourages": "及时、有效地响应客户",
-     "risks": "快速但无效的回复（以负面反馈率对冲）"
+     "risks": "快速但无效的回复（以负面反馈率对冲）；只回复好处理的差评（Feedback 回复率与差评数一起看）"
     },
     "items": [
      {
       "code": "msg_reply",
-      "name": "消息及时回复率",
-      "source": "manual",
+      "name": "消息 24 小时回复率（负责店铺）",
+      "source": "input",
+      "input": {
+       "type": "客服",
+       "key": "消息24小时回复率"
+      },
       "rule": "gate",
       "weight": 25,
-      "target": 1.0,
+      "target": 0.9,
       "format": "ratio"
      },
      {
       "code": "review_handle",
-      "name": "Review 及时处理率",
-      "source": "manual",
+      "name": "差评 / 中评回复率（Feedback，负责店铺）",
+      "source": "input",
+      "input": {
+       "type": "客服",
+       "key": "Feedback回复率"
+      },
       "rule": "higher",
       "weight": 25,
       "target": 0.95,
@@ -888,7 +896,7 @@
      },
      {
       "code": "email_reply",
-      "name": "邮件及时回复率",
+      "name": "邮件及时回复率（非亚马逊渠道，手工）",
       "source": "manual",
       "rule": "higher",
       "weight": 25,
@@ -900,8 +908,12 @@
      },
      {
       "code": "negative",
-      "name": "负面反馈率",
-      "source": "manual",
+      "name": "负面反馈率（负责店铺，亚马逊滚动窗口）",
+      "source": "input",
+      "input": {
+       "type": "客服",
+       "key": "负面反馈率"
+      },
       "rule": "lower",
       "weight": 25,
       "target": 0.01,
@@ -1129,6 +1141,136 @@
       "format": "ratio",
       "guards": [
        "ontime"
+      ]
+     },
+     {
+      "code": "manager",
+      "name": "上级评价",
+      "source": "qualitative",
+      "rule": "qualitative",
+      "weight": 10
+     }
+    ],
+    "grade_bands": [
+     [
+      110,
+      null,
+      "S"
+     ],
+     [
+      100,
+      110,
+      "A"
+     ],
+     [
+      85,
+      100,
+      "B"
+     ],
+     [
+      70,
+      85,
+      "C"
+     ],
+     [
+      null,
+      70,
+      "D"
+     ]
+    ],
+    "cap": 1.2
+   }
+  },
+  {
+   "code": "KPI-POS-09",
+   "name": "客服经理 KPI",
+   "params": {
+    "positions": [
+     "POS-09"
+    ],
+    "intent": {
+     "encourages": "账户健康与客户体验：订单缺陷率、团队回复时效、负面反馈与退货",
+     "risks": "压低 ODR 却放任退货（以退货率对冲）；只追回复速度不解决问题（以负面反馈率对冲）"
+    },
+    "items": [
+     {
+      "code": "odr",
+      "name": "订单缺陷率（全部店铺，亚马逊滚动窗口）",
+      "source": "input",
+      "input": {
+       "type": "客服",
+       "key": "订单缺陷率"
+      },
+      "rule": "lower",
+      "weight": 25,
+      "target": 0.005,
+      "format": "ratio",
+      "guards": [
+       "team_reply"
+      ]
+     },
+     {
+      "code": "team_reply",
+      "name": "团队消息 24 小时回复率",
+      "source": "input",
+      "input": {
+       "type": "客服",
+       "key": "消息24小时回复率"
+      },
+      "rule": "higher",
+      "weight": 20,
+      "target": 0.95,
+      "format": "ratio",
+      "guards": [
+       "negative"
+      ]
+     },
+     {
+      "code": "negative",
+      "name": "负面反馈率（全部店铺）",
+      "source": "input",
+      "input": {
+       "type": "客服",
+       "key": "负面反馈率"
+      },
+      "rule": "lower",
+      "weight": 15,
+      "target": 0.01,
+      "format": "ratio",
+      "guards": [
+       "odr"
+      ]
+     },
+     {
+      "code": "return_rate",
+      "name": "退货率（全部店铺）",
+      "source": "input",
+      "input": {
+       "type": "客服",
+       "key": "退货率"
+      },
+      "rule": "lower",
+      "weight": 15,
+      "target": 0.05,
+      "format": "ratio",
+      "guards": [
+       "fb_reply"
+      ]
+     },
+     {
+      "code": "fb_reply",
+      "name": "差评 / 中评回复率（Feedback）",
+      "source": "input",
+      "input": {
+       "type": "客服",
+       "key": "Feedback回复率"
+      },
+      "rule": "higher",
+      "weight": 15,
+      "target": 0.95,
+      "format": "ratio",
+      "guards": [
+       "negative"
       ]
      },
      {

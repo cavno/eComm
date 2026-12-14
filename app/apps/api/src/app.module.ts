@@ -25,6 +25,7 @@ import { KeywordsModule } from './l2/keywords/keywords.module';
 import { MarketingModule } from './l2/marketing/marketing.module';
 import { FinanceModule } from './l2/finance/finance.module';
 import { SupplyModule } from './l2/supply/supply.module';
+import { CsModule } from './l2/cs/cs.module';
 import { PlanningModule } from './l3/planning/planning.module';
 import { StrategyModule } from './l3/strategy/strategy.module';
 import { AttributionModule } from './l3/attribution/attribution.module';
@@ -68,6 +69,7 @@ export class AppModule {
         MarketingModule,
         FinanceModule,
         SupplyModule,
+        CsModule,
         PlanningModule,
         StrategyModule,
         AttributionModule,

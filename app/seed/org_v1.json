@@ -928,7 +928,8 @@
    "incentive": "DEMO-BONUS-01",
    "data_scope": "all",
    "roles": [
-    "employee"
+    "employee",
+    "customer_service"
    ],
    "duties": [
     {
@@ -1035,7 +1036,8 @@
    "incentive": "DEMO-BONUS-01",
    "data_scope": "own",
    "roles": [
-    "employee"
+    "employee",
+    "customer_service"
    ],
    "duties": [
     {

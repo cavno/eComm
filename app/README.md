@@ -1,6 +1,6 @@
 # eComm OS · 应用代码
 
-按 [PRD v2.0](../docs/prd/02_eComm_OS_PRD_v2.0.md) 实现的模块化单体。当前进度：**M4 完成**（配置治理 · 业绩归属引擎 · 提成引擎，Demo 金标准 10 / 11 / 13 号逐行一致）；**M5（上）绩效考核**、**M5（下）员工提成明细下钻、提成申诉与发放批次**完成（演示完整月度核算流程）；**M6 战略与组合（战略意图、组合角色、资源额度、月度组合评审联动）、经营驾驶舱、激励健康度**完成，MVP 里程碑 M1–M6 全部交付；阶段 2 **月度复盘包与行动项**、**日粒度广告与发货口径接入**完成；MVP 补齐 **待办中心** 与 **目标分解** 完成；阶段 2 **任务工单**、**认证档案与到期阻断** 完成；阶段 2 **规则引擎**、**广告策略包**、**生命周期**、**预测与补货**、**关键词规则包**、**站外营销（D13）**、**战略地图**、**产品主数据治理**、**自助分析**、**组织切换预演** 完成，阶段 2 除领星 OpenAPI 外全部交付；阶段 3 只读切片 ① **结算中心** 完成（结算交易导入、费用项归类与对账、回款跟踪、逐单计提台账与在途 / 延迟结算拆分）；② **供应链只读镜像与供应商绩效** 完成（领星采购单 / 入库单 / 供应商 / 库存导入，供应商与采购员绩效，库存镜像；供应链指标按岗位接入考核，补货建议采纳率，库存资金对照资源额度）。
+按 [PRD v2.0](../docs/prd/02_eComm_OS_PRD_v2.0.md) 实现的模块化单体。当前进度：**M4 完成**（配置治理 · 业绩归属引擎 · 提成引擎，Demo 金标准 10 / 11 / 13 号逐行一致）；**M5（上）绩效考核**、**M5（下）员工提成明细下钻、提成申诉与发放批次**完成（演示完整月度核算流程）；**M6 战略与组合（战略意图、组合角色、资源额度、月度组合评审联动）、经营驾驶舱、激励健康度**完成，MVP 里程碑 M1–M6 全部交付；阶段 2 **月度复盘包与行动项**、**日粒度广告与发货口径接入**完成；MVP 补齐 **待办中心** 与 **目标分解** 完成；阶段 2 **任务工单**、**认证档案与到期阻断** 完成；阶段 2 **规则引擎**、**广告策略包**、**生命周期**、**预测与补货**、**关键词规则包**、**站外营销（D13）**、**战略地图**、**产品主数据治理**、**自助分析**、**组织切换预演** 完成，阶段 2 除领星 OpenAPI 外全部交付；阶段 3 只读切片 ① **结算中心** 完成（结算交易导入、费用项归类与对账、回款跟踪、逐单计提台账与在途 / 延迟结算拆分）；② **供应链只读镜像与供应商绩效** 完成（领星采购单 / 入库单 / 供应商 / 库存导入，供应商与采购员绩效，库存镜像；供应链指标按岗位接入考核，补货建议采纳率，库存资金对照资源额度）；③ **客服与账户健康（第一批）** 完成（按亚马逊 SP-API 报告原格式导入 Feedback、FBA / 自发货退货、卖家绩效 V2 / V1，客服岗位考核取数）。数据源方向改为亚马逊官方 SP-API，见 [SP-API 接入评估](../docs/prd/04_SP-API接入评估.md)。
 
 ## 结构
 
@@ -33,6 +33,7 @@ app/
 │   └── src/l3/strategy        L3 战略与组合：战略意图（strategy_intent）与资源额度（resource_quota，合计受资金总上限约束）为配置类型；组合角色按月生效；月度组合评审分级批准（总监 / 总经理），批准后联动额度草案、下期目标草案（发布为目标版本，行上记录角色）、激励适用范围（方案 apply_roles）；战略地图（平衡计分卡四层面 18 个 KPI 自动取数、因果链，目标取战略意图的 scorecard）
 │   └── src/l2/finance         L2 财务 · 结算中心（D11，阶段 3 ①只读切片）：导入器 settlement_txn（Date Range Transaction Report）与 settlement_v2（结算报告 Flat File V2），批次标签 = 店铺编码；配置 settlement_settings（汇率、容差、类型 + 描述 + 列 → 42 列费用项规则）；在数据库内按 (店铺, MSKU, 类型, 描述) 聚合后归类，与销售明细逐店铺 / 父 ASIN × 月对账；结算批次与回款；未匹配 MSKU 经 MdmQualityRegistry 登记；逐单计提台账（导入器 fba_shipments，AccrualService 在 SQL 内配对发货 ↔ 结算，待办 settlement_overdue）
 │   └── src/l3/analysis        L3 自助分析：基于指标中心口径的透视（行 ≤ 3、列 1 个维度，负责人 / 归属角色按业绩归属份额拆分），下钻到销售明细，保存 / 共享视图（l3_analysis.views），导出 XLSX
+│   └── src/l2/cs              L2 客服与账户健康（D10，阶段 3 ③）：SP-API 报告原格式导入器 sp_feedback / sp_fba_returns / sp_mfn_returns / sp_account_health（V2 JSON、V1 XML 由导入中心展开为“路径, 值”），批次标签 = 店铺编码；配置 cs_settings（店铺负责客服、回复时限、差评待办天数、退货率警戒线、退货原因归类）；待办 cs_feedback_open；专项指标“客服”
 │   └── src/l2/supply          L2 供应链只读镜像（D7 采购 / D8 仓储，阶段 3 ②）：领星导入器 lx_purchase / lx_inbound（父项行下跟子项行，或父项 + 子项同一行）/ lx_supplier / lx_fba_stock / lx_local_stock（快照，批次标签 = 快照日期）；配置 supplier_scoring；供应商 / 采购员绩效（准时、到货、合格、降本、评分）与库存镜像（库龄、冗余、可售天数、周转）
 │   └── src/l3/attribution     L3 业绩归属引擎：规则来自配置治理（attribution_rule），结果逐行落库并记录口径，与 11 号逐行一致；口径差异对账（结算 vs 发货，按人 / 父 ASIN，按原因分解，持续同向告警）
 │   └── src/l3/performance     L3 绩效：考核方案（appraisal_scheme，成对指标校验）、考核单流程（取数冻结 → 自评 → 评分 → 校准 → 发布 → 确认 / 申诉 → 归档）；归档等级优先于导入的考核结果
@@ -41,7 +42,7 @@ app/
 ├── seed/org_v1.json     组织版本 V1：12 个组织单元、19 个岗位、98 条职责与首版落点
 ├── seed/demo_products.json  Demo 父 ASIN 上架月份
 ├── seed/appraisal_v1.json   6 个岗位考核方案（配置基线 V1.1 第 2 节，按 PRD v2.0 §6.2 补护栏）
-├── seed/demo/           阶段 2 Demo（虚构）：广告日报、发货口径销售明细（gen_stage2.py 由 04 号推导）；任务工单与认证档案（gen_stage2b.py）；市场与品牌拆分、新品作战周报（gen_stage2c.py）；月度需求与流量、库存快照（gen_stage2d.py）；SP 搜索词报告（gen_stage2d_kw.py，规则包词库在 seed/keyword_packs_v1.json）；站外归因明细、邮件发送、会员与私域（gen_stage2e.py，营销活动在 demo-seed.ts 的 DEMO_CAMPAIGNS）；产品主数据治理的 SPU、两个未挂父体的新变体与一条待审批申请（demo-seed.ts 的 importStage2fDemo）；阶段 3 亚马逊结算交易明细（gen_stage3a.py 由 04 号 2026-11 反推，美元，汇率 7.10）与 FBA 发货报告（gen_stage3b.py 由结算交易反推，个人信息列为空）；领星采购单、入库单、供应商、FBA 库存与本地库存快照（gen_stage3c.py，供应商均为虚构）
+├── seed/demo/           阶段 2 Demo（虚构）：广告日报、发货口径销售明细（gen_stage2.py 由 04 号推导）；任务工单与认证档案（gen_stage2b.py）；市场与品牌拆分、新品作战周报（gen_stage2c.py）；月度需求与流量、库存快照（gen_stage2d.py）；SP 搜索词报告（gen_stage2d_kw.py，规则包词库在 seed/keyword_packs_v1.json）；站外归因明细、邮件发送、会员与私域（gen_stage2e.py，营销活动在 demo-seed.ts 的 DEMO_CAMPAIGNS）；产品主数据治理的 SPU、两个未挂父体的新变体与一条待审批申请（demo-seed.ts 的 importStage2fDemo）；阶段 3 亚马逊结算交易明细（gen_stage3a.py 由 04 号 2026-11 反推，美元，汇率 7.10）与 FBA 发货报告（gen_stage3b.py 由结算交易反推，个人信息列为空）；领星采购单、入库单、供应商、FBA 库存与本地库存快照（gen_stage3c.py，供应商均为虚构）；SP-API 格式的 Feedback、FBA / 自发货退货、卖家绩效 V2 JSON 与 V1 XML（gen_stage3d.py，退货量取 04 号退款量）
 ├── apps/web        React 平台壳：登录、L4→L1 分层菜单、工作台、工具页、平台管理页
 ├── docker-compose.yml   本地一键启动（PostgreSQL + 应用）
 └── Dockerfile
@@ -186,6 +187,19 @@ pnpm test                       # 后端端到端测试（每次重建测试库�
   - 提成核算仍用 08 号导入的“采购指标”（金标准不变）；两者口径可在考核取数页对照。
 - **补货建议采纳** `/supply?tab=adoption`：需求预测里确认的补货建议，与确认后 `adoption_window_days`（缺省 30 天，在供应商评分参数中）内该父 ASIN 的采购单对照；采纳量 = min(下单量, 确认量)，超量 20% 标出。
 - **库存资金与额度** `/supply?tab=capital`：在库 + 在途 + 已下单 = FBA 库存成本 + FBA 在途 ×（采购 + 头程）+ 本地 / 海外仓库存成本 + 未到货采购金额，按父 ASIN / 事业部对照资源额度（≥ 90% 接近、> 100% 超额度，接口 `/api/strategy/inventory-capital`），公司合计进入战略地图“库存资金占用”，目标取战略意图的最大库存资金占用。
+
+### 客服与账户健康（阶段 3 ③，第一批）
+
+数据源按 [SP-API 接入评估](../docs/prd/04_SP-API接入评估.md) 改为亚马逊官方 SP-API。本批先按报告原格式做文件导入（Seller Central 下载的同格式文件即可用），连接器上线后自动拉取同一格式、交给同一个导入器。SP-API 不提供买家消息原文和单条 Review，这里只取回复时效、Feedback、退货与账户健康。
+
+- **导入器**（批次标签 = 店铺编码）：
+  - `sp_feedback` 店铺 Feedback（GET_SELLER_FEEDBACK_DATA，只含 1–3 星）：Rater Email 丢弃；同一订单后续报告补上“你的回复”时多存一行，查询取有回复的最新一行，直接再导入即可。
+  - `sp_fba_returns` FBA 退货（GET_FBA_FULFILLMENT_CUSTOMER_RETURNS_DATA）与 `sp_mfn_returns` 自发货退货（GET_FLAT_FILE_RETURNS_DATA_BY_RETURN_DATE，33 列，含 A-to-Z 标记与 SafeT）同表 `l2_cs.returns`。
+  - `sp_account_health` 卖家绩效：V2 上传 .json 原文件（ODR AFN / MFN、A-to-Z、拒付、差评、迟发、取消、有效追踪、政策违规、账户状态），V1 上传 .xml 原文件（买家消息回复时效）。导入中心把 JSON / XML 展开为“路径, 值”两列，按站点拆分，快照日取报告期截止日；报告无日期时批次标签写 `店铺@YYYY-MM-DD`。
+- **客服看板** `/cs`：店铺总览（ODR、A-to-Z、负面反馈率、24 小时回复率、Feedback 回复率与待回复数、退货率与质量类占比）；Feedback 清单；退货按父 ASIN 对照销量（≥ 警戒线标红，原因归类、主要原因、A-to-Z 明细）；账户健康趋势；考核取数。
+- **待办** `cs_feedback_open`：期限内未回复的差评 / 中评按店铺派给负责客服（`cs_settings.shop_agents`，未登记的店铺派给全体客服）；下一份 Feedback 报告带回回复后自动消除。
+- **考核取数**：专项指标类型“客服”（l3/performance/cs.kpi.ts），按负责店铺取数，没有登记店铺的客服按全部店铺。英语客服 KPI-POS-10 的消息回复率、Feedback 回复率、负面反馈率改为自动取数（邮件及时回复率保留手工，用于非亚马逊渠道）；新增客服经理 KPI-POS-09（ODR、团队回复率、负面反馈率、退货率、Feedback 回复率）。
+- 权限 `l2.cs.view`：新增角色 customer_service（挂 POS-09 / POS-10），以及运营经理、分析、采购、配置审批人。Demo 账号：E601 秦客服（客服经理）、E602 许客服（玩具店）、E603 何客服（灯具店）。
 
 ## 路线图
 

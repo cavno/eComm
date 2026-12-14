@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sellerPerformanceReports>
+  <sellerPerformanceReport>
+    <marketplaceId>ATVPDKIKX0DER</marketplaceId>
+    <reportingDateRange>
+      <reportingDateFrom>2026-11-01</reportingDateFrom>
+      <reportingDateTo>2026-11-30</reportingDateTo>
+    </reportingDateRange>
+    <buyerSellerContactResponseTimeMetrics>
+      <averageResponseTimeInHours>7.9</averageResponseTimeInHours>
+      <responseUnder24Hours>380</responseUnder24Hours>
+      <responseTimeGreaterThan24Hours>8</responseTimeGreaterThan24Hours>
+      <noResponseForContactsOlderThan24Hours>1</noResponseForContactsOlderThan24Hours>
+    </buyerSellerContactResponseTimeMetrics>
+  </sellerPerformanceReport>
+</sellerPerformanceReports>
