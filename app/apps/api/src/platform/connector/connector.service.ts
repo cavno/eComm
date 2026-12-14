@@ -4,7 +4,7 @@ import { DbService } from '../db/db.service';
 import { commit, prepare } from '../ingest/engine';
 import { IngestRegistry } from '../ingest/ingest.registry';
 import { Credentials, SpApiClient, SpApiError, SpApiThrottled } from './spapi.client';
-import { REGION_ENDPOINT, SP_REPORTS, SpReport } from './spapi.reports';
+import { REGION_ENDPOINT, REVIEW_MARKETPLACES, SP_REPORTS, SpReport } from './spapi.reports';
 
 export interface Account {
   id: number;
@@ -28,6 +28,8 @@ interface Job {
   reportId: string | null;
   documentId: string | null;
   attempts: number;
+  /** mode = api 的子任务：{ asin, marketplaceId } */
+  params: { asin: string; marketplaceId: string } | null;
 }
 
 const MAX_ATTEMPTS = 5;
@@ -129,6 +131,18 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
     let n = 0;
     for (const a of (await this.accounts()).filter((x) => x.active)) {
       for (const r of this.enabled(a)) {
+        if (r.mode === 'api') {
+          // 每 everyDays 天一轮（按 UTC 日序号分桶），只在店铺有 Customer Feedback API 支持的站点时排
+          if (!a.marketplaceIds.some((m) => REVIEW_MARKETPLACES[m])) continue;
+          const bucket = Math.floor(end.getTime() / 86400_000 / (r.everyDays ?? 7));
+          const res = await this.db.query(
+            `INSERT INTO platform_connector.jobs(account_id, report_code, report_type, importer, plan_key, data_end)
+             VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT (plan_key) DO NOTHING RETURNING id`,
+            [a.id, r.code, r.reportType, r.importer, `${a.id}|${r.code}|p${bucket}`, end.toISOString()],
+          );
+          n += res.length;
+          continue;
+        }
         const start = new Date(end.getTime() - r.lookbackDays * 86400_000);
         const res = await this.db.query(
           `INSERT INTO platform_connector.jobs(account_id, report_code, report_type, importer, plan_key, data_start, data_end)
@@ -147,7 +161,7 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
   async tick(limit = 50) {
     const due = await this.db.query<Job>(
       `SELECT id, account_id AS "accountId", report_code AS "reportCode", report_type AS "reportType", importer, data_start AS "dataStart", data_end AS "dataEnd",
-              status, report_id AS "reportId", document_id AS "documentId", attempts
+              status, report_id AS "reportId", document_id AS "documentId", attempts, params
          FROM platform_connector.jobs WHERE status IN ('pending', 'requested', 'done') AND next_at <= now() ORDER BY next_at, id LIMIT $1`,
       [limit],
     );
@@ -184,6 +198,7 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
     const c = this.creds(a);
     const key = `${a.region}|${a.refreshTokenEnv}`;
     if (j.status === 'pending' && r.mode === 'list') return this.list(j, a, r, c, key);
+    if (r.mode === 'api') return j.params ? this.callApi(j, a, r, c, key) : this.fanOut(j, a, r);
     if (j.status === 'pending') {
       this.client.take('createReport', key);
       const req: { reportType: string; marketplaceIds: string[]; dataStartTime?: string; dataEndTime?: string } = { reportType: r.reportType, marketplaceIds: a.marketplaceIds };
@@ -227,16 +242,53 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
     await this.update(j.id, { status: n ? 'imported' : 'skipped', rows: n, error: n ? null : '没有新的结算报告' });
   }
 
+  /** 按 ASIN 的接口：店铺 Listing 的子 ASIN × 支持的站点各一个子任务（plan_key 按本任务去重），本任务记为已处理。 */
+  private async fanOut(j: Job, a: Account, r: SpReport) {
+    const markets = a.marketplaceIds.filter((m) => REVIEW_MARKETPLACES[m]);
+    const asins = (await this.db.query<{ asin: string }>(`SELECT DISTINCT asin FROM platform_mdm.listings WHERE shop_code = $1 AND asin ~ '^[A-Z0-9]{10}$' ORDER BY asin`, [a.shopCode])).map((x) => x.asin);
+    let n = 0;
+    for (const asin of asins)
+      for (const m of markets) {
+        const res = await this.db.query(
+          `INSERT INTO platform_connector.jobs(account_id, report_code, report_type, importer, plan_key, data_end, params)
+           VALUES ($1,$2,$3,$4,$5,$6,$7) ON CONFLICT (plan_key) DO NOTHING RETURNING id`,
+          [a.id, r.code, r.reportType, r.importer, `${a.id}|${r.code}|job${j.id}|${asin}|${m}`, j.dataEnd, JSON.stringify({ asin, marketplaceId: m })],
+        );
+        n += res.length;
+      }
+    await this.update(j.id, { status: n ? 'imported' : 'skipped', rows: n, error: n ? null : `主数据里没有店铺 ${a.shopCode} 的 Listing（子 ASIN）` });
+  }
+
+  private async callApi(j: Job, a: Account, r: SpReport, c: Credentials, key: string) {
+    const { asin, marketplaceId } = j.params!;
+    this.client.take('customerFeedback', key);
+    let body: string;
+    try {
+      body = await this.client.getRaw(c, a.region, r.path!.replace('{asin}', encodeURIComponent(asin)), { marketplaceId, ...(r.query ?? {}) });
+    } catch (e) {
+      // 404 / 400：该 ASIN 在该站点没有足够的 Review（亚马逊不返回主题），不是故障
+      if (e instanceof SpApiError && (e.status === 404 || e.status === 400)) return this.update(j.id, { status: 'skipped', rows: 0, error: `${asin} ${REVIEW_MARKETPLACES[marketplaceId]}：${e.message}` });
+      throw e;
+    }
+    const fileName = `${r.code}_${asin}_${REVIEW_MARKETPLACES[marketplaceId]}_${new Date(this.client.now()).toISOString().slice(0, 10)}${r.ext}`;
+    return this.importContent(j, r, fileName, Buffer.from(body, 'utf8'), '');
+  }
+
   private async importDoc(j: Job, a: Account, r: SpReport, c: Credentials, key: string) {
-    const importer = this.ingest.get(r.importer);
-    if (!importer) throw new SpApiError(`导入器 ${r.importer} 未登记`, 0, null);
     this.client.take('getReportDocument', key);
     const doc = await this.client.getReportDocument(c, a.region, j.documentId!);
     const content = await this.client.download(doc);
     const fileName = `${r.reportType}_${a.shopCode}_${j.documentId}${r.ext}`;
-    let p = await prepare(importer, { fileName, content, label: a.shopCode });
+    return this.importContent(j, r, fileName, content, a.shopCode);
+  }
+
+  /** 文件交给导入器（与手动上传同一引擎）：相同文件跳过，合并模式写入，记审计。 */
+  private async importContent(j: Job, r: SpReport, fileName: string, content: Buffer, label: string) {
+    const importer = this.ingest.get(r.importer);
+    if (!importer) throw new SpApiError(`导入器 ${r.importer} 未登记`, 0, null);
+    let p = await prepare(importer, { fileName, content, label });
     // 卖家绩效 V1 没有报告期日期时，以请求日为快照日
-    if (p.parsed.fatal && /快照日/.test(p.parsed.fatal) && j.dataEnd) p = await prepare(importer, { fileName, content, label: `${a.shopCode}@${new Date(j.dataEnd).toISOString().slice(0, 10)}` });
+    if (p.parsed.fatal && /快照日/.test(p.parsed.fatal) && j.dataEnd && label) p = await prepare(importer, { fileName, content, label: `${label}@${new Date(j.dataEnd).toISOString().slice(0, 10)}` });
     if (p.parsed.fatal || !p.parsed.rows.length) return this.update(j.id, { status: 'skipped', rows: 0, error: p.parsed.fatal ?? '报告里没有数据行' });
     const dup = await this.db.query<{ id: string }>(`SELECT id FROM platform_ingest.batches WHERE importer = $1 AND file_sha256 = $2 AND status = 'active' LIMIT 1`, [importer.code, p.sha256]);
     if (dup.length) return this.update(j.id, { status: 'imported', batch_id: Number(dup[0].id), rows: 0, error: '与已导入的文件相同，跳过' });
@@ -265,13 +317,13 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
     const accounts = await this.accounts();
     const jobs = await this.db.query(
       `SELECT j.id::int, a.shop_code AS "shopCode", j.report_code AS "reportCode", j.report_type AS "reportType", j.importer, j.status,
-              j.data_start AS "dataStart", j.data_end AS "dataEnd", j.batch_id::int AS "batchId", j.rows, j.attempts, j.next_at AS "nextAt", j.error,
+              j.data_start AS "dataStart", j.data_end AS "dataEnd", j.batch_id::int AS "batchId", j.rows, j.attempts, j.next_at AS "nextAt", j.error, j.params,
               j.created_at AS "createdAt", j.updated_at AS "updatedAt"
          FROM platform_connector.jobs j JOIN platform_connector.accounts a ON a.id = j.account_id ORDER BY j.created_at DESC, j.id DESC LIMIT 200`,
     );
     return {
       credentials: this.credentialsStatus(),
-      reports: SP_REPORTS.map((r) => ({ code: r.code, name: r.name, reportType: r.reportType, importer: r.importer, mode: r.mode, lookbackDays: r.lookbackDays })),
+      reports: SP_REPORTS.map((r) => ({ code: r.code, name: r.name, reportType: r.reportType, importer: r.importer, mode: r.mode, lookbackDays: r.lookbackDays, everyDays: r.everyDays ?? null })),
       accounts: accounts.map((a) => ({ ...a, tokenPresent: !!this.env[a.refreshTokenEnv] })),
       jobs,
     };

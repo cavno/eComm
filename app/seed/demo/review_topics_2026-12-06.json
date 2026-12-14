@@ -1,0 +1,2040 @@
+[
+ {
+  "asin": "B0TOYT01A0",
+  "itemName": "Kids LCD Writing Tablet (Style A)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-06T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "topics": {
+   "positiveTopics": [
+    {
+     "topic": "Easy to use",
+     "asinMetrics": {
+      "numberOfMentions": 127,
+      "occurrencePercentage": 25.31,
+      "starRatingImpact": 0.221
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 212,
+      "occurrencePercentage": 24.1,
+      "starRatingImpact": 0.21
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 18.3
+      },
+      "starRatingImpact": {
+       "allProducts": 0.126
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT01A0",
+       "numberOfMentions": 127
+      },
+      "leastMentions": {
+       "asin": "B0TOYT01B0",
+       "numberOfMentions": 85
+      }
+     },
+     "reviewSnippets": [
+      "So easy my 3 year old uses it alone.",
+      "Erase button works great."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "simple for toddlers",
+       "metrics": {
+        "numberOfMentions": 51,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "So easy my 3 year old uses it alone."
+       ]
+      },
+      {
+       "subtopic": "one-button erase",
+       "metrics": {
+        "numberOfMentions": 32,
+        "occurrencePercentage": 25
+       },
+       "reviewSnippets": [
+        "So easy my 3 year old uses it alone."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Keeps kids busy",
+     "asinMetrics": {
+      "numberOfMentions": 106,
+      "occurrencePercentage": 21.0,
+      "starRatingImpact": 0.189
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 176,
+      "occurrencePercentage": 20.0,
+      "starRatingImpact": 0.18
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 15.2
+      },
+      "starRatingImpact": {
+       "allProducts": 0.108
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT01A0",
+       "numberOfMentions": 106
+      },
+      "leastMentions": {
+       "asin": "B0TOYT01B0",
+       "numberOfMentions": 70
+      }
+     },
+     "reviewSnippets": [
+      "Perfect for road trips."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "great for travel",
+       "metrics": {
+        "numberOfMentions": 42,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Perfect for road trips."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Value for money",
+     "asinMetrics": {
+      "numberOfMentions": 59,
+      "occurrencePercentage": 11.65,
+      "starRatingImpact": 0.095
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 98,
+      "occurrencePercentage": 11.1,
+      "starRatingImpact": 0.09
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 12.0
+      },
+      "starRatingImpact": {
+       "allProducts": 0.054
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT01A0",
+       "numberOfMentions": 59
+      },
+      "leastMentions": {
+       "asin": "B0TOYT01B0",
+       "numberOfMentions": 39
+      }
+     },
+     "reviewSnippets": [
+      "Great price for two."
+     ],
+     "subtopics": []
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Screen too dim",
+     "asinMetrics": {
+      "numberOfMentions": 37,
+      "occurrencePercentage": 7.25,
+      "starRatingImpact": -0.074
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 61,
+      "occurrencePercentage": 6.9,
+      "starRatingImpact": -0.07
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 5.2
+      },
+      "starRatingImpact": {
+       "allProducts": -0.042
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT01A0",
+       "numberOfMentions": 37
+      },
+      "leastMentions": {
+       "asin": "B0TOYT01B0",
+       "numberOfMentions": 24
+      }
+     },
+     "reviewSnippets": [
+      "Lines are faint in daylight."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "hard to see in sunlight",
+       "metrics": {
+        "numberOfMentions": 15,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Lines are faint in daylight."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Lock button",
+     "asinMetrics": {
+      "numberOfMentions": 20,
+      "occurrencePercentage": 4.09,
+      "starRatingImpact": -0.042
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 34,
+      "occurrencePercentage": 3.9,
+      "starRatingImpact": -0.04
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 2.1
+      },
+      "starRatingImpact": {
+       "allProducts": -0.024
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT01A0",
+       "numberOfMentions": 20
+      },
+      "leastMentions": {
+       "asin": "B0TOYT01B0",
+       "numberOfMentions": 14
+      }
+     },
+     "reviewSnippets": [
+      "Lock switch slides too easily."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "erases by accident",
+       "metrics": {
+        "numberOfMentions": 8,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Lock switch slides too easily."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0TOYT01B0",
+  "itemName": "Kids LCD Writing Tablet (Style B)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-06T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "topics": {
+   "positiveTopics": [
+    {
+     "topic": "Easy to use",
+     "asinMetrics": {
+      "numberOfMentions": 85,
+      "occurrencePercentage": 22.41,
+      "starRatingImpact": 0.193
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 212,
+      "occurrencePercentage": 24.1,
+      "starRatingImpact": 0.21
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 18.3
+      },
+      "starRatingImpact": {
+       "allProducts": 0.126
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT01A0",
+       "numberOfMentions": 127
+      },
+      "leastMentions": {
+       "asin": "B0TOYT01B0",
+       "numberOfMentions": 85
+      }
+     },
+     "reviewSnippets": [
+      "So easy my 3 year old uses it alone.",
+      "Erase button works great."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "simple for toddlers",
+       "metrics": {
+        "numberOfMentions": 34,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "So easy my 3 year old uses it alone."
+       ]
+      },
+      {
+       "subtopic": "one-button erase",
+       "metrics": {
+        "numberOfMentions": 21,
+        "occurrencePercentage": 25
+       },
+       "reviewSnippets": [
+        "So easy my 3 year old uses it alone."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Keeps kids busy",
+     "asinMetrics": {
+      "numberOfMentions": 70,
+      "occurrencePercentage": 18.6,
+      "starRatingImpact": 0.166
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 176,
+      "occurrencePercentage": 20.0,
+      "starRatingImpact": 0.18
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 15.2
+      },
+      "starRatingImpact": {
+       "allProducts": 0.108
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT01A0",
+       "numberOfMentions": 106
+      },
+      "leastMentions": {
+       "asin": "B0TOYT01B0",
+       "numberOfMentions": 70
+      }
+     },
+     "reviewSnippets": [
+      "Perfect for road trips."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "great for travel",
+       "metrics": {
+        "numberOfMentions": 28,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Perfect for road trips."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Value for money",
+     "asinMetrics": {
+      "numberOfMentions": 39,
+      "occurrencePercentage": 10.32,
+      "starRatingImpact": 0.083
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 98,
+      "occurrencePercentage": 11.1,
+      "starRatingImpact": 0.09
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 12.0
+      },
+      "starRatingImpact": {
+       "allProducts": 0.054
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT01A0",
+       "numberOfMentions": 59
+      },
+      "leastMentions": {
+       "asin": "B0TOYT01B0",
+       "numberOfMentions": 39
+      }
+     },
+     "reviewSnippets": [
+      "Great price for two."
+     ],
+     "subtopics": []
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Screen too dim",
+     "asinMetrics": {
+      "numberOfMentions": 24,
+      "occurrencePercentage": 6.42,
+      "starRatingImpact": -0.064
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 61,
+      "occurrencePercentage": 6.9,
+      "starRatingImpact": -0.07
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 5.2
+      },
+      "starRatingImpact": {
+       "allProducts": -0.042
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT01A0",
+       "numberOfMentions": 37
+      },
+      "leastMentions": {
+       "asin": "B0TOYT01B0",
+       "numberOfMentions": 24
+      }
+     },
+     "reviewSnippets": [
+      "Lines are faint in daylight."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "hard to see in sunlight",
+       "metrics": {
+        "numberOfMentions": 10,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Lines are faint in daylight."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Lock button",
+     "asinMetrics": {
+      "numberOfMentions": 14,
+      "occurrencePercentage": 3.63,
+      "starRatingImpact": -0.037
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 34,
+      "occurrencePercentage": 3.9,
+      "starRatingImpact": -0.04
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 2.1
+      },
+      "starRatingImpact": {
+       "allProducts": -0.024
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT01A0",
+       "numberOfMentions": 20
+      },
+      "leastMentions": {
+       "asin": "B0TOYT01B0",
+       "numberOfMentions": 14
+      }
+     },
+     "reviewSnippets": [
+      "Lock switch slides too easily."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "erases by accident",
+       "metrics": {
+        "numberOfMentions": 6,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Lock switch slides too easily."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0TOYT02A0",
+  "itemName": "Kids Toy Phone (Style A)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-06T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "topics": {
+   "positiveTopics": [
+    {
+     "topic": "Fun sounds",
+     "asinMetrics": {
+      "numberOfMentions": 86,
+      "occurrencePercentage": 20.58,
+      "starRatingImpact": 0.179
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 143,
+      "occurrencePercentage": 19.6,
+      "starRatingImpact": 0.17
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 16.0
+      },
+      "starRatingImpact": {
+       "allProducts": 0.102
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT02A0",
+       "numberOfMentions": 86
+      },
+      "leastMentions": {
+       "asin": "B0TOYT02B0",
+       "numberOfMentions": 57
+      }
+     },
+     "reviewSnippets": [
+      "My son loves the ringtones."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "realistic ring",
+       "metrics": {
+        "numberOfMentions": 34,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "My son loves the ringtones."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Cute design",
+     "asinMetrics": {
+      "numberOfMentions": 72,
+      "occurrencePercentage": 17.32,
+      "starRatingImpact": 0.126
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 120,
+      "occurrencePercentage": 16.5,
+      "starRatingImpact": 0.12
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 14.1
+      },
+      "starRatingImpact": {
+       "allProducts": 0.072
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT02A0",
+       "numberOfMentions": 72
+      },
+      "leastMentions": {
+       "asin": "B0TOYT02B0",
+       "numberOfMentions": 48
+      }
+     },
+     "reviewSnippets": [
+      "Looks like a real phone."
+     ],
+     "subtopics": []
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Stopped working",
+     "asinMetrics": {
+      "numberOfMentions": 71,
+      "occurrencePercentage": 17.22,
+      "starRatingImpact": -0.326
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 119,
+      "occurrencePercentage": 16.4,
+      "starRatingImpact": -0.31
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 6.0
+      },
+      "starRatingImpact": {
+       "allProducts": -0.186
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT02A0",
+       "numberOfMentions": 71
+      },
+      "leastMentions": {
+       "asin": "B0TOYT02B0",
+       "numberOfMentions": 48
+      }
+     },
+     "reviewSnippets": [
+      "Stopped working after two weeks.",
+      "Speaker went silent on day 10.",
+      "Buttons quit responding."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "buttons stopped responding",
+       "metrics": {
+        "numberOfMentions": 28,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Stopped working after two weeks."
+       ]
+      },
+      {
+       "subtopic": "speaker died",
+       "metrics": {
+        "numberOfMentions": 18,
+        "occurrencePercentage": 25
+       },
+       "reviewSnippets": [
+        "Stopped working after two weeks."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Battery cover",
+     "asinMetrics": {
+      "numberOfMentions": 35,
+      "occurrencePercentage": 8.4,
+      "starRatingImpact": -0.084
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 58,
+      "occurrencePercentage": 8.0,
+      "starRatingImpact": -0.08
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 4.4
+      },
+      "starRatingImpact": {
+       "allProducts": -0.048
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT02A0",
+       "numberOfMentions": 35
+      },
+      "leastMentions": {
+       "asin": "B0TOYT02B0",
+       "numberOfMentions": 23
+      }
+     },
+     "reviewSnippets": [
+      "Battery door screw stripped."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "screw strips easily",
+       "metrics": {
+        "numberOfMentions": 14,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Battery door screw stripped."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Too loud",
+     "asinMetrics": {
+      "numberOfMentions": 24,
+      "occurrencePercentage": 5.78,
+      "starRatingImpact": -0.032
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 40,
+      "occurrencePercentage": 5.5,
+      "starRatingImpact": -0.03
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 6.8
+      },
+      "starRatingImpact": {
+       "allProducts": -0.018
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT02A0",
+       "numberOfMentions": 24
+      },
+      "leastMentions": {
+       "asin": "B0TOYT02B0",
+       "numberOfMentions": 16
+      }
+     },
+     "reviewSnippets": [
+      "No volume control."
+     ],
+     "subtopics": []
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0TOYT02B0",
+  "itemName": "Kids Toy Phone (Style B)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-06T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "topics": {
+   "positiveTopics": [
+    {
+     "topic": "Fun sounds",
+     "asinMetrics": {
+      "numberOfMentions": 57,
+      "occurrencePercentage": 18.23,
+      "starRatingImpact": 0.156
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 143,
+      "occurrencePercentage": 19.6,
+      "starRatingImpact": 0.17
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 16.0
+      },
+      "starRatingImpact": {
+       "allProducts": 0.102
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT02A0",
+       "numberOfMentions": 86
+      },
+      "leastMentions": {
+       "asin": "B0TOYT02B0",
+       "numberOfMentions": 57
+      }
+     },
+     "reviewSnippets": [
+      "My son loves the ringtones."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "realistic ring",
+       "metrics": {
+        "numberOfMentions": 23,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "My son loves the ringtones."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Cute design",
+     "asinMetrics": {
+      "numberOfMentions": 48,
+      "occurrencePercentage": 15.34,
+      "starRatingImpact": 0.11
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 120,
+      "occurrencePercentage": 16.5,
+      "starRatingImpact": 0.12
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 14.1
+      },
+      "starRatingImpact": {
+       "allProducts": 0.072
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT02A0",
+       "numberOfMentions": 72
+      },
+      "leastMentions": {
+       "asin": "B0TOYT02B0",
+       "numberOfMentions": 48
+      }
+     },
+     "reviewSnippets": [
+      "Looks like a real phone."
+     ],
+     "subtopics": []
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Stopped working",
+     "asinMetrics": {
+      "numberOfMentions": 48,
+      "occurrencePercentage": 15.25,
+      "starRatingImpact": -0.285
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 119,
+      "occurrencePercentage": 16.4,
+      "starRatingImpact": -0.31
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 6.0
+      },
+      "starRatingImpact": {
+       "allProducts": -0.186
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT02A0",
+       "numberOfMentions": 71
+      },
+      "leastMentions": {
+       "asin": "B0TOYT02B0",
+       "numberOfMentions": 48
+      }
+     },
+     "reviewSnippets": [
+      "Stopped working after two weeks.",
+      "Speaker went silent on day 10.",
+      "Buttons quit responding."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "buttons stopped responding",
+       "metrics": {
+        "numberOfMentions": 19,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Stopped working after two weeks."
+       ]
+      },
+      {
+       "subtopic": "speaker died",
+       "metrics": {
+        "numberOfMentions": 12,
+        "occurrencePercentage": 25
+       },
+       "reviewSnippets": [
+        "Stopped working after two weeks."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Battery cover",
+     "asinMetrics": {
+      "numberOfMentions": 23,
+      "occurrencePercentage": 7.44,
+      "starRatingImpact": -0.074
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 58,
+      "occurrencePercentage": 8.0,
+      "starRatingImpact": -0.08
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 4.4
+      },
+      "starRatingImpact": {
+       "allProducts": -0.048
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT02A0",
+       "numberOfMentions": 35
+      },
+      "leastMentions": {
+       "asin": "B0TOYT02B0",
+       "numberOfMentions": 23
+      }
+     },
+     "reviewSnippets": [
+      "Battery door screw stripped."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "screw strips easily",
+       "metrics": {
+        "numberOfMentions": 9,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Battery door screw stripped."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Too loud",
+     "asinMetrics": {
+      "numberOfMentions": 16,
+      "occurrencePercentage": 5.11,
+      "starRatingImpact": -0.028
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 40,
+      "occurrencePercentage": 5.5,
+      "starRatingImpact": -0.03
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 6.8
+      },
+      "starRatingImpact": {
+       "allProducts": -0.018
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT02A0",
+       "numberOfMentions": 24
+      },
+      "leastMentions": {
+       "asin": "B0TOYT02B0",
+       "numberOfMentions": 16
+      }
+     },
+     "reviewSnippets": [
+      "No volume control."
+     ],
+     "subtopics": []
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0TOYT03A0",
+  "itemName": "Magnetic Drawing Board (Style A)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-06T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "topics": {
+   "positiveTopics": [
+    {
+     "topic": "Mess free",
+     "asinMetrics": {
+      "numberOfMentions": 53,
+      "occurrencePercentage": 22.05,
+      "starRatingImpact": 0.2
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 88,
+      "occurrencePercentage": 21.0,
+      "starRatingImpact": 0.19
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 17.5
+      },
+      "starRatingImpact": {
+       "allProducts": 0.114
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT03A0",
+       "numberOfMentions": 53
+      },
+      "leastMentions": {
+       "asin": "B0TOYT03B0",
+       "numberOfMentions": 35
+      }
+     },
+     "reviewSnippets": [
+      "No markers, no mess."
+     ],
+     "subtopics": []
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Pen tether breaks",
+     "asinMetrics": {
+      "numberOfMentions": 17,
+      "occurrencePercentage": 7.25,
+      "starRatingImpact": -0.063
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 29,
+      "occurrencePercentage": 6.9,
+      "starRatingImpact": -0.06
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 3.0
+      },
+      "starRatingImpact": {
+       "allProducts": -0.036
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT03A0",
+       "numberOfMentions": 17
+      },
+      "leastMentions": {
+       "asin": "B0TOYT03B0",
+       "numberOfMentions": 12
+      }
+     },
+     "reviewSnippets": [
+      "Pen string snapped in a week."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "string snaps",
+       "metrics": {
+        "numberOfMentions": 7,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Pen string snapped in a week."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0TOYT03B0",
+  "itemName": "Magnetic Drawing Board (Style B)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-06T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "topics": {
+   "positiveTopics": [
+    {
+     "topic": "Mess free",
+     "asinMetrics": {
+      "numberOfMentions": 35,
+      "occurrencePercentage": 19.53,
+      "starRatingImpact": 0.175
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 88,
+      "occurrencePercentage": 21.0,
+      "starRatingImpact": 0.19
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 17.5
+      },
+      "starRatingImpact": {
+       "allProducts": 0.114
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT03A0",
+       "numberOfMentions": 53
+      },
+      "leastMentions": {
+       "asin": "B0TOYT03B0",
+       "numberOfMentions": 35
+      }
+     },
+     "reviewSnippets": [
+      "No markers, no mess."
+     ],
+     "subtopics": []
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Pen tether breaks",
+     "asinMetrics": {
+      "numberOfMentions": 12,
+      "occurrencePercentage": 6.42,
+      "starRatingImpact": -0.055
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 29,
+      "occurrencePercentage": 6.9,
+      "starRatingImpact": -0.06
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 3.0
+      },
+      "starRatingImpact": {
+       "allProducts": -0.036
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0TOYT03A0",
+       "numberOfMentions": 17
+      },
+      "leastMentions": {
+       "asin": "B0TOYT03B0",
+       "numberOfMentions": 12
+      }
+     },
+     "reviewSnippets": [
+      "Pen string snapped in a week."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "string snaps",
+       "metrics": {
+        "numberOfMentions": 5,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Pen string snapped in a week."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0LGTL01A0",
+  "itemName": "LED Strip Lights (Style A)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-06T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "topics": {
+   "positiveTopics": [
+    {
+     "topic": "Bright colors",
+     "asinMetrics": {
+      "numberOfMentions": 156,
+      "occurrencePercentage": 23.52,
+      "starRatingImpact": 0.21
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 260,
+      "occurrencePercentage": 22.4,
+      "starRatingImpact": 0.2
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 19.0
+      },
+      "starRatingImpact": {
+       "allProducts": 0.12
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL01A0",
+       "numberOfMentions": 156
+      },
+      "leastMentions": {
+       "asin": "B0LGTL01B0",
+       "numberOfMentions": 104
+      }
+     },
+     "reviewSnippets": [
+      "Colors are vibrant."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "vivid colors",
+       "metrics": {
+        "numberOfMentions": 62,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Colors are vibrant."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Easy to install",
+     "asinMetrics": {
+      "numberOfMentions": 114,
+      "occurrencePercentage": 17.22,
+      "starRatingImpact": 0.158
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 190,
+      "occurrencePercentage": 16.4,
+      "starRatingImpact": 0.15
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 14.2
+      },
+      "starRatingImpact": {
+       "allProducts": 0.09
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL01A0",
+       "numberOfMentions": 114
+      },
+      "leastMentions": {
+       "asin": "B0LGTL01B0",
+       "numberOfMentions": 76
+      }
+     },
+     "reviewSnippets": [
+      "Took 10 minutes to put up."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "strong adhesive",
+       "metrics": {
+        "numberOfMentions": 46,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Took 10 minutes to put up."
+       ]
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Adhesive",
+     "asinMetrics": {
+      "numberOfMentions": 61,
+      "occurrencePercentage": 9.24,
+      "starRatingImpact": -0.095
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 102,
+      "occurrencePercentage": 8.8,
+      "starRatingImpact": -0.09
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 9.5
+      },
+      "starRatingImpact": {
+       "allProducts": -0.054
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL01A0",
+       "numberOfMentions": 61
+      },
+      "leastMentions": {
+       "asin": "B0LGTL01B0",
+       "numberOfMentions": 41
+      }
+     },
+     "reviewSnippets": [
+      "Strips fell after a month."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "falls off ceiling",
+       "metrics": {
+        "numberOfMentions": 24,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Strips fell after a month."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "App connectivity",
+     "asinMetrics": {
+      "numberOfMentions": 40,
+      "occurrencePercentage": 5.99,
+      "starRatingImpact": -0.063
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 66,
+      "occurrencePercentage": 5.7,
+      "starRatingImpact": -0.06
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 7.0
+      },
+      "starRatingImpact": {
+       "allProducts": -0.036
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL01A0",
+       "numberOfMentions": 40
+      },
+      "leastMentions": {
+       "asin": "B0LGTL01B0",
+       "numberOfMentions": 26
+      }
+     },
+     "reviewSnippets": [
+      "App drops connection."
+     ],
+     "subtopics": []
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0LGTL01B0",
+  "itemName": "LED Strip Lights (Style B)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-06T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "topics": {
+   "positiveTopics": [
+    {
+     "topic": "Bright colors",
+     "asinMetrics": {
+      "numberOfMentions": 104,
+      "occurrencePercentage": 20.83,
+      "starRatingImpact": 0.184
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 260,
+      "occurrencePercentage": 22.4,
+      "starRatingImpact": 0.2
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 19.0
+      },
+      "starRatingImpact": {
+       "allProducts": 0.12
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL01A0",
+       "numberOfMentions": 156
+      },
+      "leastMentions": {
+       "asin": "B0LGTL01B0",
+       "numberOfMentions": 104
+      }
+     },
+     "reviewSnippets": [
+      "Colors are vibrant."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "vivid colors",
+       "metrics": {
+        "numberOfMentions": 42,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Colors are vibrant."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Easy to install",
+     "asinMetrics": {
+      "numberOfMentions": 76,
+      "occurrencePercentage": 15.25,
+      "starRatingImpact": 0.138
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 190,
+      "occurrencePercentage": 16.4,
+      "starRatingImpact": 0.15
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 14.2
+      },
+      "starRatingImpact": {
+       "allProducts": 0.09
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL01A0",
+       "numberOfMentions": 114
+      },
+      "leastMentions": {
+       "asin": "B0LGTL01B0",
+       "numberOfMentions": 76
+      }
+     },
+     "reviewSnippets": [
+      "Took 10 minutes to put up."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "strong adhesive",
+       "metrics": {
+        "numberOfMentions": 30,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Took 10 minutes to put up."
+       ]
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Adhesive",
+     "asinMetrics": {
+      "numberOfMentions": 41,
+      "occurrencePercentage": 8.18,
+      "starRatingImpact": -0.083
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 102,
+      "occurrencePercentage": 8.8,
+      "starRatingImpact": -0.09
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 9.5
+      },
+      "starRatingImpact": {
+       "allProducts": -0.054
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL01A0",
+       "numberOfMentions": 61
+      },
+      "leastMentions": {
+       "asin": "B0LGTL01B0",
+       "numberOfMentions": 41
+      }
+     },
+     "reviewSnippets": [
+      "Strips fell after a month."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "falls off ceiling",
+       "metrics": {
+        "numberOfMentions": 16,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Strips fell after a month."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "App connectivity",
+     "asinMetrics": {
+      "numberOfMentions": 26,
+      "occurrencePercentage": 5.3,
+      "starRatingImpact": -0.055
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 66,
+      "occurrencePercentage": 5.7,
+      "starRatingImpact": -0.06
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 7.0
+      },
+      "starRatingImpact": {
+       "allProducts": -0.036
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL01A0",
+       "numberOfMentions": 40
+      },
+      "leastMentions": {
+       "asin": "B0LGTL01B0",
+       "numberOfMentions": 26
+      }
+     },
+     "reviewSnippets": [
+      "App drops connection."
+     ],
+     "subtopics": []
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0LGTL02A0",
+  "itemName": "Smart Ambient Light (Style A)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-06T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "topics": {
+   "positiveTopics": [
+    {
+     "topic": "Ambience",
+     "asinMetrics": {
+      "numberOfMentions": 108,
+      "occurrencePercentage": 24.68,
+      "starRatingImpact": 0.231
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 180,
+      "occurrencePercentage": 23.5,
+      "starRatingImpact": 0.22
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 18.0
+      },
+      "starRatingImpact": {
+       "allProducts": 0.132
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL02A0",
+       "numberOfMentions": 108
+      },
+      "leastMentions": {
+       "asin": "B0LGTL02B0",
+       "numberOfMentions": 72
+      }
+     },
+     "reviewSnippets": [
+      "Makes the room cozy."
+     ],
+     "subtopics": []
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Wi-Fi setup",
+     "asinMetrics": {
+      "numberOfMentions": 43,
+      "occurrencePercentage": 9.87,
+      "starRatingImpact": -0.105
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 72,
+      "occurrencePercentage": 9.4,
+      "starRatingImpact": -0.1
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 8.1
+      },
+      "starRatingImpact": {
+       "allProducts": -0.06
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL02A0",
+       "numberOfMentions": 43
+      },
+      "leastMentions": {
+       "asin": "B0LGTL02B0",
+       "numberOfMentions": 29
+      }
+     },
+     "reviewSnippets": [
+      "Only works on 2.4GHz."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "2.4GHz only",
+       "metrics": {
+        "numberOfMentions": 17,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Only works on 2.4GHz."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0LGTL02B0",
+  "itemName": "Smart Ambient Light (Style B)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-06T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "topics": {
+   "positiveTopics": [
+    {
+     "topic": "Ambience",
+     "asinMetrics": {
+      "numberOfMentions": 72,
+      "occurrencePercentage": 21.85,
+      "starRatingImpact": 0.202
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 180,
+      "occurrencePercentage": 23.5,
+      "starRatingImpact": 0.22
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 18.0
+      },
+      "starRatingImpact": {
+       "allProducts": 0.132
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL02A0",
+       "numberOfMentions": 108
+      },
+      "leastMentions": {
+       "asin": "B0LGTL02B0",
+       "numberOfMentions": 72
+      }
+     },
+     "reviewSnippets": [
+      "Makes the room cozy."
+     ],
+     "subtopics": []
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Wi-Fi setup",
+     "asinMetrics": {
+      "numberOfMentions": 29,
+      "occurrencePercentage": 8.74,
+      "starRatingImpact": -0.092
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 72,
+      "occurrencePercentage": 9.4,
+      "starRatingImpact": -0.1
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 8.1
+      },
+      "starRatingImpact": {
+       "allProducts": -0.06
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL02A0",
+       "numberOfMentions": 43
+      },
+      "leastMentions": {
+       "asin": "B0LGTL02B0",
+       "numberOfMentions": 29
+      }
+     },
+     "reviewSnippets": [
+      "Only works on 2.4GHz."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "2.4GHz only",
+       "metrics": {
+        "numberOfMentions": 12,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Only works on 2.4GHz."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0LGTL03A0",
+  "itemName": "Galaxy Star Projector (Style A)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-06T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "topics": {
+   "positiveTopics": [
+    {
+     "topic": "Relaxing",
+     "asinMetrics": {
+      "numberOfMentions": 57,
+      "occurrencePercentage": 19.01,
+      "starRatingImpact": 0.168
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 95,
+      "occurrencePercentage": 18.1,
+      "starRatingImpact": 0.16
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 15.4
+      },
+      "starRatingImpact": {
+       "allProducts": 0.096
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL03A0",
+       "numberOfMentions": 57
+      },
+      "leastMentions": {
+       "asin": "B0LGTL03B0",
+       "numberOfMentions": 38
+      }
+     },
+     "reviewSnippets": [
+      "Helps my kids fall asleep."
+     ],
+     "subtopics": []
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Brightness",
+     "asinMetrics": {
+      "numberOfMentions": 50,
+      "occurrencePercentage": 16.8,
+      "starRatingImpact": -0.231
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 84,
+      "occurrencePercentage": 16.0,
+      "starRatingImpact": -0.22
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 7.5
+      },
+      "starRatingImpact": {
+       "allProducts": -0.132
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL03A0",
+       "numberOfMentions": 50
+      },
+      "leastMentions": {
+       "asin": "B0LGTL03B0",
+       "numberOfMentions": 34
+      }
+     },
+     "reviewSnippets": [
+      "Much dimmer than the pictures.",
+      "Only visible in a pitch-dark room."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "dim projection",
+       "metrics": {
+        "numberOfMentions": 20,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Much dimmer than the pictures."
+       ]
+      },
+      {
+       "subtopic": "needs dark room",
+       "metrics": {
+        "numberOfMentions": 12,
+        "occurrencePercentage": 25
+       },
+       "reviewSnippets": [
+        "Much dimmer than the pictures."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Not as pictured",
+     "asinMetrics": {
+      "numberOfMentions": 42,
+      "occurrencePercentage": 13.97,
+      "starRatingImpact": -0.21
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 70,
+      "occurrencePercentage": 13.3,
+      "starRatingImpact": -0.2
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 5.8
+      },
+      "starRatingImpact": {
+       "allProducts": -0.12
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL03A0",
+       "numberOfMentions": 42
+      },
+      "leastMentions": {
+       "asin": "B0LGTL03B0",
+       "numberOfMentions": 28
+      }
+     },
+     "reviewSnippets": [
+      "Stars cover a small patch, not the whole ceiling."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "projection area smaller",
+       "metrics": {
+        "numberOfMentions": 17,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Stars cover a small patch, not the whole ceiling."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0LGTL03B0",
+  "itemName": "Galaxy Star Projector (Style B)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-06T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "topics": {
+   "positiveTopics": [
+    {
+     "topic": "Relaxing",
+     "asinMetrics": {
+      "numberOfMentions": 38,
+      "occurrencePercentage": 16.83,
+      "starRatingImpact": 0.147
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 95,
+      "occurrencePercentage": 18.1,
+      "starRatingImpact": 0.16
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 15.4
+      },
+      "starRatingImpact": {
+       "allProducts": 0.096
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL03A0",
+       "numberOfMentions": 57
+      },
+      "leastMentions": {
+       "asin": "B0LGTL03B0",
+       "numberOfMentions": 38
+      }
+     },
+     "reviewSnippets": [
+      "Helps my kids fall asleep."
+     ],
+     "subtopics": []
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Brightness",
+     "asinMetrics": {
+      "numberOfMentions": 34,
+      "occurrencePercentage": 14.88,
+      "starRatingImpact": -0.202
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 84,
+      "occurrencePercentage": 16.0,
+      "starRatingImpact": -0.22
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 7.5
+      },
+      "starRatingImpact": {
+       "allProducts": -0.132
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL03A0",
+       "numberOfMentions": 50
+      },
+      "leastMentions": {
+       "asin": "B0LGTL03B0",
+       "numberOfMentions": 34
+      }
+     },
+     "reviewSnippets": [
+      "Much dimmer than the pictures.",
+      "Only visible in a pitch-dark room."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "dim projection",
+       "metrics": {
+        "numberOfMentions": 14,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Much dimmer than the pictures."
+       ]
+      },
+      {
+       "subtopic": "needs dark room",
+       "metrics": {
+        "numberOfMentions": 8,
+        "occurrencePercentage": 25
+       },
+       "reviewSnippets": [
+        "Much dimmer than the pictures."
+       ]
+      }
+     ]
+    },
+    {
+     "topic": "Not as pictured",
+     "asinMetrics": {
+      "numberOfMentions": 28,
+      "occurrencePercentage": 12.37,
+      "starRatingImpact": -0.184
+     },
+     "parentAsinMetrics": {
+      "numberOfMentions": 70,
+      "occurrencePercentage": 13.3,
+      "starRatingImpact": -0.2
+     },
+     "browseNodeMetrics": {
+      "occurrencePercentage": {
+       "allProducts": 5.8
+      },
+      "starRatingImpact": {
+       "allProducts": -0.12
+      }
+     },
+     "childAsinMetrics": {
+      "mostMentions": {
+       "asin": "B0LGTL03A0",
+       "numberOfMentions": 42
+      },
+      "leastMentions": {
+       "asin": "B0LGTL03B0",
+       "numberOfMentions": 28
+      }
+     },
+     "reviewSnippets": [
+      "Stars cover a small patch, not the whole ceiling."
+     ],
+     "subtopics": [
+      {
+       "subtopic": "projection area smaller",
+       "metrics": {
+        "numberOfMentions": 11,
+        "occurrencePercentage": 40
+       },
+       "reviewSnippets": [
+        "Stars cover a small patch, not the whole ceiling."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

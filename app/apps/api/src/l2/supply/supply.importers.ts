@@ -2,6 +2,7 @@ import { emptyIssues, Importer, ParsedRow, ParseIssues, ParseResult } from '../.
 import { fnv1a64, HeaderSpec, locateHeader, parseNumber } from '../../platform/ingest/normalize';
 import { Cell } from '../../platform/ingest/parse';
 import { parseTxnTime } from '../finance/settlement.importer';
+import { spFbaInventoryImporter } from './fba.sp.importer';
 
 const str = (v: Cell | undefined | null) => (v == null ? '' : v instanceof Date ? v.toISOString() : String(v).trim());
 
@@ -419,4 +420,4 @@ export const localStockImporter: Importer = (() => {
   };
 })();
 
-export const SUPPLY_IMPORTERS = [purchaseImporter, inboundImporter, supplierImporter, fbaStockImporter, localStockImporter];
+export const SUPPLY_IMPORTERS = [purchaseImporter, inboundImporter, supplierImporter, fbaStockImporter, localStockImporter, spFbaInventoryImporter];

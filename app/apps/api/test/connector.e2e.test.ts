@@ -32,6 +32,12 @@ function fakeAmazon() {
     GET_V2_SELLER_PERFORMANCE_REPORT: 'cs_health_v2_toys_2026-11.json',
     GET_V1_SELLER_PERFORMANCE_REPORT: 'cs_health_v1_toys_2026-11.xml',
     GET_AMAZON_FULFILLED_SHIPMENTS_DATA_GENERAL: 'shipments_toys_2026-11.txt',
+    GET_FBA_INVENTORY_PLANNING_DATA: 'sp_fba_inventory_toys_2026-12-07.txt',
+  };
+  // Customer Feedback API：按 ASIN 返回 Demo 响应；没有的 ASIN 返回 404（Review 不足）
+  const cf = {
+    topics: JSON.parse(readFileSync(join(STAGE, 'review_topics_2026-12-06.json'), 'utf8')) as { asin: string }[],
+    trends: JSON.parse(readFileSync(join(STAGE, 'review_trends_2026-12-06.json'), 'utf8')) as { asin: string }[],
   };
   const res = (status: number, body: string | Buffer, ct = 'application/json') => ({
     status,
@@ -76,6 +82,11 @@ function fakeAmazon() {
       ].map((r) => r.join('\t')).join('\n');
       for (const d of ['S1', 'S2']) if (!docs.has(d)) docs.set(d, { body: Buffer.from(v2), gzip: false });
       return res(200, JSON.stringify({ reports: [{ reportId: 'SR1', reportDocumentId: 'S1' }, { reportId: 'SR2', reportDocumentId: 'S2' }, { reportId: 'SR3' }] }));
+    }
+    const fb = /^\/customerFeedback\/2024-06-01\/items\/(\w+)\/reviews\/(topics|trends)$/.exec(u.pathname);
+    if (fb) {
+      const hit = cf[fb[2] as 'topics' | 'trends'].find((x) => x.asin === fb[1]);
+      return hit ? res(200, JSON.stringify(hit)) : res(404, JSON.stringify({ errors: [{ code: 'NotFound', message: 'Not enough reviews' }] }));
     }
     let m = /^\/reports\/2021-06-30\/reports\/(\w+)$/.exec(u.pathname);
     if (m) {
@@ -189,6 +200,37 @@ describe('SP-API 连接器（离线：录制式假接口）：授权店铺 → �
     assert.equal(s[0].batch_id, s[1].batch_id, '两份相同内容的结算文档只导入一次');
     const audit = (await pool.query(`SELECT count(*)::int AS n FROM platform_audit.audit_log WHERE action = 'ingest.batch_committed' AND actor_name = 'SP-API 连接器'`)).rows[0].n;
     assert.ok(audit >= 5);
+  });
+
+  it('库存规划报告 → FBA 库存表（来源 SP）；Review 主题按子 ASIN × 站点拆任务，每周一轮，Review 不足的跳过', async () => {
+    await pool.query(`DELETE FROM platform_connector.jobs`);
+    await request(server())
+      .post('/api/connector/accounts')
+      .set(admin)
+      // 加拿大站（A2EUQ1WTGCTBG2）不在 Customer Feedback API 支持范围内，不拆任务
+      .send({ shopCode: '玩具店-US', region: 'na', marketplaceIds: ['ATVPDKIKX0DER', 'A2EUQ1WTGCTBG2'], refreshTokenEnv: 'SPAPI_REFRESH_TOKEN_TOYS_US', reports: ['fba_inventory', 'review_topics', 'review_trends'] })
+      .expect(201);
+    assert.equal(await svc.plan(new Date('2026-12-07T08:00:00Z')), 3);
+    assert.equal(await svc.plan(new Date('2026-12-08T08:00:00Z')), 1, 'Review 每 7 天一轮，库存每天');
+    await svc.tick();
+    const asins = (await pool.query(`SELECT DISTINCT asin FROM platform_mdm.listings WHERE shop_code = '玩具店-US'`)).rowCount!;
+    const kids = (await pool.query(`SELECT report_code, params FROM platform_connector.jobs WHERE params IS NOT NULL`)).rows;
+    assert.equal(kids.length, asins * 2, '主题、趋势各按子 ASIN 一个任务');
+    assert.ok(kids.every((k) => k.params.marketplaceId === 'ATVPDKIKX0DER'));
+    for (let i = 0; i < 4; i++) await due();
+    const jobs = (await pool.query(`SELECT report_code AS code, status, error, params FROM platform_connector.jobs WHERE params IS NOT NULL OR report_code = 'fba_inventory' ORDER BY id`)).rows;
+    const withData = new Set(['B0TOYT01A0', 'B0TOYT01B0', 'B0TOYT02A0', 'B0TOYT02B0', 'B0TOYT03A0', 'B0TOYT03B0']);
+    for (const j of jobs.filter((x) => x.params)) assert.equal(j.status, withData.has(j.params.asin) ? 'imported' : 'skipped', `${j.code} ${j.params.asin} ${j.error}`);
+    assert.ok(jobs.filter((x) => x.code === 'fba_inventory').every((x) => x.status === 'imported'));
+    const call = fake.calls.find((c) => c.url.includes('/reviews/topics'))!;
+    assert.match(call.url, /marketplaceId=ATVPDKIKX0DER/);
+    assert.match(call.url, /sortBy=MENTIONS/);
+    const [{ n, cost }] = (await pool.query(`SELECT count(*)::int AS n, count(*) FILTER (WHERE cost_source = 'sales')::int AS cost FROM l2_supply.fba_stock WHERE active AND source = 'SP' AND shop = '玩具店-US'`)).rows;
+    assert.deepEqual([n, cost], [6, 6]);
+    const [{ t }] = (await pool.query(`SELECT count(DISTINCT asin)::int AS t FROM l2_cs.review_topics WHERE active`)).rows;
+    assert.equal(t, 6);
+    const st = (await request(server()).get('/api/connector/status').set(admin).expect(200)).body;
+    assert.equal(st.reports.find((r: { code: string }) => r.code === 'review_topics').everyDays, 7);
   });
 
   it('限流 429 顺延重试；缺凭据直接失败并可重试；令牌桶不足时不发请求', async () => {

@@ -1,3 +1,4 @@
+import type { PoolClient } from 'pg';
 import { Cell } from './parse';
 
 /**
@@ -56,6 +57,11 @@ export interface Importer {
   /** 批次标签的含义（如年度目标的“规划版本”） */
   labelMeaning?: string;
   parse(aoa: Cell[][], ctx: { label: string }): ParseResult;
+  /**
+   * 写入后在同一事务内补充本批次的行（如按主数据 / 成本表补父 ASIN、单位成本）；返回的提示追加到批次警告。
+   * 解析本身保持纯函数，需要查库的补充放在这里。
+   */
+  afterCommit?(c: PoolClient, batchId: number): Promise<string[] | void>;
 }
 
 export const emptyIssues = (): ParseIssues => ({ unknown: [], missing: [], badDate: [], badNumber: [], fileDuplicates: 0, merged: 0, warnings: [] });

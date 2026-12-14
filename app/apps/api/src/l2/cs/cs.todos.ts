@@ -2,6 +2,7 @@ import { Injectable, OnModuleInit } from '@nestjs/common';
 import { DbService } from '../../platform/db/db.service';
 import { TodoRegistry } from '../../platform/todo/todo.registry';
 import { CsService } from './cs.service';
+import { ReviewService } from './review.service';
 
 /**
  * 待办：差评 / 中评未回复（按店铺一条），派给该店铺的负责客服（客服参数 shop_agents）；店铺没有登记负责人时派给全体客服。
@@ -13,6 +14,7 @@ export class CsTodos implements OnModuleInit {
     private readonly cs: CsService,
     private readonly db: DbService,
     private readonly todos: TodoRegistry,
+    private readonly reviews: ReviewService,
   ) {}
   onModuleInit() {
     const { cs, db } = this;
@@ -56,6 +58,34 @@ export class CsTodos implements OnModuleInit {
       async open() {
         const { params } = await cs.settings();
         return (await groups()).map((g) => ({ createdAt: g.oldest, assigneeLabel: (params.shop_agents[g.shop] ?? []).join('、') || '客服（未指定店铺负责人）' }));
+      },
+    });
+    // 负面 Review 主题上升：派给客服（反馈给开发 / 供应商质量）和数据范围覆盖该父 ASIN 的运营经理；下一次主题快照不再上升时自动消除
+    const reviews = this.reviews;
+    this.todos.register({
+      kind: 'cs_review_rising',
+      name: '负面 Review 主题上升',
+      module: 'l2.cs',
+      slaDays: 7,
+      async mine(ctx) {
+        if (!ctx.has('l2.cs.view')) return [];
+        const isCs = ctx.user.roles.includes('customer_service');
+        if (!isCs && !ctx.user.roles.includes('ops_manager')) return [];
+        const list = await reviews.rising();
+        if (!list.length) return [];
+        const visible = isCs ? null : await reviews.visibleParents(ctx.user);
+        return list
+          .filter((r) => !visible || (r.mapped && visible.has(r.parentAsin)))
+          .map((r) => ({
+            ref: `cs_review_rising:${r.parentAsin}:${r.marketplace}:${r.snapDate}`,
+            title: `${r.parentName}（${r.marketplace}）负面 Review 主题上升：${r.rising.map((x) => x.topic).join('、')}`,
+            detail: r.rising.map((x) => `${x.topic} ${x.month} 提及占比 ${x.occurrence}%（+${x.rise} 个百分点）`).join('；') + '；查看评论摘录，反馈给开发 / 供应商质量',
+            route: `/cs?tab=reviews&parent=${encodeURIComponent(r.parentAsin)}`,
+            createdAt: r.snapDate,
+          }));
+      },
+      async open() {
+        return (await reviews.rising()).map((r) => ({ createdAt: r.snapDate, assigneeLabel: '客服 / 运营经理' }));
       },
     });
   }

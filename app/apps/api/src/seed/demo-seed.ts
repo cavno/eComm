@@ -26,6 +26,8 @@ import { fbaStockImporter, inboundImporter, localStockImporter, purchaseImporter
 import { DEFAULT_SUPPLIER_SCORING, SUPPLIER_SCORING } from '../l2/supply/supply.config';
 import { accountHealthImporter, fbaReturnsImporter, feedbackImporter, mfnReturnsImporter } from '../l2/cs/cs.importers';
 import { CS_SETTINGS, CsSettings, DEFAULT_CS_SETTINGS } from '../l2/cs/cs.config';
+import { reviewTopicsImporter, reviewTrendsImporter } from '../l2/cs/review.importers';
+import { spFbaInventoryImporter } from '../l2/supply/fba.sp.importer';
 import { DEFAULT_LIFECYCLE_RULES, G0_ITEMS, LaunchParams, LIFECYCLE_RULES } from '../l2/lifecycle/lifecycle.logic';
 
 /**
@@ -678,6 +680,20 @@ export async function importStage3dDemo(pool: Pool, dir: string, log: (m: string
     c.release();
   }
   await runJobs(pool, dir, DEMO_CS_FILES, log);
+}
+
+/**
+ * 阶段 3 S3 Demo（gen_stage3e.py）：SP-API 库存规划报告 2026-12-07（两个店铺，成本按销售明细补）、Review 主题与趋势（12 个子 ASIN，美国站）。
+ * 依赖 04 号销售明细（单位成本）与主数据 Listing（子 ASIN → 父 ASIN）。
+ */
+export const DEMO_S3_FILES: [Importer, string, string][] = [
+  [spFbaInventoryImporter, 'sp_fba_inventory_toys_2026-12-07.txt', '玩具店-US'],
+  [spFbaInventoryImporter, 'sp_fba_inventory_lights_2026-12-07.txt', '灯具店-US'],
+  [reviewTopicsImporter, 'review_topics_2026-12-06.json', ''],
+  [reviewTrendsImporter, 'review_trends_2026-12-06.json', ''],
+];
+export async function importStage3eDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
+  await runJobs(pool, dir, DEMO_S3_FILES, log);
 }
 
 interface DemoTicket {

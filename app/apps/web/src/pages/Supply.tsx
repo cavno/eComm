@@ -21,6 +21,7 @@ interface InvParent {
 interface InvLocal { warehouse: string; skus: number; available: number; defect: number; toArrive: number; inTransit: number; stockCost: number; aged91: number; belowSafety: number }
 interface Inventory {
   snapshots: { kind: string; snapDate: string; rows: number }[]; fbaDate: string | null; localDate: string | null; salesPeriod: string | null;
+  fbaSource?: { source: string; shops: string[]; currencies: string[]; noCost: number }[];
   parents: InvParent[]; local: InvLocal[];
   totals: { fbaUnits: number; fbaCost: number; aged180Share: number | null; excessCost: number; storage30d: number; localCost: number };
 }
@@ -156,7 +157,7 @@ export function Supply() {
     <div>
       <h2>供应链（只读镜像）</h2>
       <p className="muted">
-        采购单、入库单、供应商与库存仍在领星录入，这里按导出文件镜像，用来算供应商绩效与库存健康。导入在<Link to="/platform/ingest">导入中心</Link>：
+        采购单、入库单、供应商与本地 / 海外仓库存仍在领星录入，这里按导出文件镜像，用来算供应商绩效与库存健康；FBA 库存与库龄改用亚马逊 SP-API 库存规划报告（连接器每天拉取），没有时用领星 FBA 库存导出。导入在<Link to="/platform/ingest">导入中心</Link>：
         单据类重复导入选“覆盖”，库存快照的批次标签填快照日期。评分参数在<Link to="/platform/config?type=supplier_scoring">供应商评分参数</Link>中维护（当前 {perf?.source ?? '…'}）。
       </p>
       {msg && <p className="notice">{msg}</p>}
@@ -242,17 +243,22 @@ export function Supply() {
             快照 <select value={snap || inv.fbaDate || ''} onChange={(e) => set('snap', e.target.value)}>{snapDates.map((d) => <option key={d}>{d}</option>)}</select>
             <span className="small muted">可售天数与周转按 {inv.salesPeriod ?? '—'} 销售明细的日均销量估算。</span>
           </div>
-          {!inv.fbaDate && !inv.localDate && <p className="notice">还没有库存快照。请在导入中心选择“FBA 库存（领星）”或“库存明细（领星本地 / 海外仓）”，批次标签填快照日期。</p>}
+          {!inv.fbaDate && !inv.localDate && <p className="notice">还没有库存快照。请在导入中心选择“FBA 库存与库龄（亚马逊）”（批次标签填店铺编码）、“FBA 库存（领星）”或“库存明细（领星本地 / 海外仓）”（批次标签填快照日期）；SP-API 连接器开启后每天自动拉取。</p>}
           {inv.fbaDate && (
             <>
               <div className="stats">
                 <div className="stat">FBA 库存<b>{int(inv.totals.fbaUnits)}</b><span className="small">库存成本 {money(inv.totals.fbaCost)}</span></div>
                 <div className={`stat ${(inv.totals.aged180Share ?? 0) > 0.1 ? 'warn' : ''}`}>库龄 &gt; 180 天<b>{pct(inv.totals.aged180Share)}</b><span className="small">按件数</span></div>
                 <div className={`stat ${inv.totals.excessCost > 0 ? 'warn' : ''}`}>预计冗余成本<b>{money(inv.totals.excessCost)}</b><span className="small">冗余数量 × (采购 + 头程)</span></div>
-                <div className="stat">预计 30 天仓储费<b>{money(inv.totals.storage30d)}</b></div>
+                <div className="stat">预计 30 天仓储费<b>{money(inv.totals.storage30d)}</b>{inv.fbaSource?.some((x) => x.currencies.length) && <span className="small">{inv.fbaSource.flatMap((x) => x.currencies).join(' / ')}（站点币种）</span>}</div>
                 {inv.localDate && <div className="stat">本地 / 海外仓<b>{money(inv.totals.localCost)}</b><span className="small">库存成本</span></div>}
               </div>
               <h3>FBA 按父 ASIN（{inv.fbaDate}）</h3>
+              <p className="small muted">
+                来源：{(inv.fbaSource ?? []).map((x) => (x.source === 'SP' ? `SP-API 库存规划报告（${x.shops.join('、')}）` : '领星 FBA 库存导出')).join('、') || '—'}。
+                {inv.fbaSource?.some((x) => x.source === 'SP') && ' SP-API 报告不带成本：单位采购 / 头程成本按销售明细最近月份补，没有时取最近一份领星导出；同一快照日有 SP-API 数据时不再用领星导出。'}
+                {inv.fbaSource?.some((x) => x.noCost > 0) && <b> {inv.fbaSource.reduce((t, x) => t + x.noCost, 0)} 个 MSKU 找不到单位成本，库存成本按 0 计。</b>}
+              </p>
               <div className="table-wrap">
                 <table className="compact">
                   <thead><tr><th>父 ASIN</th><th className="num">MSKU</th><th className="num">总库存</th><th className="num">可售</th><th className="num">在途</th><th className="num">不可售</th><th className="num">库存成本</th><th className="num">库龄 &gt; 180 天</th><th className="num">预计冗余</th><th className="num">冗余成本</th><th className="num">30 天仓储费</th><th className="num">可售天数</th><th className="num">年周转</th></tr></thead>

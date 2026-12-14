@@ -28,7 +28,7 @@ const shopOf = (label: string) => (label ?? '').trim();
 const NEED_SHOP = '请在批次标签填写店铺编码（报告按店铺账号下载，如 玩具店-US）';
 
 /** 通用表格报告解析：表头定位、逐行回调、问题汇总。 */
-function table<H extends string>(
+export function table<H extends string>(
   aoa: Cell[][],
   spec: HeaderSpec<H>,
   used: readonly H[],
@@ -58,7 +58,7 @@ function table<H extends string>(
   return { rows, issues, periods: [...new Set(rows.map((x) => x.period))].sort(), scopes: [...new Set(rows.map((x) => x.scope))] };
 }
 
-const kebab = <H extends string>(all: readonly H[]) => (k: string) => {
+export const kebab = <H extends string>(all: readonly H[]) => (k: string) => {
   const n = k.replace(/[_\s]/g, '-');
   return (all as readonly string[]).includes(n) ? (n as H) : null;
 };
