@@ -3,19 +3,26 @@
  * 只列已经有原格式导入器的报告；文件交给同一个导入器，手动上传与自动拉取结果一致。
  *   mode = create：按日请求一个时间窗（lookbackDays 天，重叠部分靠行指纹去重）
  *   mode = list：亚马逊按周期自动生成、不能请求的报告（结算报告），列出近期已生成的逐个下载
+ *   mode = api：不是报告而是按 ASIN 查询的接口（Customer Feedback API），按店铺 Listing 的子 ASIN × 站点拆成子任务，everyDays 天一轮
  */
 export interface SpReport {
   code: string;
   name: string;
   reportType: string;
   importer: string;
-  mode: 'create' | 'list';
+  mode: 'create' | 'list' | 'api';
   /** 时间窗天数（create）或列出最近多少天生成的报告（list） */
   lookbackDays: number;
   /** 交给导入器的文件扩展名（决定按表格 / JSON / XML 读取） */
   ext: '.txt' | '.json' | '.xml';
   /** 不传 dataStartTime / dataEndTime（报告自带固定窗口，如卖家绩效） */
   noWindow?: boolean;
+  /** mode = api：多少天跑一轮（亚马逊每周刷新 Review 主题） */
+  everyDays?: number;
+  /** mode = api：接口路径（{asin} 替换为子 ASIN） */
+  path?: string;
+  /** mode = api：额外查询参数 */
+  query?: Record<string, string>;
 }
 
 export const SP_REPORTS: SpReport[] = [
@@ -26,7 +33,21 @@ export const SP_REPORTS: SpReport[] = [
   { code: 'mfn_returns', name: '自发货退货', reportType: 'GET_FLAT_FILE_RETURNS_DATA_BY_RETURN_DATE', importer: 'sp_mfn_returns', mode: 'create', lookbackDays: 7, ext: '.txt' },
   { code: 'health_v2', name: '卖家绩效 V2（账户健康）', reportType: 'GET_V2_SELLER_PERFORMANCE_REPORT', importer: 'sp_account_health', mode: 'create', lookbackDays: 1, ext: '.json', noWindow: true },
   { code: 'health_v1', name: '卖家绩效 V1（回复时效）', reportType: 'GET_V1_SELLER_PERFORMANCE_REPORT', importer: 'sp_account_health', mode: 'create', lookbackDays: 1, ext: '.xml', noWindow: true },
+  { code: 'fba_inventory', name: 'FBA 库存与库龄（库存规划）', reportType: 'GET_FBA_INVENTORY_PLANNING_DATA', importer: 'sp_fba_inventory', mode: 'create', lookbackDays: 1, ext: '.txt', noWindow: true },
+  { code: 'review_topics', name: 'Review 主题', reportType: 'customerFeedback.getItemReviewTopics', importer: 'sp_review_topics', mode: 'api', lookbackDays: 7, everyDays: 7, ext: '.json', path: '/customerFeedback/2024-06-01/items/{asin}/reviews/topics', query: { sortBy: 'MENTIONS' } },
+  { code: 'review_trends', name: 'Review 主题趋势', reportType: 'customerFeedback.getItemReviewTrends', importer: 'sp_review_trends', mode: 'api', lookbackDays: 7, everyDays: 7, ext: '.json', path: '/customerFeedback/2024-06-01/items/{asin}/reviews/trends' },
 ];
+
+/** Customer Feedback API 支持的站点（美、英、法、意、德、西、日），marketplaceId → 站点代码。 */
+export const REVIEW_MARKETPLACES: Record<string, string> = {
+  ATVPDKIKX0DER: 'US',
+  A1F83G8C2ARO7P: 'UK',
+  A13V1IB3VIYZZH: 'FR',
+  APJ6JRA9NG5V4: 'IT',
+  A1PA6795UKMFR9: 'DE',
+  A1RKKUPIHCS9HS: 'ES',
+  A1VC38T7YXB528: 'JP',
+};
 
 export const REGION_ENDPOINT: Record<string, string> = {
   na: 'https://sellingpartnerapi-na.amazon.com',
@@ -37,7 +58,7 @@ export const REGION_ENDPOINT: Record<string, string> = {
 export const LWA_TOKEN_URL = 'https://api.amazon.com/auth/o2/token';
 
 /**
- * Reports API 2021-06-30 的调用配额（官方 usage plan：每秒速率与突发量）。
+ * Reports API 2021-06-30 与 Customer Feedback API 的调用配额（官方 usage plan：每秒速率与突发量）。
  * 用令牌桶在本进程内排队；超出时任务顺延，不在请求里等待。
  */
 export const USAGE_PLAN: Record<string, { rate: number; burst: number }> = {
@@ -45,4 +66,6 @@ export const USAGE_PLAN: Record<string, { rate: number; burst: number }> = {
   getReport: { rate: 2, burst: 15 },
   getReports: { rate: 0.0222, burst: 10 },
   getReportDocument: { rate: 0.0167, burst: 15 },
+  /** Customer Feedback API v2024-06-01：各操作均为 1 次 / 秒，突发 10 */
+  customerFeedback: { rate: 1, burst: 10 },
 };

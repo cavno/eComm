@@ -99,6 +99,11 @@ export async function commit(
   }
   const stats: CommitStats = { rows: p.parsed.rows.length, inserted, skipped: p.parsed.rows.length - inserted, replaced, deactivated };
   await c.query(`UPDATE platform_ingest.batches SET stats = $2 WHERE id = $1`, [batchId, JSON.stringify(stats)]);
+  const extra = (await importer.afterCommit?.(c, batchId)) || [];
+  if (extra.length) {
+    p.parsed.issues.warnings.push(...extra);
+    await c.query(`UPDATE platform_ingest.batches SET issues = jsonb_set(issues, '{warnings}', $2::jsonb) WHERE id = $1`, [batchId, JSON.stringify(p.parsed.issues.warnings)]);
+  }
   return { batchId, stats };
 }
 

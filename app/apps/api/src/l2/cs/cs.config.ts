@@ -8,6 +8,7 @@ export const CS_SETTINGS = 'cs_settings';
  *   negative_max_rating 几星及以下算差评（缺省 2；3 星为中评）
  *   return_rate_alert  父 ASIN 月退货率警戒线
  *   reason_groups      退货原因归类：按原因代码 / 文字（不区分大小写）匹配，先命中先归；未命中归“其他”
+ *   review_rise_pts    负面 Review 主题上升预警：父 ASIN 提及占比最近一个月比上月升高的百分点（缺省 5）
  */
 export interface CsSettings {
   shop_agents: Record<string, string[]>;
@@ -16,6 +17,7 @@ export interface CsSettings {
   negative_max_rating: number;
   return_rate_alert: number;
   reason_groups: { group: string; patterns: string[]; quality?: boolean }[];
+  review_rise_pts?: number;
 }
 
 export const DEFAULT_CS_SETTINGS: CsSettings = {
@@ -24,6 +26,7 @@ export const DEFAULT_CS_SETTINGS: CsSettings = {
   feedback_open_days: 60,
   negative_max_rating: 2,
   return_rate_alert: 0.08,
+  review_rise_pts: 5,
   reason_groups: [
     { group: '质量问题', quality: true, patterns: ['DEFECTIVE', 'QUALITY', 'MISSING_PARTS', 'MISSING PARTS', 'DAMAGED_BY_MANUFACTURER', 'DOES NOT WORK', "DOESN'T WORK"] },
     { group: '与描述不符', patterns: ['NOT_AS_DESCRIBED', 'NOT AS DESCRIBED', 'SWITCHEROO', 'NOT_COMPATIBLE', 'PART_NOT_COMPATIBLE', 'WRONG ITEM WAS SENT', 'INACCURATE'] },
@@ -43,6 +46,7 @@ export function validateCsSettings(raw: unknown): string[] {
   if (!Number.isInteger(p.feedback_open_days) || p.feedback_open_days! < 1 || p.feedback_open_days! > 365) e.push('feedback_open_days 应为 1–365 的整数');
   if (!Number.isInteger(p.negative_max_rating) || p.negative_max_rating! < 1 || p.negative_max_rating! > 3) e.push('negative_max_rating 应为 1–3 的整数');
   if (!isNum(p.return_rate_alert) || p.return_rate_alert <= 0 || p.return_rate_alert >= 1) e.push('return_rate_alert 应在 (0, 1)');
+  if (p.review_rise_pts != null && (!isNum(p.review_rise_pts) || p.review_rise_pts <= 0 || p.review_rise_pts > 100)) e.push('review_rise_pts 应在 (0, 100] 个百分点');
   if (!Array.isArray(p.reason_groups) || p.reason_groups.some((g) => !g || typeof g.group !== 'string' || !g.group.trim() || !Array.isArray(g.patterns) || !g.patterns.length || g.patterns.some((x) => typeof x !== 'string' || !x)))
     e.push('reason_groups 应为 { group, patterns: [文字…], quality? } 列表');
   return e;

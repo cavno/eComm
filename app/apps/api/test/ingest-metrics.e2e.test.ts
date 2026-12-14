@@ -89,9 +89,12 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
       'settlement_txn',
       'settlement_v2',
       'sp_account_health',
+      'sp_fba_inventory',
       'sp_fba_returns',
       'sp_feedback',
       'sp_mfn_returns',
+      'sp_review_topics',
+      'sp_review_trends',
     ]);
     assert.deepEqual(body.modes.map((m: { code: string }) => m.code), ['merge', 'replace', 'isolate']);
   });

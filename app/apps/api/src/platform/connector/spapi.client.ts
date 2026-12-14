@@ -34,7 +34,7 @@ export interface Credentials {
 }
 
 /**
- * 亚马逊 SP-API 最小客户端：LWA 换 access token（缓存到过期前 1 分钟）、Reports API 2021-06-30 的
+ * 亚马逊 SP-API 最小客户端：LWA 换 access token（缓存到过期前 1 分钟）、只读 GET 接口、Reports API 2021-06-30 的
  * createReport / getReport / getReports / getReportDocument 与文档下载（GZIP 解压、按 Content-Type 的字符集转 UTF-8）。
  * 2023-10 起 SP-API 不再需要 AWS SigV4 签名，只带 x-amz-access-token。fetchImpl 可替换，便于离线测试。
  */
@@ -126,6 +126,12 @@ export class SpApiClient {
 
   getReportDocument(c: Credentials, region: string, documentId: string) {
     return this.call<{ reportDocumentId: string; url: string; compressionAlgorithm?: 'GZIP' }>(c, region, 'GET', `/reports/2021-06-30/documents/${encodeURIComponent(documentId)}`);
+  }
+
+  /** 只读 GET 接口（如 Customer Feedback API），返回响应原文（导入器按 JSON 原文件解析）。 */
+  async getRaw(c: Credentials, region: string, path: string, query: Record<string, string>): Promise<string> {
+    const res = await this.call<unknown>(c, region, 'GET', `${path}?${new URLSearchParams(query)}`);
+    return JSON.stringify(res);
   }
 
   /** 下载报告文档（预签名地址，不带 token）：GZIP 解压；非 UTF-8 字符集（如 Cp1252、Shift_JIS）转成 UTF-8。 */

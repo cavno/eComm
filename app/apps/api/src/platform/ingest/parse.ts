@@ -65,6 +65,37 @@ export function flattenJson(v: unknown, path = '$', out: Cell[][] = []): Cell[][
   return out;
 }
 
+/**
+ * flattenJson 的逆过程：“路径, 值”两列还原成 JSON 对象（导入器按对象结构解析 SP-API JSON 响应时用）。
+ * 跳过表头行（path, value）与不以 $ 开头的行；空对象 / 空数组在展开时已丢失，取值时按缺失处理。
+ */
+export function unflattenJson(aoa: Cell[][]): unknown {
+  let root: unknown;
+  for (const row of aoa) {
+    const path = row?.[0];
+    if (typeof path !== 'string' || !path.startsWith('$')) continue;
+    const keys: (string | number)[] = [];
+    const re = /\.([^.[\]]+)|\[(\d+)\]/g;
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(path.slice(1)))) keys.push(m[1] != null ? m[1] : Number(m[2]));
+    const value = row[1] ?? null;
+    if (!keys.length) {
+      root = value;
+      continue;
+    }
+    if (root == null) root = typeof keys[0] === 'number' ? [] : {};
+    let cur = root as Record<string | number, unknown>;
+    keys.forEach((k, i) => {
+      if (i === keys.length - 1) cur[k] = value;
+      else {
+        if (cur[k] == null || typeof cur[k] !== 'object') cur[k] = typeof keys[i + 1] === 'number' ? [] : {};
+        cur = cur[k] as Record<string | number, unknown>;
+      }
+    });
+  }
+  return root ?? null;
+}
+
 const XML_ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
 const xmlText = (s: string) =>
   s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (_, e: string) =>

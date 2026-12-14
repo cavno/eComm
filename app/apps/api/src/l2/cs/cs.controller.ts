@@ -1,6 +1,10 @@
-import { BadRequestException, Controller, Get, Query } from '@nestjs/common';
-import { RequirePermission } from '../../platform/identity/permissions';
+import { BadRequestException, Controller, Get, Query, Req } from '@nestjs/common';
+import type { Request } from 'express';
+import { AuthUser, RequirePermission } from '../../platform/identity/permissions';
 import { CsService } from './cs.service';
+import { ReviewService } from './review.service';
+
+type AuthedRequest = Request & { user: AuthUser };
 
 const period = (p?: string) => {
   if (!/^\d{4}-\d{2}$/.test(p ?? '')) throw new BadRequestException('period 应为 YYYY-MM');
@@ -9,7 +13,17 @@ const period = (p?: string) => {
 
 @Controller('api/cs')
 export class CsController {
-  constructor(private readonly svc: CsService) {}
+  constructor(
+    private readonly svc: CsService,
+    private readonly reviews: ReviewService,
+  ) {}
+
+  /** Review 主题：按父 ASIN × 站点（数据范围内），含近 6 个月趋势与负面主题上升标记。 */
+  @Get('reviews')
+  @RequirePermission('l2.cs.view')
+  reviewList(@Req() req: AuthedRequest, @Query('parent') parent?: string, @Query('marketplace') marketplace?: string) {
+    return this.reviews.list(req.user, { parent: parent || undefined, marketplace: marketplace || undefined });
+  }
 
   /** 有数据的月份与店铺。 */
   @Get('meta')

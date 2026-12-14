@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { api } from '../lib/api';
 
 interface Account { id: number; shopCode: string; region: string; marketplaceIds: string[]; refreshTokenEnv: string; reports: string[]; active: boolean; tokenPresent: boolean }
-interface Report { code: string; name: string; reportType: string; importer: string; mode: string; lookbackDays: number }
-interface Job { id: number; shopCode: string; reportCode: string; status: string; dataStart: string | null; dataEnd: string | null; batchId: number | null; rows: number | null; attempts: number; nextAt: string; error: string | null; updatedAt: string }
+interface Report { code: string; name: string; reportType: string; importer: string; mode: string; lookbackDays: number; everyDays?: number | null }
+interface Job { id: number; shopCode: string; reportCode: string; status: string; dataStart: string | null; dataEnd: string | null; batchId: number | null; rows: number | null; attempts: number; nextAt: string; error: string | null; updatedAt: string; params?: { asin: string; marketplaceId: string } | null }
 interface Status { credentials: { clientId: boolean; clientSecret: boolean; enabled: boolean }; reports: Report[]; accounts: Account[]; jobs: Job[] }
 
 const STATUS: Record<string, [string, string]> = {
@@ -101,7 +101,7 @@ export function Connector() {
               <thead><tr><th>报告</th><th>SP-API reportType</th><th>导入器</th><th>方式</th></tr></thead>
               <tbody>
                 {st.reports.map((r) => (
-                  <tr key={r.code}><td>{r.name}</td><td className="small"><code>{r.reportType}</code></td><td className="small">{r.importer}</td><td className="small">{r.mode === 'list' ? `列出近 ${r.lookbackDays} 天已生成的报告` : `每天请求近 ${r.lookbackDays} 天`}</td></tr>
+                  <tr key={r.code}><td>{r.name}</td><td className="small"><code>{r.reportType}</code></td><td className="small">{r.importer}</td><td className="small">{r.mode === 'list' ? `列出近 ${r.lookbackDays} 天已生成的报告` : r.mode === 'api' ? `每 ${r.everyDays ?? 7} 天按店铺子 ASIN × 站点查询` : `每天请求近 ${r.lookbackDays} 天`}</td></tr>
                 ))}
               </tbody>
             </table>
@@ -113,7 +113,7 @@ export function Connector() {
               <tbody>
                 {st.jobs.map((j) => (
                   <tr key={j.id} className={j.status === 'failed' ? 'warn' : ''}>
-                    <td>{j.id}</td><td>{j.shopCode}</td><td>{name(j.reportCode)}</td><td className="small">{day(j.dataStart)} ~ {day(j.dataEnd)}</td>
+                    <td>{j.id}</td><td>{j.shopCode}</td><td>{name(j.reportCode)}</td><td className="small">{j.params ? `${j.params.asin} · ${j.params.marketplaceId}` : j.dataStart ? `${day(j.dataStart)} ~ ${day(j.dataEnd)}` : day(j.dataEnd)}</td>
                     <td><span className={`badge ${STATUS[j.status]?.[1] ?? ''}`}>{STATUS[j.status]?.[0] ?? j.status}</span>{j.attempts > 0 && <span className="muted small"> 第 {j.attempts} 次</span>}</td>
                     <td className="num">{j.rows ?? ''}</td><td>{j.batchId ? `#${j.batchId}` : ''}</td><td className="small">{j.error ?? ''}</td>
                     <td>{(j.status === 'failed' || j.status === 'skipped') && <button onClick={() => retry(j.id)}>重试</button>}</td>

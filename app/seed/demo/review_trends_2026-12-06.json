@@ -1,0 +1,4688 @@
+[
+ {
+  "asin": "B0TOYT01A0",
+  "itemName": "Kids LCD Writing Tablet (Style A)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-01T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "reviewTrends": {
+   "positiveTopics": [
+    {
+     "topic": "Easy to use",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 25.06
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 24.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 13.26
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 24.96
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 24.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 13.2
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 24.75
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 13.09
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 25.38
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 24.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 13.42
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 24.44
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.93
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 23.92
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.65
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Keeps kids busy",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 20.8
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 20.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.0
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 20.9
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 20.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.06
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 20.59
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.89
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 21.11
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 20.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.17
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 20.38
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.78
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 19.76
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.45
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Value for money",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 11.54
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 11.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 6.11
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 11.44
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 11.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 6.05
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 11.65
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 11.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 6.16
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 11.44
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 11.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 6.05
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 11.75
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 11.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 6.22
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 11.23
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 10.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.94
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Screen too dim",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.18
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.8
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.38
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.91
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.86
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.63
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.28
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.85
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.07
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.74
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.76
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.58
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Lock button",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 4.06
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 3.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.15
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 3.95
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 3.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.09
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 3.85
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 3.7
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.04
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 4.16
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 4.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.2
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 4.06
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 3.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.15
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 3.74
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 3.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 1.98
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0TOYT01B0",
+  "itemName": "Kids LCD Writing Tablet (Style B)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-01T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "reviewTrends": {
+   "positiveTopics": [
+    {
+     "topic": "Easy to use",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 22.89
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 24.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 13.26
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 22.8
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 24.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 13.2
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 22.61
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 13.09
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 23.18
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 24.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 13.42
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 22.32
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.93
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 21.85
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.65
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Keeps kids busy",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 19.0
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 20.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.0
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 19.09
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 20.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.06
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 18.81
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.89
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 19.29
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 20.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.17
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 18.62
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.78
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 18.05
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.45
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Value for money",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 10.54
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 11.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 6.11
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 10.45
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 11.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 6.05
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 10.64
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 11.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 6.16
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 10.45
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 11.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 6.05
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 10.73
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 11.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 6.22
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 10.26
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 10.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.94
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Screen too dim",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.55
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.8
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.74
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.91
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.27
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.63
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.65
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.85
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.46
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.74
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.17
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.58
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Lock button",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 3.7
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 3.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.15
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 3.61
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 3.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.09
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 3.52
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 3.7
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.04
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 3.8
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 4.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.2
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 3.7
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 3.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.15
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 3.42
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 3.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 1.98
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0TOYT02A0",
+  "itemName": "Kids Toy Phone (Style A)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-01T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "reviewTrends": {
+   "positiveTopics": [
+    {
+     "topic": "Fun sounds",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 20.38
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.78
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 20.18
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.67
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 20.7
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.95
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 20.28
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.73
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 20.59
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.89
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 19.97
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.56
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Cute design",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.16
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.08
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.47
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.24
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.06
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.02
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.26
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.13
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 16.95
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.97
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 16.64
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.8
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Stopped working",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.06
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.02
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.46
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.0
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.15
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.84
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.67
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.12
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.26
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.9
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.05
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.7
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.79
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Battery cover",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.32
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.4
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.42
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.46
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.01
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.7
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.24
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.53
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.51
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.22
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.35
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.9
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.18
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Too loud",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.72
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.03
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.51
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.92
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.93
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.7
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.14
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.62
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.97
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.82
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.08
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.41
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.86
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0TOYT02B0",
+  "itemName": "Kids Toy Phone (Style B)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-01T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "reviewTrends": {
+   "positiveTopics": [
+    {
+     "topic": "Fun sounds",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 18.62
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.78
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 18.43
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.67
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 18.9
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.95
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 18.52
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.73
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 18.81
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.89
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 18.24
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 19.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.56
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Cute design",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.67
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.08
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.96
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.24
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.58
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.02
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.77
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.13
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.48
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.97
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.2
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.8
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Stopped working",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.58
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.02
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.64
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.0
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.36
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.84
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.84
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.12
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.46
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.9
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.26
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.7
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.79
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Battery cover",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.6
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.4
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.69
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.46
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.31
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.7
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.24
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.79
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.51
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.5
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.35
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.22
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.18
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Too loud",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.22
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.03
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.03
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.92
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.42
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.7
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.14
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.13
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.97
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.32
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.08
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 4.94
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 2.86
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0TOYT03A0",
+  "itemName": "Magnetic Drawing Board (Style A)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-01T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "reviewTrends": {
+   "positiveTopics": [
+    {
+     "topic": "Mess free",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 21.84
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 21.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.55
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 21.74
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 20.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.5
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 21.94
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 21.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.61
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 21.63
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 20.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.44
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 22.05
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 21.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.66
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 21.32
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 20.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.28
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Pen tether breaks",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.18
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.8
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.28
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.85
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.07
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.74
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 7.49
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.96
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.86
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.63
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.76
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.58
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0TOYT03B0",
+  "itemName": "Magnetic Drawing Board (Style B)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-01T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "reviewTrends": {
+   "positiveTopics": [
+    {
+     "topic": "Mess free",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 19.95
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 21.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.55
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 19.85
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 20.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.5
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 20.05
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 21.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.61
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 19.76
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 20.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.44
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 20.14
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 21.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.66
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 19.47
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 20.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 11.28
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Pen tether breaks",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.55
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.8
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.65
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.85
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.46
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.74
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.84
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 7.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.96
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.27
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.63
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.17
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 6.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.58
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0LGTL01A0",
+  "itemName": "LED Strip Lights (Style A)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-01T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "reviewTrends": {
+   "positiveTopics": [
+    {
+     "topic": "Bright colors",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 23.3
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 22.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.32
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 23.19
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 22.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.27
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 23.71
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 22.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.54
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 22.98
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 22.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.16
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 23.5
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 22.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.43
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 22.88
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 22.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Easy to install",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.06
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.02
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 16.74
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.86
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.47
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.24
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 16.85
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.91
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.16
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.08
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 16.64
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.8
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Adhesive",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.15
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.84
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.94
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.73
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.46
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.0
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.05
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.7
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.79
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.36
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.95
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.84
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.68
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "App connectivity",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.93
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.7
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.14
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.03
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.19
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.72
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.03
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.03
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.19
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.82
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.08
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 6.14
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.25
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0LGTL01B0",
+  "itemName": "LED Strip Lights (Style B)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-01T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "reviewTrends": {
+   "positiveTopics": [
+    {
+     "topic": "Bright colors",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 21.28
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 22.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.32
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 21.18
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 22.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.27
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 21.66
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 22.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.54
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 21.0
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 22.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.16
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 21.47
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 22.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.43
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 20.9
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 22.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Easy to install",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.58
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.02
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.29
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.86
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.96
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.24
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.39
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.91
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.67
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.08
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.2
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.8
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Adhesive",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.36
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.84
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.17
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.73
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.64
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.0
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.26
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.7
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.79
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.55
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.95
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.07
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 8.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 4.68
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "App connectivity",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.42
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.7
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.14
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.51
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.19
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.22
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.03
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.51
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.19
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.32
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.08
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 5.61
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 5.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 3.25
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0LGTL02A0",
+  "itemName": "Smart Ambient Light (Style A)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-01T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "reviewTrends": {
+   "positiveTopics": [
+    {
+     "topic": "Ambience",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 24.44
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.93
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 24.34
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.87
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 24.54
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.98
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 24.23
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.82
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 24.75
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 13.09
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 24.02
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.71
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Wi-Fi setup",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.78
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.17
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.98
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.28
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.67
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.12
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.88
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.23
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.98
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.28
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 10.19
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.39
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0LGTL02B0",
+  "itemName": "Smart Ambient Light (Style B)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-01T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "reviewTrends": {
+   "positiveTopics": [
+    {
+     "topic": "Ambience",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 22.32
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.93
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 22.23
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.87
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 22.42
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.98
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 22.13
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.82
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 22.61
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 13.09
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 21.95
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 23.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 12.71
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Wi-Fi setup",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.93
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.17
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.12
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.28
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 8.84
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.12
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.03
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.23
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.12
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.28
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 9.31
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 9.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 5.39
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0LGTL03A0",
+  "itemName": "Galaxy Star Projector (Style A)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-01T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "reviewTrends": {
+   "positiveTopics": [
+    {
+     "topic": "Relaxing",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 18.82
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 18.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.96
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 18.93
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 18.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.01
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 18.62
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 17.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.85
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 19.03
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 18.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.07
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 18.72
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 18.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.9
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 19.14
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 18.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.12
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Brightness",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 16.64
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.8
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 16.54
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 15.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.75
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 16.95
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.97
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 16.43
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 15.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.69
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 16.85
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.91
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 16.22
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 15.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.58
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Not as pictured",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 13.83
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 13.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 7.32
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 13.73
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 13.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 7.26
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 14.14
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 13.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 7.48
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 13.62
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 13.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 7.21
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 14.04
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 13.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 7.43
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 13.52
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 13.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 7.15
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "asin": "B0LGTL03B0",
+  "itemName": "Galaxy Star Projector (Style B)",
+  "marketplaceId": "ATVPDKIKX0DER",
+  "countryCode": "US",
+  "dateRange": {
+   "startDate": "2026-06-01T00:00:00.000Z",
+   "endDate": "2026-12-06T23:59:59.000Z"
+  },
+  "reviewTrends": {
+   "positiveTopics": [
+    {
+     "topic": "Relaxing",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.2
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 18.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.96
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.29
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 18.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.01
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.0
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 17.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.85
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.39
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 18.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.07
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.1
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 18.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 9.9
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 17.48
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 18.4
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 10.12
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "negativeTopics": [
+    {
+     "topic": "Brightness",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.2
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.8
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.11
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 15.9
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.75
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.48
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.97
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.01
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 15.8
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.69
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 15.39
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 16.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.91
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 14.82
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 15.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 8.58
+        }
+       }
+      }
+     ]
+    },
+    {
+     "topic": "Not as pictured",
+     "trendMetrics": [
+      {
+       "dateRange": {
+        "startDate": "2026-11-01T00:00:00.000Z",
+        "endDate": "2026-11-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 12.63
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 13.3
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 7.32
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-10-01T00:00:00.000Z",
+        "endDate": "2026-10-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 12.54
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 13.2
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 7.26
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-09-01T00:00:00.000Z",
+        "endDate": "2026-09-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 12.92
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 13.6
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 7.48
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-08-01T00:00:00.000Z",
+        "endDate": "2026-08-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 12.44
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 13.1
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 7.21
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-07-01T00:00:00.000Z",
+        "endDate": "2026-07-31T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 12.82
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 13.5
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 7.43
+        }
+       }
+      },
+      {
+       "dateRange": {
+        "startDate": "2026-06-01T00:00:00.000Z",
+        "endDate": "2026-06-30T23:59:59.000Z"
+       },
+       "asinMetrics": {
+        "occurrencePercentage": 12.35
+       },
+       "parentAsinMetrics": {
+        "occurrencePercentage": 13.0
+       },
+       "browseNodeMetrics": {
+        "occurrencePercentage": {
+         "allProducts": 7.15
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

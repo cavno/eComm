@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
 
@@ -24,6 +24,15 @@ interface RetParent {
 }
 interface Reasons { total: number; groups: { group: string; quality: boolean; units: number; share: number | null; reasons: { reason: string; units: number }[] }[] }
 interface Ret { shop: string; channel: string; date: string; orderId: string; msku: string; quantity: number; reason: string; disposition: string; status: string; comment: string; aToZ: boolean; refunded: number | null; currency: string }
+interface Topic {
+  polarity: string; topic: string; mentions: number | null; occurrence: number | null; starImpact: number | null; nodeOccurrence: number | null;
+  children: { asin: string; mentions: number | null; occurrence: number | null }[]; snippets: string[];
+  subtopics: { subtopic: string; mentions: number | null; occurrence: number | null }[]; trend: { month: string; occurrence: number | null }[]; rise: number | null; rising: boolean;
+}
+interface ReviewParent {
+  parentAsin: string; parentName: string; mapped: boolean; marketplace: string; snapDate: string; rangeStart: string | null; children: { asin: string; name: string }[];
+  negative: Topic[]; positive: Topic[]; rising: { topic: string; rise: number | null; occurrence: number | null; month: string | null }[];
+}
 interface KpiRow { empNo: string; name: string; position: string | null; shops: string[] | string; metrics: Record<string, number> }
 
 const pct = (v: number | null | undefined, d = 1) => (v == null ? '—' : `${(v * 100).toFixed(d)}%`);
@@ -39,7 +48,7 @@ export function Cs() {
     const n = new URLSearchParams(qs);
     if (v) n.set(k, v);
     else n.delete(k);
-    if (k === 'tab') for (const x of ['status', 'parent']) n.delete(x);
+    if (k === 'tab') for (const x of ['status', 'parent', 'market']) n.delete(x);
     setQs(n);
   };
   const [meta, setMeta] = useState<Meta | null>(null);
@@ -55,6 +64,9 @@ export function Cs() {
   const [hist, setHist] = useState<Health[] | null>(null);
   const [kpi, setKpi] = useState<{ rows: KpiRow[] } | null>(null);
   const parent = qs.get('parent') || '';
+  const market = qs.get('market') || '';
+  const [rv, setRv] = useState<{ risePts: number; marketplaces: string[]; rows: ReviewParent[] } | null>(null);
+  const [openTopic, setOpenTopic] = useState('');
 
   useEffect(() => {
     api<Meta>('/api/cs/meta').then(setMeta, (e) => setMsg((e as Error).message));
@@ -88,11 +100,20 @@ export function Cs() {
     if (tab === 'kpi' && period) api<{ rows: KpiRow[] }>(`/api/cs/kpi?period=${period}`).then(setKpi, (e) => setMsg((e as Error).message));
   }, [tab, period]);
 
+  useEffect(() => {
+    if (tab !== 'reviews') return;
+    const q = new URLSearchParams();
+    if (parent) q.set('parent', parent);
+    if (market) q.set('marketplace', market);
+    api<{ risePts: number; marketplaces: string[]; rows: ReviewParent[] }>(`/api/cs/reviews?${q}`).then(setRv, (e) => setMsg((e as Error).message));
+  }, [tab, parent, market]);
+
   const openTotal = (ov?.rows ?? []).reduce((s, r) => s + r.feedback.open, 0);
   const tabs: [string, string][] = [
     ['overview', '店铺总览'],
     ['feedback', `Feedback${openTotal ? `（待回复 ${openTotal}）` : ''}`],
     ['returns', '退货与原因'],
+    ['reviews', `Review 主题${rv?.rows.some((r) => r.rising.length) ? `（上升 ${rv.rows.reduce((t, r) => t + r.rising.length, 0)}）` : ''}`],
     ['health', '账户健康趋势'],
     ['kpi', '考核取数'],
   ];
@@ -105,12 +126,12 @@ export function Cs() {
       <h2>客服与账户健康</h2>
       <p className="muted">
         数据来自亚马逊 SP-API 报告的原格式（Feedback、FBA / 自发货退货、卖家绩效 V2 JSON 与 V1 XML；SP-API 接上之前，账户健康也可导入领星「店铺绩效」导出），在<Link to="/platform/ingest">导入中心</Link>上传，批次标签填店铺编码；
-        连接器上线后改为自动拉取同一格式。买家消息原文与单条 Review 亚马逊不开放，这里只有回复时效与 Feedback。参数在<Link to="/platform/config?type=cs_settings">客服参数</Link>（当前 {meta?.settings.source ?? '…'}）。
+        连接器上线后改为自动拉取同一格式。买家消息原文与单条 Review 亚马逊不开放，这里只有回复时效、Feedback 与 Review 主题聚合。参数在<Link to="/platform/config?type=cs_settings">客服参数</Link>（当前 {meta?.settings.source ?? '…'}）。
       </p>
       {msg && <p className="notice">{msg}</p>}
       {noData && <p className="notice">还没有客服数据。请在导入中心选择“店铺 Feedback（亚马逊）”“FBA 退货报告（亚马逊）”“账户健康 / 卖家绩效报告（亚马逊）”。</p>}
       <div className="tabs">{tabs.map(([k, n]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => set('tab', k)}>{n}</button>)}</div>
-      {!noData && tab !== 'health' && (
+      {!noData && tab !== 'health' && tab !== 'reviews' && (
         <div className="form-row">
           {!(tab === 'feedback' && status === 'open') && <>月份 <select value={period} onChange={(e) => set('period', e.target.value)}>{(meta?.periods ?? []).map((p) => <option key={p}>{p}</option>)}</select></>}
           {tab !== 'overview' && tab !== 'kpi' && <>店铺 <select value={shop} onChange={(e) => set('shop', e.target.value)}><option value="">全部</option>{(meta?.shops ?? []).map((s) => <option key={s}>{s}</option>)}</select></>}
@@ -243,6 +264,60 @@ export function Cs() {
               {rl.total > rl.rows.length && <p className="small muted">共 {rl.total} 条，显示前 {rl.rows.length} 条。</p>}
             </>
           )}
+        </>
+      )}
+
+      {tab === 'reviews' && rv && (
+        <>
+          <div className="form-row">
+            站点 <select value={market} onChange={(e) => set('market', e.target.value)}><option value="">全部</option>{rv.marketplaces.map((m) => <option key={m}>{m}</option>)}</select>
+            {parent && <button onClick={() => set('parent', '')}>看全部父 ASIN</button>}
+          </div>
+          <p className="small muted">
+            来自 SP-API Customer Feedback API（每周刷新、只有英文；美、英、法、意、德、西、日站），亚马逊只给主题聚合，不给单条 Review。父体口径取亚马逊给的父 ASIN 指标；
+            负面主题最近一个月提及占比比上月升高 ≥ {rv.risePts} 个百分点标为“上升”，进入客服与运营经理的待办。质量类主题可对照<Link to="/cs?tab=returns">退货原因</Link>和<Link to="/supply?tab=performance">供应商绩效</Link>。
+          </p>
+          {!rv.rows.length && <p className="notice">还没有 Review 主题数据。连接器开启“Review 主题”后每周自动拉取；也可在导入中心上传接口返回的 .json。</p>}
+          {rv.rows.map((g) => (
+            <div key={`${g.parentAsin}|${g.marketplace}`} style={{ border: '1px solid var(--line)', borderRadius: 6, padding: '8px 12px', marginBottom: 12 }}>
+              <h3 style={{ marginTop: 0 }}>
+                {g.parentName} <span className="muted small">{g.parentAsin}{g.mapped ? '' : '（未对上父 ASIN）'} · {g.marketplace} · 截至 {g.snapDate} · 子体 {g.children.length}</span>
+                {g.rising.map((x) => <span key={x.topic} className="badge rejected" style={{ marginLeft: 8 }}>↑ {x.topic} +{x.rise}pt</span>)}
+              </h3>
+              {(['negative', 'positive'] as const).map((pol) => (
+                <div key={pol} className="table-wrap">
+                  <table className="compact">
+                    <thead><tr><th>{pol === 'negative' ? '负面主题' : '正面主题'}</th><th className="num">提及数</th><th className="num">提及占比</th><th className="num">星级影响</th><th className="num">类目占比</th><th>近 6 个月占比</th><th className="num">较上月</th></tr></thead>
+                    <tbody>
+                      {g[pol].map((t) => {
+                        const k = `${g.parentAsin}|${g.marketplace}|${pol}|${t.topic}`;
+                        return (
+                          <Fragment key={k}>
+                            <tr className={t.rising ? 'warn' : ''} style={{ cursor: 'pointer' }} onClick={() => setOpenTopic(openTopic === k ? '' : k)}>
+                              <td>{t.topic}</td><td className="num">{int(t.mentions)}</td><td className="num">{t.occurrence == null ? '—' : `${t.occurrence}%`}</td>
+                              <td className="num">{t.starImpact ?? '—'}</td><td className="num">{t.nodeOccurrence == null ? '—' : `${t.nodeOccurrence}%`}</td>
+                              <td className="small">{t.trend.length ? t.trend.map((p) => (p.occurrence == null ? '—' : p.occurrence)).join(' → ') : '—'}</td>
+                              <td className="num">{t.rise == null ? '—' : `${t.rise > 0 ? '+' : ''}${t.rise}`}</td>
+                            </tr>
+                            {openTopic === k && (
+                              <tr>
+                                <td colSpan={7} className="small">
+                                  {t.snippets.length > 0 && <div>评论摘录：{t.snippets.map((x) => `“${x}”`).join('　')}</div>}
+                                  {t.subtopics.length > 0 && <div>子主题：{t.subtopics.map((x) => `${x.subtopic}（${x.mentions ?? '—'}）`).join('、')}</div>}
+                                  <div className="muted">子体：{t.children.map((c) => `${c.asin} 提及 ${c.mentions ?? '—'}`).join('，')}</div>
+                                </td>
+                              </tr>
+                            )}
+                          </Fragment>
+                        );
+                      })}
+                      {!g[pol].length && <tr><td colSpan={7} className="muted">没有{pol === 'negative' ? '负面' : '正面'}主题。</td></tr>}
+                    </tbody>
+                  </table>
+                </div>
+              ))}
+            </div>
+          ))}
         </>
       )}
 

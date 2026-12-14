@@ -322,7 +322,7 @@ export class SupplyService implements OnModuleInit {
 
   async snapshots() {
     return this.db.query<{ kind: string; snapDate: string; rows: number }>(
-      `SELECT 'fba' AS kind, snap_date::text AS "snapDate", count(*)::int AS rows FROM l2_supply.fba_stock WHERE active GROUP BY 2
+      `SELECT 'fba' AS kind, snap_date::text AS "snapDate", count(*)::int AS rows FROM l2_supply.fba_stock_v GROUP BY 2
        UNION ALL SELECT 'local', snap_date::text, count(*)::int FROM l2_supply.local_stock WHERE active GROUP BY 2 ORDER BY 2 DESC, 1`,
     );
   }
@@ -343,10 +343,10 @@ export class SupplyService implements OnModuleInit {
                   sum(f.stock_cost)::float8 AS "stockCost", sum(f.age_181_270 + f.age_271_330 + f.age_331_365 + f.age_365_plus)::float8 AS "aged180",
                   sum(f.age_365_plus)::float8 AS "aged365", sum(f.excess_qty)::float8 AS excess, sum(f.excess_qty * (f.unit_cost + f.unit_firstleg))::float8 AS "excessCost",
                   sum(f.storage_30d)::float8 AS "storage30d"
-             FROM l2_supply.fba_stock f
+             FROM l2_supply.fba_stock_v f
              LEFT JOIN LATERAL (SELECT parent_asin FROM platform_mdm.listings x WHERE x.msku = f.msku AND x.parent_asin IS NOT NULL LIMIT 1) l ON true
              LEFT JOIN platform_mdm.parent_asins p ON p.asin = coalesce(nullif(f.parent_asin, ''), l.parent_asin)
-            WHERE f.active AND f.snap_date = $1 GROUP BY 1 ORDER BY "stockCost" DESC`,
+            WHERE f.snap_date = $1 GROUP BY 1 ORDER BY "stockCost" DESC`,
           [fbaDate],
         )
       : [];
@@ -376,9 +376,21 @@ export class SupplyService implements OnModuleInit {
           [localDate],
         )
       : [];
+    // 本快照的来源（SP-API / 领星）、店铺与仓储费币种、缺成本的 MSKU 数
+    const fbaSource = fbaDate
+      ? (
+          await this.db.query<{ source: string; shops: string[]; currencies: string[]; noCost: number }>(
+            `SELECT source, array_agg(DISTINCT shop) FILTER (WHERE shop <> '') AS shops, array_agg(DISTINCT currency) FILTER (WHERE currency <> '') AS currencies,
+                    count(*) FILTER (WHERE source = 'SP' AND cost_source = '' AND total > 0)::int AS "noCost"
+               FROM l2_supply.fba_stock_v WHERE snap_date = $1 GROUP BY 1`,
+            [fbaDate],
+          )
+        ).map((r) => ({ ...r, shops: r.shops ?? [], currencies: r.currencies ?? [] }))
+      : [];
     return {
       snapshots: snaps,
       fbaDate,
+      fbaSource,
       localDate,
       salesPeriod: sp ?? null,
       parents,
@@ -483,7 +495,7 @@ export class SupplyService implements OnModuleInit {
     }
     // 库存：当月最后一份 FBA 快照
     const [snap] = await this.db.query<{ d: string | null }>(
-      `SELECT max(snap_date)::text AS d FROM l2_supply.fba_stock WHERE active AND snap_date BETWEEN $1::date AND $2::date`,
+      `SELECT max(snap_date)::text AS d FROM l2_supply.fba_stock_v WHERE snap_date BETWEEN $1::date AND $2::date`,
       [`${period}-01`, lastDay(period)],
     );
     if (snap?.d) {
@@ -491,7 +503,7 @@ export class SupplyService implements OnModuleInit {
         `SELECT owner, sum(total * (unit_cost + unit_firstleg))::float8 AS value,
                 sum((age_181_270 + age_271_330 + age_331_365 + age_365_plus) * (unit_cost + unit_firstleg))::float8 AS aged,
                 sum(excess_qty * (unit_cost + unit_firstleg))::float8 AS excess
-           FROM l2_supply.fba_stock WHERE active AND snap_date = $1 GROUP BY 1`,
+           FROM l2_supply.fba_stock_v WHERE snap_date = $1 GROUP BY 1`,
         [snap.d],
       );
       for (const o of owners) if (o.value > 0) put(names.get(o.owner), { 超龄库存货值占比: r4(o.aged / o.value)!, 冗余库存成本: r2(o.excess) });
@@ -584,10 +596,10 @@ export class SupplyService implements OnModuleInit {
           WHERE parent_asin IS NOT NULL AND key IS NOT NULL AND key <> '' ORDER BY key, parent_asin
        )
        SELECT coalesce(nullif(f.parent_asin, ''), k.parent_asin) AS "parentAsin", 'fba' AS part, sum(f.stock_cost)::float8 AS amount
-         FROM l2_supply.fba_stock f LEFT JOIN k ON k.key = f.msku WHERE f.active AND f.snap_date = $1 GROUP BY 1
+         FROM l2_supply.fba_stock_v f LEFT JOIN k ON k.key = f.msku WHERE f.snap_date = $1 GROUP BY 1
        UNION ALL
        SELECT coalesce(nullif(f.parent_asin, ''), k.parent_asin), 'inbound', sum(f.inbound * (f.unit_cost + f.unit_firstleg))::float8
-         FROM l2_supply.fba_stock f LEFT JOIN k ON k.key = f.msku WHERE f.active AND f.snap_date = $1 GROUP BY 1
+         FROM l2_supply.fba_stock_v f LEFT JOIN k ON k.key = f.msku WHERE f.snap_date = $1 GROUP BY 1
        UNION ALL
        SELECT coalesce(k1.parent_asin, k2.parent_asin), 'local', sum(s.stock_cost)::float8
          FROM l2_supply.local_stock s LEFT JOIN k k1 ON k1.key = s.sku LEFT JOIN k k2 ON k2.key = s.msku WHERE s.active AND s.snap_date = $2 GROUP BY 1
