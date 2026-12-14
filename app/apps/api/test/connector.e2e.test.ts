@@ -1,0 +1,232 @@
+import 'reflect-metadata';
+import { after, before, beforeEach, describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import { join, resolve } from 'node:path';
+import { INestApplication } from '@nestjs/common';
+import { Pool } from 'pg';
+import request from 'supertest';
+import { createApp } from '../src/bootstrap';
+import { loadConfig } from '../src/config';
+import { importDemoFacts, seedDemo } from '../src/seed/demo-seed';
+import { ConnectorService } from '../src/platform/connector/connector.service';
+import { FetchLike, SpApiClient } from '../src/platform/connector/spapi.client';
+import { resetDb } from './helpers';
+
+const DB_URL = process.env.TEST_DATABASE_URL ?? 'postgres://ecomm:ecomm@localhost:5432/ecomm_test';
+const REPO = resolve(__dirname, '../../../../..');
+const DEMO = join(REPO, 'eComm-OS-handoff/04_demo_data');
+const STAGE = join(REPO, 'app/seed/demo');
+
+/** 录制式的假 SP-API：按 URL 与方法返回固定响应，记录每次调用。 */
+function fakeAmazon() {
+  const calls: { method: string; url: string; headers: Record<string, string>; body?: string }[] = [];
+  const reports = new Map<string, { type: string; polls: number; doc: string; final: 'DONE' | 'CANCELLED' | 'FATAL' }>();
+  const docs = new Map<string, { body: Buffer; gzip: boolean; charset?: string }>();
+  let seq = 0;
+  let throttleNext = 0;
+  const files: Record<string, string> = {
+    GET_SELLER_FEEDBACK_DATA: 'cs_feedback_toys_2026-09_11.txt',
+    GET_FBA_FULFILLMENT_CUSTOMER_RETURNS_DATA: 'cs_fba_returns_toys_2026-09_11.txt',
+    GET_V2_SELLER_PERFORMANCE_REPORT: 'cs_health_v2_toys_2026-11.json',
+    GET_V1_SELLER_PERFORMANCE_REPORT: 'cs_health_v1_toys_2026-11.xml',
+    GET_AMAZON_FULFILLED_SHIPMENTS_DATA_GENERAL: 'shipments_toys_2026-11.txt',
+  };
+  const res = (status: number, body: string | Buffer, ct = 'application/json') => ({
+    status,
+    headers: { get: (n: string) => (n.toLowerCase() === 'content-type' ? ct : null) },
+    text: async () => body.toString(),
+    arrayBuffer: async () => {
+      const b = Buffer.isBuffer(body) ? body : Buffer.from(body);
+      return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
+    },
+  });
+  const fetchImpl: FetchLike = async (url, init = {}) => {
+    calls.push({ method: init.method ?? 'GET', url, headers: init.headers ?? {}, body: init.body });
+    if (url === 'https://api.amazon.com/auth/o2/token') {
+      const p = new URLSearchParams(init.body ?? '');
+      if (p.get('refresh_token') === 'bad') return res(400, '{"error":"invalid_grant"}');
+      return res(200, JSON.stringify({ access_token: `at-${p.get('refresh_token')}`, expires_in: 3600 }));
+    }
+    if (url.startsWith('https://s3.example/')) {
+      const d = docs.get(url.slice('https://s3.example/'.length))!;
+      return res(200, d.gzip ? gzipSync(d.body) : d.body, `text/plain; charset=${d.charset ?? 'UTF-8'}`);
+    }
+    const u = new URL(url);
+    if (throttleNext > 0) {
+      throttleNext--;
+      return res(429, JSON.stringify({ errors: [{ code: 'QuotaExceeded', message: 'You exceeded your quota' }] }));
+    }
+    if (u.pathname === '/reports/2021-06-30/reports' && init.method === 'POST') {
+      const b = JSON.parse(init.body!) as { reportType: string };
+      const id = `R${++seq}`;
+      const doc = `D${seq}`;
+      const file = files[b.reportType];
+      reports.set(id, { type: b.reportType, polls: 0, doc, final: file ? 'DONE' : 'CANCELLED' });
+      if (file) docs.set(doc, { body: readFileSync(join(STAGE, file)), gzip: b.reportType !== 'GET_V1_SELLER_PERFORMANCE_REPORT' });
+      return res(202, JSON.stringify({ reportId: id }));
+    }
+    if (u.pathname === '/reports/2021-06-30/reports' && (init.method ?? 'GET') === 'GET') {
+      // 结算报告：两份已生成
+      const v2 = [
+        ['settlement-id', 'settlement-start-date', 'settlement-end-date', 'deposit-date', 'total-amount', 'currency', 'transaction-type', 'order-id', 'posted-date', 'sku', 'price-type', 'price-amount'],
+        ['900001', '2026-11-01T00:00:00+00:00', '2026-11-15T00:00:00+00:00', '2026-11-17T00:00:00+00:00', '40.00', 'USD', '', '', '', '', '', ''],
+        ['900001', '', '', '', '', '', 'Order', '111-9000000-0000001', '2026-11-05T10:00:00+00:00', 'T01-A-US', 'Principal', '40.00'],
+      ].map((r) => r.join('\t')).join('\n');
+      for (const d of ['S1', 'S2']) if (!docs.has(d)) docs.set(d, { body: Buffer.from(v2), gzip: false });
+      return res(200, JSON.stringify({ reports: [{ reportId: 'SR1', reportDocumentId: 'S1' }, { reportId: 'SR2', reportDocumentId: 'S2' }, { reportId: 'SR3' }] }));
+    }
+    let m = /^\/reports\/2021-06-30\/reports\/(\w+)$/.exec(u.pathname);
+    if (m) {
+      const r = reports.get(m[1])!;
+      r.polls++;
+      if (r.polls < 2) return res(200, JSON.stringify({ reportId: m[1], processingStatus: 'IN_PROGRESS' }));
+      return res(200, JSON.stringify({ reportId: m[1], processingStatus: r.final, ...(r.final === 'DONE' ? { reportDocumentId: r.doc } : {}) }));
+    }
+    m = /^\/reports\/2021-06-30\/documents\/(\w+)$/.exec(u.pathname);
+    if (m) {
+      const d = docs.get(m[1])!;
+      return res(200, JSON.stringify({ reportDocumentId: m[1], url: `https://s3.example/${m[1]}`, ...(d.gzip ? { compressionAlgorithm: 'GZIP' } : {}) }));
+    }
+    return res(404, '{}');
+  };
+  return { fetchImpl, calls, throttle: (n: number) => (throttleNext = n) };
+}
+
+describe('SP-API 连接器（离线：录制式假接口）：授权店铺 → 排任务 → 请求 / 轮询 / 下载 → 现有导入器', () => {
+  let app: INestApplication;
+  let pool: Pool;
+  type H = { Authorization: string };
+  let admin: H, zhang: H;
+  let svc: ConnectorService;
+  let client: SpApiClient;
+  let fake: ReturnType<typeof fakeAmazon>;
+  const server = () => app.getHttpServer();
+  const login = async (username: string, password: string) => ({
+    Authorization: `Bearer ${(await request(server()).post('/api/auth/login').send({ username, password }).expect(200)).body.token}`,
+  });
+  /** 让所有未完成任务立即到期，再推进一轮 */
+  const due = async () => {
+    await pool.query(`UPDATE platform_connector.jobs SET next_at = now() - interval '1 second' WHERE status IN ('pending','requested','done')`);
+    client.resetLimits();
+    return svc.tick();
+  };
+
+  before(async () => {
+    await resetDb(DB_URL);
+    app = await createApp({ ...loadConfig({ DATABASE_URL: DB_URL, JWT_SECRET: 'test', ADMIN_PASSWORD: 'pw-test' }), toolsDir: REPO }, { logger: false });
+    await app.init();
+    pool = new Pool({ connectionString: DB_URL });
+    await seedDemo(pool, { orgSeed: join(REPO, 'app/seed/org_v1.json'), demoDir: DEMO }, () => undefined);
+    await importDemoFacts(pool, DEMO, () => undefined);
+    admin = await login('admin', 'pw-test');
+    await request(server()).post('/api/org/employees/E102/account').set(admin).send({ username: 'zhang', password: 'zhang-pw-123' }).expect(201);
+    zhang = await login('zhang', 'zhang-pw-123');
+    svc = app.get(ConnectorService);
+    client = app.get(SpApiClient);
+  });
+  beforeEach(() => {
+    fake = fakeAmazon();
+    client.fetchImpl = fake.fetchImpl;
+    client.resetLimits();
+    svc.env = { SPAPI_CLIENT_ID: 'amzn1.application-oa2-client.x', SPAPI_CLIENT_SECRET: 'secret', SPAPI_REFRESH_TOKEN_TOYS_US: 'rt-toys' };
+  });
+  after(async () => {
+    await pool?.end();
+    await app?.close();
+  });
+
+  it('登记授权店铺：只存环境变量名，不收 token 本身；状态只报凭据有无', async () => {
+    await request(server()).post('/api/connector/accounts').set(admin).send({ shopCode: '玩具店-US', region: 'na', marketplaceIds: ['ATVPDKIKX0DER'], refreshTokenEnv: 'Atzr|IwEB...' }).expect(400);
+    await request(server()).post('/api/connector/accounts').set(admin).send({ shopCode: '玩具店-US', region: 'cn', marketplaceIds: ['ATVPDKIKX0DER'], refreshTokenEnv: 'X' }).expect(400);
+    await request(server()).post('/api/connector/accounts').set(zhang).send({ shopCode: '玩具店-US' }).expect(403);
+    await request(server())
+      .post('/api/connector/accounts')
+      .set(admin)
+      .send({ shopCode: '玩具店-US', region: 'na', marketplaceIds: ['ATVPDKIKX0DER'], refreshTokenEnv: 'SPAPI_REFRESH_TOKEN_TOYS_US', reports: ['feedback', 'fba_returns', 'health_v2', 'health_v1', 'settlement', 'mfn_returns'] })
+      .expect(201);
+    const st = (await request(server()).get('/api/connector/status').set(admin).expect(200)).body;
+    assert.equal(st.accounts.length, 1);
+    assert.equal(st.accounts[0].tokenPresent, true, '按登记的变量名检查服务器环境');
+    assert.equal(JSON.stringify(st).includes('rt-toys'), false);
+    assert.deepEqual(Object.keys(st.credentials).sort(), ['clientId', 'clientSecret', 'enabled']);
+  });
+
+  it('排任务 → 请求 → 轮询（生成中）→ 下载解压 → 交给同一导入器；无数据的报告记为跳过', async () => {
+    assert.equal(await svc.plan(new Date('2026-12-01T08:00:00Z')), 6);
+    assert.equal(await svc.plan(new Date('2026-12-01T20:00:00Z')), 0, '同一天不重复排');
+    const t1 = await svc.tick();
+    assert.equal(t1.processed, 6);
+    // 结算报告（list）：两份文档各成一个任务；没有文档号的跳过
+    const lists = (await pool.query(`SELECT count(*)::int AS n FROM platform_connector.jobs WHERE report_code = 'settlement' AND plan_key LIKE '%doc:%'`)).rows[0].n;
+    assert.equal(lists, 2);
+    const createCalls = fake.calls.filter((c) => c.method === 'POST' && c.url.endsWith('/reports/2021-06-30/reports'));
+    assert.equal(createCalls.length, 5);
+    const fb = JSON.parse(createCalls.find((c) => c.body!.includes('GET_SELLER_FEEDBACK_DATA'))!.body!);
+    assert.deepEqual(fb.marketplaceIds, ['ATVPDKIKX0DER']);
+    assert.equal(fb.dataStartTime, '2026-11-01T00:00:00.000Z');
+    assert.equal(fb.dataEndTime, '2026-12-01T00:00:00.000Z');
+    assert.equal(JSON.parse(createCalls.find((c) => c.body!.includes('V2_SELLER_PERFORMANCE'))!.body!).dataStartTime, undefined, '卖家绩效不带时间窗');
+    assert.equal(createCalls[0].headers['x-amz-access-token'], 'at-rt-toys');
+    assert.equal(fake.calls.filter((c) => c.url.includes('auth/o2/token')).length, 1, 'access token 缓存');
+
+    await due(); // 第一次轮询：生成中；结算文档直接下载导入
+    const t3 = await due(); // 第二次轮询：DONE → 下载 → 导入
+    assert.ok(t3.byStatus.imported >= 4, JSON.stringify(t3));
+    const jobs = (await pool.query(`SELECT report_code AS code, status, batch_id, rows, error FROM platform_connector.jobs ORDER BY id`)).rows;
+    const by = (c: string) => jobs.filter((j) => j.code === c);
+    assert.equal(by('mfn_returns')[0].status, 'skipped', '假接口对自发货退货返回 CANCELLED');
+    for (const c of ['feedback', 'fba_returns', 'health_v2', 'health_v1']) assert.equal(by(c)[0].status, 'imported', c);
+    const batches = (await pool.query(`SELECT importer, label, file_name FROM platform_ingest.batches WHERE file_name LIKE 'GET_%' ORDER BY id`)).rows;
+    assert.ok(batches.some((b) => b.importer === 'sp_feedback' && b.label === '玩具店-US'));
+    assert.ok(batches.some((b) => b.importer === 'sp_account_health' && b.file_name.endsWith('.xml')));
+    // 与手动导入同一文件的结果一致
+    const [{ n }] = (await pool.query(`SELECT count(*)::int AS n FROM l2_cs.feedback WHERE active AND shop = '玩具店-US'`)).rows;
+    assert.equal(n, readFileSync(join(STAGE, 'cs_feedback_toys_2026-09_11.txt'), 'utf8').trim().split('\n').length - 1);
+    const s = by('settlement').filter((j) => j.batch_id);
+    assert.equal(s.length, 2);
+    assert.equal(s[0].batch_id, s[1].batch_id, '两份相同内容的结算文档只导入一次');
+    const audit = (await pool.query(`SELECT count(*)::int AS n FROM platform_audit.audit_log WHERE action = 'ingest.batch_committed' AND actor_name = 'SP-API 连接器'`)).rows[0].n;
+    assert.ok(audit >= 5);
+  });
+
+  it('限流 429 顺延重试；缺凭据直接失败并可重试；令牌桶不足时不发请求', async () => {
+    await pool.query(`DELETE FROM platform_connector.jobs`);
+    await svc.plan(new Date('2026-12-02T08:00:00Z'));
+    fake.throttle(1);
+    await svc.tick();
+    const t = (await pool.query(`SELECT report_code, status, attempts, error, next_at > now() AS later FROM platform_connector.jobs WHERE error LIKE '%429%' LIMIT 1`)).rows[0];
+    assert.equal(t.status, 'pending');
+    assert.equal(t.attempts, 1);
+    assert.equal(t.later, true);
+
+    svc.env = { SPAPI_CLIENT_ID: 'x' };
+    await due();
+    const failed = (await pool.query(`SELECT id, error FROM platform_connector.jobs WHERE status = 'failed' LIMIT 1`)).rows[0];
+    assert.match(failed.error, /SPAPI_CLIENT_SECRET/);
+    assert.match(failed.error, /SPAPI_REFRESH_TOKEN_TOYS_US/);
+    await request(server()).post(`/api/connector/jobs/${failed.id}/retry`).set(admin).expect(201);
+    await request(server()).post(`/api/connector/jobs/${failed.id}/retry`).set(admin).expect(400);
+
+    // 令牌桶：createReport 突发 15 次后不再发请求
+    client.resetLimits();
+    for (let i = 0; i < 15; i++) client.take('createReport', 'k');
+    assert.throws(() => client.take('createReport', 'k'), /秒后再试/);
+  });
+
+  it('下载：GZIP 解压、Cp1252 转 UTF-8', async () => {
+    const latin = Buffer.from([0x43, 0x61, 0x66, 0xe9]); // “Café” in Cp1252
+    client.fetchImpl = async () => ({
+      status: 200,
+      headers: { get: () => 'text/plain; charset=Cp1252' },
+      text: async () => '',
+      arrayBuffer: async () => {
+        const g = gzipSync(latin);
+        return g.buffer.slice(g.byteOffset, g.byteOffset + g.byteLength) as ArrayBuffer;
+      },
+    });
+    const out = await client.download({ url: 'https://s3.example/x', compressionAlgorithm: 'GZIP' });
+    assert.equal(out.toString('utf8'), 'Café');
+  });
+});

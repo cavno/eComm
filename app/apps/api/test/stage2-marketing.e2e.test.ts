@@ -135,7 +135,9 @@ describe('阶段 2：站外营销（D13）——营销活动审批与结案、�
     assert.match((await post(lvmg, `/api/marketing/campaigns/${id}/decide`, { approve: true }).expect(403)).body.message, /全店/);
     const ok = (await post(zhou, `/api/marketing/campaigns/${id}/decide`, { approve: true, note: '同意' }).expect(201)).body;
     assert.equal(ok.status, 'approved');
-    assert.equal(ok.phase, '待开始');
+    // 阶段随当天日期变化（活动 2026-12-15 ~ 12-22，业务时区）
+    const [{ d }] = (await pool.query<{ d: string }>(`SELECT (now() AT TIME ZONE 'Asia/Shanghai')::date::text AS d`)).rows;
+    assert.equal(ok.phase, d < '2026-12-15' ? '待开始' : d <= '2026-12-22' ? '进行中' : '待结案');
     await post(zhou, `/api/marketing/campaigns/${id}/decide`, { approve: true }).expect(400);
     const audit = await get(admin, '/api/platform/audit?action=marketing.campaign.approve');
     assert.ok(audit.some((a: { objectId: string }) => a.objectId === 'MKT-2612-EDM-XMAS'));
