@@ -36,7 +36,7 @@
 | 店铺 Feedback | 本批新增 `sp_feedback` | `GET_SELLER_FEEDBACK_DATA` | ✅ | 只含 1–3 星（差评 / 中评） |
 | 退货（FBA） | 本批新增 `sp_fba_returns` | `GET_FBA_FULFILLMENT_CUSTOMER_RETURNS_DATA` | ✅ | 含退货原因、处置、买家留言 |
 | 退货（自发货）+ A-to-Z 标记 | 本批新增 `sp_mfn_returns` | `GET_FLAT_FILE_RETURNS_DATA_BY_RETURN_DATE` | ✅ | 不含 FBA 退货；有 “A-to-Z Claim” 列 |
-| 账户健康（ODR、A-to-Z、迟发等） | 本批新增 `sp_account_health` | `GET_V2_SELLER_PERFORMANCE_REPORT`（JSON） | ✅ | ODR 按 AFN / MFN 拆，含 A-to-Z、拒付、差评计数 |
+| 账户健康（ODR、A-to-Z、迟发等） | 本批新增 `sp_account_health`；过渡期可导入领星「店铺绩效」导出（`lx_shop_health`，只有比率与评级，没有计数） | `GET_V2_SELLER_PERFORMANCE_REPORT`（JSON） | ✅ | ODR 按 AFN / MFN 拆，含 A-to-Z、拒付、差评计数 |
 | 客服回复时效 | 本批新增（同上，XML） | `GET_V1_SELLER_PERFORMANCE_REPORT`（XML）的 `contactResponseTime` / `buyerSellerContactResponseTimeMetrics` | ✅ | V2 报告没有这项，必须取 V1 |
 | Review 主题 / 退货主题 | 下一批 | Customer Feedback API v2024-06-01 | ⚠️ 只给聚合 | 每周刷新、只有英文；支持美、英、法、意、德、西、日站 |
 | 单条 Review 原文 | — | 无 | ❌ | 亚马逊不开放 |

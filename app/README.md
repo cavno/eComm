@@ -33,7 +33,7 @@ app/
 │   └── src/l3/strategy        L3 战略与组合：战略意图（strategy_intent）与资源额度（resource_quota，合计受资金总上限约束）为配置类型；组合角色按月生效；月度组合评审分级批准（总监 / 总经理），批准后联动额度草案、下期目标草案（发布为目标版本，行上记录角色）、激励适用范围（方案 apply_roles）；战略地图（平衡计分卡四层面 18 个 KPI 自动取数、因果链，目标取战略意图的 scorecard）
 │   └── src/l2/finance         L2 财务 · 结算中心（D11，阶段 3 ①只读切片）：导入器 settlement_txn（Date Range Transaction Report）与 settlement_v2（结算报告 Flat File V2），批次标签 = 店铺编码；配置 settlement_settings（汇率、容差、类型 + 描述 + 列 → 42 列费用项规则）；在数据库内按 (店铺, MSKU, 类型, 描述) 聚合后归类，与销售明细逐店铺 / 父 ASIN × 月对账；结算批次与回款；未匹配 MSKU 经 MdmQualityRegistry 登记；逐单计提台账（导入器 fba_shipments，AccrualService 在 SQL 内配对发货 ↔ 结算，待办 settlement_overdue）
 │   └── src/l3/analysis        L3 自助分析：基于指标中心口径的透视（行 ≤ 3、列 1 个维度，负责人 / 归属角色按业绩归属份额拆分），下钻到销售明细，保存 / 共享视图（l3_analysis.views），导出 XLSX
-│   └── src/l2/cs              L2 客服与账户健康（D10，阶段 3 ③）：SP-API 报告原格式导入器 sp_feedback / sp_fba_returns / sp_mfn_returns / sp_account_health（V2 JSON、V1 XML 由导入中心展开为“路径, 值”），批次标签 = 店铺编码；配置 cs_settings（店铺负责客服、回复时限、差评待办天数、退货率警戒线、退货原因归类）；待办 cs_feedback_open；专项指标“客服”
+│   └── src/l2/cs              L2 客服与账户健康（D10，阶段 3 ③）：SP-API 报告原格式导入器 sp_feedback / sp_fba_returns / sp_mfn_returns / sp_account_health（V2 JSON、V1 XML 由导入中心展开为“路径, 值”），过渡来源 lx_shop_health（领星店铺绩效导出），批次标签 = 店铺编码；配置 cs_settings（店铺负责客服、回复时限、差评待办天数、退货率警戒线、退货原因归类）；待办 cs_feedback_open；专项指标“客服”
 │   └── src/l2/supply          L2 供应链只读镜像（D7 采购 / D8 仓储，阶段 3 ②）：领星导入器 lx_purchase / lx_inbound（父项行下跟子项行，或父项 + 子项同一行）/ lx_supplier / lx_fba_stock / lx_local_stock（快照，批次标签 = 快照日期）；配置 supplier_scoring；供应商 / 采购员绩效（准时、到货、合格、降本、评分）与库存镜像（库龄、冗余、可售天数、周转）
 │   └── src/l3/attribution     L3 业绩归属引擎：规则来自配置治理（attribution_rule），结果逐行落库并记录口径，与 11 号逐行一致；口径差异对账（结算 vs 发货，按人 / 父 ASIN，按原因分解，持续同向告警）
 │   └── src/l3/performance     L3 绩效：考核方案（appraisal_scheme，成对指标校验）、考核单流程（取数冻结 → 自评 → 评分 → 校准 → 发布 → 确认 / 申诉 → 归档）；归档等级优先于导入的考核结果
@@ -195,6 +195,7 @@ pnpm test                       # 后端端到端测试（每次重建测试库�
 - **导入器**（批次标签 = 店铺编码）：
   - `sp_feedback` 店铺 Feedback（GET_SELLER_FEEDBACK_DATA，只含 1–3 星）：Rater Email 丢弃；同一订单后续报告补上“你的回复”时多存一行，查询取有回复的最新一行，直接再导入即可。
   - `sp_fba_returns` FBA 退货（GET_FBA_FULFILLMENT_CUSTOMER_RETURNS_DATA）与 `sp_mfn_returns` 自发货退货（GET_FLAT_FILE_RETURNS_DATA_BY_RETURN_DATE，33 列，含 A-to-Z 标记与 SafeT）同表 `l2_cs.returns`。
+  - `lx_shop_health` 领星「店铺绩效」导出（过渡来源，SP-API 接上前使用）：一行一个店铺 × 站点，写入同一张账户健康表（来源 LX，指标路径与 V2 一致，同一快照日 V2 优先）；没有订单数、A-to-Z / 差评计数与回复时效，ODR 取两个渠道中较高的一个。
   - `sp_account_health` 卖家绩效：V2 上传 .json 原文件（ODR AFN / MFN、A-to-Z、拒付、差评、迟发、取消、有效追踪、政策违规、账户状态），V1 上传 .xml 原文件（买家消息回复时效）。导入中心把 JSON / XML 展开为“路径, 值”两列，按站点拆分，快照日取报告期截止日；报告无日期时批次标签写 `店铺@YYYY-MM-DD`。
 - **客服看板** `/cs`：店铺总览（ODR、A-to-Z、负面反馈率、24 小时回复率、Feedback 回复率与待回复数、退货率与质量类占比）；Feedback 清单；退货按父 ASIN 对照销量（≥ 警戒线标红，原因归类、主要原因、A-to-Z 明细）；账户健康趋势；考核取数。
 - **待办** `cs_feedback_open`：期限内未回复的差评 / 中评按店铺派给负责客服（`cs_settings.shop_agents`，未登记的店铺派给全体客服）；下一份 Feedback 报告带回回复后自动消除。

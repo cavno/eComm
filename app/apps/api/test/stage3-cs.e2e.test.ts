@@ -9,7 +9,7 @@ import request from 'supertest';
 import { createApp } from '../src/bootstrap';
 import { loadConfig } from '../src/config';
 import { importDemoFacts, importStage3dDemo, seedDemo } from '../src/seed/demo-seed';
-import { accountHealthImporter, feedbackImporter, mfnReturnsImporter, parseReportDate } from '../src/l2/cs/cs.importers';
+import { accountHealthImporter, feedbackImporter, lxShopHealthImporter, mfnReturnsImporter, parseReportDate } from '../src/l2/cs/cs.importers';
 import { DEFAULT_CS_SETTINGS, reasonGroup, validateCsSettings } from '../src/l2/cs/cs.config';
 import { flattenJson, flattenXml, readTable } from '../src/platform/ingest/parse';
 import { resetDb } from './helpers';
@@ -224,5 +224,42 @@ describe('阶段 3 ③：客服与账户健康（SP-API 报告：Feedback、FBA 
     const qinAp = await ap('E601');
     assert.equal(qinAp.schemeCode, 'KPI-POS-09');
     assert.equal(qinAp.items.find((i) => i.code === 'odr')!.actual, m('E601')['订单缺陷率']);
+  });
+  it('领星店铺绩效导出（过渡来源）：按店铺 × 站点写入同一张表，看板与考核按同一套指标路径读取', async () => {
+    const head = ['店铺', '账户状况评级', '账户状况分数', 'FBM订单缺陷率', 'FBA订单缺陷率', '发票缺陷率', '政策合规性', '迟发率', '预配送取消率', '有效追踪率', '准时交货率', '报表日期', '更新时间'];
+    const aoa = [
+      head,
+      ['样例店-US', 'GREAT', 208, '0.00 %', '0.35 %', '0.00 %', 3, '1.20 %', '0.00 %', '-', '-', '2026-11-30', '2026-11-30 23:04:22'],
+      ['样例店-CA', 'AT_RISK', 160, '1.50 %', '0.10 %', '100.00 %', 0, '0.00 %', '0.00 %', '-', '-', '2026-11-30', '2026-11-30 23:04:22'],
+    ];
+    const p = lxShopHealthImporter.parse(aoa, { label: '' });
+    assert.equal(p.fatal, undefined);
+    const v = (r: { values: unknown[] }, k: string) => r.values[lxShopHealthImporter.columns.indexOf(k)];
+    assert.equal(p.rows.filter((r) => v(r, 'shop') === '样例店-US').length, 8, '“-” 不入库');
+    assert.equal(v(p.rows.find((r) => v(r, 'metric') === 'orderDefectRate.afn.rate' && v(r, 'shop') === '样例店-US')!, 'num_value'), 0.0035);
+    assert.equal(v(p.rows[0], 'marketplace'), 'US');
+    assert.equal(v(p.rows[0], 'source'), 'LX');
+    assert.match(lxShopHealthImporter.parse([['店铺', '账户状况评级']], { label: '' }).fatal ?? '', /报表日期/);
+
+    const csv = aoa.map((r) => r.join(',')).join('\n');
+    await request(server())
+      .post('/api/ingest/batches')
+      .set(admin)
+      .send({ importer: 'lx_shop_health', fileName: 'shop_perf.csv', content: Buffer.from(csv).toString('base64'), mode: 'merge' })
+      .expect(201);
+    const ov = await get(admin, '/api/cs/overview?period=2026-11');
+    const ca = ov.rows.find((r: { shop: string }) => r.shop === '样例店-CA').health;
+    assert.equal(ca.source, 'LX');
+    assert.equal(ca.ahrStatus, 'AT_RISK');
+    assert.equal(ca.ahrScore, 160);
+    assert.equal(ca.odr.mfn, 0.015);
+    assert.equal(ca.odr.status, 'BAD');
+    assert.equal(ca.odr.all, 0.015, '没有订单数时取较高渠道');
+    const us = ov.rows.find((r: { shop: string }) => r.shop === '样例店-US').health;
+    assert.equal(us.policyDefects, 3);
+    assert.equal(us.lateShipmentRate, 0.012);
+    assert.equal(us.contact.replyRate, null, '领星导出没有回复时效');
+    // 原有 SP-API 店铺不受影响
+    assert.equal(ov.rows.find((r: { shop: string }) => r.shop === '灯具店-US').health.source, 'V2');
   });
 });

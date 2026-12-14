@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
 
 interface Health {
-  shop: string; snapDate: string | null; marketplaces: string[]; accountStatus: string | null; ahrStatus: string | null;
+  shop: string; snapDate: string | null; source: string | null; marketplaces: string[]; accountStatus: string | null; ahrStatus: string | null; ahrScore: number | null;
   odr: { afn: number | null; mfn: number | null; all: number | null; orders: number; defects: number; status: string | null; target: number | null };
   claims: number; chargebacks: number; negativeFeedback: number; negativeRate: number | null; lateShipmentRate: number | null; cancelRate: number | null;
   validTrackingRate: number | null; policyDefects: number;
@@ -104,7 +104,7 @@ export function Cs() {
     <div>
       <h2>客服与账户健康</h2>
       <p className="muted">
-        数据来自亚马逊 SP-API 报告的原格式（Feedback、FBA / 自发货退货、卖家绩效 V2 JSON 与 V1 XML），在<Link to="/platform/ingest">导入中心</Link>上传，批次标签填店铺编码；
+        数据来自亚马逊 SP-API 报告的原格式（Feedback、FBA / 自发货退货、卖家绩效 V2 JSON 与 V1 XML；SP-API 接上之前，账户健康也可导入领星「店铺绩效」导出），在<Link to="/platform/ingest">导入中心</Link>上传，批次标签填店铺编码；
         连接器上线后改为自动拉取同一格式。买家消息原文与单条 Review 亚马逊不开放，这里只有回复时效与 Feedback。参数在<Link to="/platform/config?type=cs_settings">客服参数</Link>（当前 {meta?.settings.source ?? '…'}）。
       </p>
       {msg && <p className="notice">{msg}</p>}
@@ -137,7 +137,7 @@ export function Cs() {
                     <tr key={r.shop}>
                       <td>{r.shop}{h?.snapDate && <div className="muted small">快照 {h.snapDate}</div>}</td>
                       <td className="small">{r.agents.join('、') || <span className="muted">未指定</span>}</td>
-                      <td><Badge v={h?.accountStatus} /> <Badge v={h?.ahrStatus} /></td>
+                      <td><Badge v={h?.accountStatus} /> <Badge v={h?.ahrStatus} />{h?.ahrScore != null && <span className="muted small"> {h.ahrScore}</span>}{h?.source === 'LX' && <div className="muted small">领星导出</div>}</td>
                       <td className={`num ${h?.odr.status === 'BAD' ? 'warn' : ''}`}>{pct(h?.odr.afn, 2)} / {pct(h?.odr.mfn, 2)}<div className="muted small">{int(h?.odr.defects)} / {int(h?.odr.orders)} 单</div></td>
                       <td className="num">{h ? h.claims : '—'}{r.returns.aToZ ? <div className="muted small">退货标记 {r.returns.aToZ}</div> : null}</td>
                       <td className="num">{h ? h.chargebacks : '—'}</td>
@@ -251,16 +251,16 @@ export function Cs() {
           <div className="form-row">店铺 <select value={shop} onChange={(e) => set('shop', e.target.value)}><option value="">全部</option>{(meta?.shops ?? []).map((s) => <option key={s}>{s}</option>)}</select></div>
           <div className="table-wrap">
             <table className="compact">
-              <thead><tr><th>快照日</th><th>店铺</th><th>账户</th><th className="num">ODR AFN</th><th className="num">ODR MFN</th><th className="num">A-to-Z</th><th className="num">拒付</th><th className="num">差评</th><th className="num">迟发率</th><th className="num">有效追踪</th><th className="num">政策违规</th><th className="num">24 小时回复率</th></tr></thead>
+              <thead><tr><th>快照日</th><th>店铺</th><th>来源</th><th>账户</th><th className="num">ODR AFN</th><th className="num">ODR MFN</th><th className="num">A-to-Z</th><th className="num">拒付</th><th className="num">差评</th><th className="num">迟发率</th><th className="num">有效追踪</th><th className="num">政策违规</th><th className="num">24 小时回复率</th></tr></thead>
               <tbody>
                 {(hist ?? []).map((h) => (
                   <tr key={`${h.shop}|${h.snapDate}`} className={h.odr.status === 'BAD' ? 'warn' : ''}>
-                    <td>{h.snapDate}</td><td>{h.shop}</td><td><Badge v={h.ahrStatus ?? h.accountStatus} /></td><td className="num">{pct(h.odr.afn, 2)}</td><td className="num">{pct(h.odr.mfn, 2)}</td>
+                    <td>{h.snapDate}</td><td>{h.shop}</td><td className="small">{h.source === 'LX' ? '领星' : h.source === 'V2' ? 'SP-API' : '—'}</td><td><Badge v={h.ahrStatus ?? h.accountStatus} />{h.ahrScore != null && <span className="muted small"> {h.ahrScore}</span>}</td><td className="num">{pct(h.odr.afn, 2)}</td><td className="num">{pct(h.odr.mfn, 2)}</td>
                     <td className="num">{h.claims}</td><td className="num">{h.chargebacks}</td><td className="num">{h.negativeFeedback}</td><td className="num">{pct(h.lateShipmentRate)}</td>
                     <td className="num">{pct(h.validTrackingRate)}</td><td className="num">{h.policyDefects}</td><td className="num">{pct(h.contact.replyRate)}</td>
                   </tr>
                 ))}
-                {hist && !hist.length && <tr><td colSpan={12} className="muted">还没有账户健康报告。</td></tr>}
+                {hist && !hist.length && <tr><td colSpan={13} className="muted">还没有账户健康报告。</td></tr>}
               </tbody>
             </table>
           </div>

@@ -22,8 +22,11 @@ export interface HealthSummary {
   shop: string;
   snapDate: string | null;
   marketplaces: string[];
+  /** 指标来源：V2 = SP-API 卖家绩效 V2；LX = 领星店铺绩效导出（无订单数与计数） */
+  source: string | null;
   accountStatus: string | null;
   ahrStatus: string | null;
+  ahrScore: number | null;
   odr: { afn: number | null; mfn: number | null; all: number | null; orders: number; defects: number; status: string | null; target: number | null };
   claims: number;
   chargebacks: number;
@@ -124,7 +127,8 @@ export class CsService implements OnModuleInit {
 
   /** 把一个店铺的快照指标行汇成要点。 */
   summarize(shop: string, rows: MetricRow[]): HealthSummary {
-    const v2 = rows.filter((r) => r.source === 'V2');
+    // 同一快照日 SP-API V2 优先；没有时用领星店铺绩效（同一套指标路径）
+    const v2 = rows.some((r) => r.source === 'V2') ? rows.filter((r) => r.source === 'V2') : rows.filter((r) => r.source === 'LX');
     const v1 = rows.filter((r) => r.source === 'V1');
     const sum = (re: RegExp, rs = v2) => rs.filter((r) => re.test(r.metric) && r.num != null).reduce((s, r) => s + r.num!, 0);
     const first = (re: RegExp, rs = v2) => rs.find((r) => re.test(r.metric));
@@ -143,7 +147,11 @@ export class CsService implements OnModuleInit {
     const orders = sum(/^orderDefectRate\.(afn|mfn)\.orderCount$/);
     const defects = sum(/^orderDefectRate\.(afn|mfn)\.orderWithDefects\.count$/);
     const negativeFeedback = sum(/^orderDefectRate\.(afn|mfn)\.negativeFeedback\.count$/);
+    const afnRate = weighted('orderDefectRate.afn', 'orderCount');
+    const mfnRate = weighted('orderDefectRate.mfn', 'orderCount');
     const statuses = v2.filter((r) => /^orderDefectRate\.(afn|mfn)\.status$/.test(r.metric)).map((r) => r.text);
+    // 领星导出没有状态列：任一渠道超过 1% 记为 BAD
+    if (!statuses.length && (afnRate != null || mfnRate != null)) statuses.push(Math.max(afnRate ?? 0, mfnRate ?? 0) > 0.01 ? 'BAD' : 'GOOD');
     const target = first(/^orderDefectRate\.(afn|mfn)\.targetValue$/)?.num ?? null;
     // V1：买家消息回复时效（报告里可能有多个时间窗，取第一个）
     const c = (name: string) => v1.find((r) => /contactresponsetime/i.test(r.metric) && r.metric.endsWith(name) && r.num != null)?.num ?? null;
@@ -160,13 +168,16 @@ export class CsService implements OnModuleInit {
     return {
       shop,
       snapDate: v2[0]?.snapDate ?? null,
+      source: v2[0]?.source ?? null,
       marketplaces: [...new Set(rows.map((r) => r.marketplace).filter(Boolean))],
       accountStatus: first(/^accountStatus\.status$/)?.text ?? null,
       ahrStatus: first(/^accountHealthRating\.(accountHealthRatingStatus|ahrStatus)$/)?.text ?? null,
+      ahrScore: first(/^accountHealthRating\.ahrScore$/)?.num ?? null,
       odr: {
-        afn: weighted('orderDefectRate.afn', 'orderCount'),
-        mfn: weighted('orderDefectRate.mfn', 'orderCount'),
-        all: ratio(defects, orders),
+        afn: afnRate,
+        mfn: mfnRate,
+        // 有订单数按缺陷单 ÷ 订单；领星导出没有订单数，取两个渠道中较高的一个
+        all: orders > 0 ? ratio(defects, orders) : afnRate != null || mfnRate != null ? Math.max(afnRate ?? 0, mfnRate ?? 0) : null,
         orders,
         defects,
         status: statuses.includes('BAD') ? 'BAD' : statuses.includes('GOOD') ? 'GOOD' : (statuses[0] ?? null),
@@ -473,7 +484,9 @@ export class CsService implements OnModuleInit {
       put('平均回复小时', hrs.length ? r4(w > 0 ? hrs.reduce((s, x) => s + x.contact.avgHours! * (x.contact.under + x.contact.over), 0) / w : hrs.reduce((s, x) => s + x.contact.avgHours!, 0) / hrs.length) : null);
       const orders = h.reduce((s, x) => s + x.odr.orders, 0);
       if (h.length) {
-        put('订单缺陷率', ratio(h.reduce((s, x) => s + x.odr.defects, 0), orders));
+        // 订单缺陷率：有订单数（SP-API）按缺陷单合计 ÷ 订单合计；否则（领星导出）取各店铺 ODR 的简单平均
+        const rated = h.filter((x) => x.odr.all != null);
+        put('订单缺陷率', orders > 0 ? ratio(h.reduce((s, x) => s + x.odr.defects, 0), orders) : rated.length ? r4(rated.reduce((s, x) => s + x.odr.all!, 0) / rated.length) : null);
         put('负面反馈率', ratio(h.reduce((s, x) => s + x.negativeFeedback, 0), orders));
         put('A-to-Z索赔数', h.reduce((s, x) => s + x.claims, 0));
         put('拒付数', h.reduce((s, x) => s + x.chargebacks, 0));

@@ -76,6 +76,7 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
       'lx_inbound',
       'lx_local_stock',
       'lx_purchase',
+      'lx_shop_health',
       'lx_supplier',
       'market_monthly',
       'mkt_attribution',
