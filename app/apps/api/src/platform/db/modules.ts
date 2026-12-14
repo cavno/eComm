@@ -32,6 +32,7 @@ export function migrationModules(): ModuleMigrations[] {
     { module: 'platform_todo', dir: join(src, 'platform', 'todo', 'migrations') },
     { module: 'platform_ticket', dir: join(src, 'platform', 'ticket', 'migrations') },
     { module: 'platform_rules', dir: join(src, 'platform', 'rules', 'migrations') },
+    { module: 'platform_connector', dir: join(src, 'platform', 'connector', 'migrations') },
     { module: 'l2_sales', dir: join(src, 'l2', 'sales', 'migrations') },
     { module: 'l2_ads', dir: join(src, 'l2', 'ads', 'migrations') },
     { module: 'l2_compliance', dir: join(src, 'l2', 'compliance', 'migrations') },

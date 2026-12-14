@@ -16,6 +16,7 @@ import { Employees } from './pages/Employees';
 import { Products } from './pages/Products';
 import { Shops } from './pages/Shops';
 import { Ingest } from './pages/Ingest';
+import { Connector } from './pages/Connector';
 import { Metrics } from './pages/Metrics';
 import { Targets } from './pages/Targets';
 import { Config } from './pages/Config';
@@ -72,6 +73,7 @@ function App() {
         <Route path="mdm/shops" element={<Shops />} />
         <Route path="products/governance" element={<ProductGovernance />} />
         <Route path="platform/ingest" element={<Ingest />} />
+        <Route path="platform/connector" element={<Connector />} />
         <Route path="platform/metrics" element={<Metrics />} />
         <Route path="planning/targets" element={<Targets />} />
         <Route path="planning/breakdown" element={<Breakdown />} />
