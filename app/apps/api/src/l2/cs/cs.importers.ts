@@ -361,4 +361,95 @@ export const accountHealthImporter: Importer = {
   },
 };
 
-export const CS_IMPORTERS = [feedbackImporter, fbaReturnsImporter, mfnReturnsImporter, accountHealthImporter];
+// ───────────────────────── 账户健康（领星店铺绩效导出，过渡来源） ─────────────────────────
+
+type LxH = '店铺' | '账户状况评级' | '账户状况分数' | 'FBM订单缺陷率' | 'FBA订单缺陷率' | '发票缺陷率' | '政策合规性' | '迟发率' | '预配送取消率' | '有效追踪率' | '准时交货率' | '报表日期' | '更新时间';
+const LX_ALL: LxH[] = ['店铺', '账户状况评级', '账户状况分数', 'FBM订单缺陷率', 'FBA订单缺陷率', '发票缺陷率', '政策合规性', '迟发率', '预配送取消率', '有效追踪率', '准时交货率', '报表日期', '更新时间'];
+const LX_SPEC: HeaderSpec<LxH> = {
+  columns: LX_ALL,
+  required: ['店铺', '报表日期'],
+  aliases: [['店铺名称', '店铺'], ['账户状况评级（AHR）', '账户状况评级'], ['AHR', '账户状况评级'], ['日期', '报表日期']],
+};
+/** 领星列 → 与 SP-API V2 报告一致的指标路径（看板与考核只认指标路径，来源可互换） */
+const LX_METRIC: [LxH, string, 'text' | 'num'][] = [
+  ['账户状况评级', 'accountHealthRating.accountHealthRatingStatus', 'text'],
+  ['账户状况分数', 'accountHealthRating.ahrScore', 'num'],
+  ['FBM订单缺陷率', 'orderDefectRate.mfn.rate', 'num'],
+  ['FBA订单缺陷率', 'orderDefectRate.afn.rate', 'num'],
+  ['发票缺陷率', 'invoiceDefectRate.rate', 'num'],
+  ['政策合规性', 'policyCompliance.defectsCount', 'num'],
+  ['迟发率', 'lateShipmentRate.rate', 'num'],
+  ['预配送取消率', 'preFulfillmentCancellationRate.rate', 'num'],
+  ['有效追踪率', 'validTrackingRate.rate', 'num'],
+  ['准时交货率', 'onTimeDeliveryRate.rate', 'num'],
+];
+
+/**
+ * 领星「店铺绩效」导出（过渡来源，SP-API 连接器上线前使用）：一行一个店铺 × 站点，账户状况评级与分数、FBA / FBM 订单缺陷率、发票缺陷率、
+ * 政策合规（违规数）、迟发、预配送取消、有效追踪、准时交货、报表日期。“-” 表示该站点不适用，不入库。
+ * 写入与 SP-API 账户健康同一张表（来源 LX），指标路径与 V2 一致；领星导出没有订单数、A-to-Z / 差评计数和消息回复时效，这几项仍需 SP-API 报告。
+ * 店铺取文件里的店铺列，站点取店铺名末尾的站点代码（如 -US）。
+ */
+export const lxShopHealthImporter: Importer = {
+  code: 'lx_shop_health',
+  name: '店铺绩效（领星导出）',
+  module: 'l2_cs',
+  table: 'l2_cs.health_metrics',
+  description:
+    '领星「店铺绩效」导出（.xlsx / .csv）：店铺、账户状况评级 / 分数、FBM / FBA 订单缺陷率、发票缺陷率、政策合规性、迟发率、预配送取消率、有效追踪率、准时交货率、报表日期。一行一个店铺 × 站点，不需要批次标签；与 SP-API 账户健康同表，订单数、A-to-Z、差评计数与回复时效需 SP-API 报告补充',
+  expectedHeaders: LX_ALL.filter((c) => c !== '更新时间'),
+  requiredHeaders: ['店铺', '报表日期'],
+  columns: ['shop', 'marketplace', 'source', 'snap_date', 'metric', 'num_value', 'text_value', 'range_from', 'range_to'],
+  columnLabels: ['店铺', '站点', '报告', '快照日', '指标路径', '数值', '文本', '报告期起', '报告期止'],
+  labelMeaning: '不需要（店铺取文件中的“店铺”列）',
+  parse(aoa) {
+    const issues = emptyIssues();
+    if (!aoa.length) return fail('文件为空', issues);
+    const { row: hdr, map } = locateHeader(LX_SPEC, aoa);
+    issues.unknown = map.unknown;
+    issues.missing = map.missing.filter((c) => c !== '更新时间');
+    if (map.requiredMissing.length) return fail(`缺少关键列：${map.requiredMissing.join('、')}`, issues);
+    const get = (arr: Cell[], c: LxH) => (map.index[c] == null ? null : (arr[map.index[c]!] ?? null));
+    const rows: ParsedRow[] = [];
+    const seen = new Set<string>();
+    for (let r = hdr + 1; r < aoa.length; r++) {
+      const arr = aoa[r] ?? [];
+      if (arr.every((c) => c == null || String(c).trim() === '')) continue;
+      const line = r + 1;
+      const shop = str(get(arr, '店铺'));
+      if (!shop) continue;
+      const day = parseReportDate(get(arr, '报表日期'));
+      if (!day) {
+        issues.badDate.push({ line, raw: str(get(arr, '报表日期')) });
+        continue;
+      }
+      const market = /-([A-Z]{2})$/.exec(shop)?.[1] ?? '';
+      for (const [col, metric, kind] of LX_METRIC) {
+        const raw = get(arr, col);
+        const t = str(raw);
+        if (!t || t === '-' || t === '—' || t === '--') continue;
+        let num: number | null = null;
+        if (kind === 'num') {
+          const p = parseNumber(raw);
+          if (p.bad) {
+            issues.badNumber.push({ line, column: col, raw: t });
+            continue;
+          }
+          num = Math.round(p.v * 1e8) / 1e8; // 百分比 ÷ 100 的浮点误差
+        }
+        const fp = fnv1a64(['ah', shop, market, 'LX', day, metric]);
+        if (seen.has(fp)) {
+          issues.fileDuplicates++;
+          continue;
+        }
+        seen.add(fp);
+        rows.push({ fp, period: day.slice(0, 7), scope: shop, values: [shop, market, 'LX', day, metric, num, kind === 'text' ? t : '', null, null] });
+      }
+    }
+    if (issues.badNumber.length) issues.warnings.push(`${issues.badNumber.length} 个数值单元格无法解析，已跳过`);
+    if (issues.badDate.length) issues.warnings.push(`${issues.badDate.length} 行报表日期无法识别，已跳过`);
+    return { rows, issues, periods: [...new Set(rows.map((x) => x.period))].sort(), scopes: [...new Set(rows.map((x) => x.scope))] };
+  },
+};
+
+export const CS_IMPORTERS = [feedbackImporter, fbaReturnsImporter, mfnReturnsImporter, accountHealthImporter, lxShopHealthImporter];
