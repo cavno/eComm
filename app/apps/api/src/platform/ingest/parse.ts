@@ -53,7 +53,63 @@ function cellValue(v: ExcelJS.CellValue): Cell {
   return String(v);
 }
 
-/** 文件内容 → 二维数组。支持 .csv（UTF-8，可带 BOM）与 .xlsx（取第一个工作表）。 */
+/**
+ * JSON → [路径, 值] 行（亚马逊 SP-API 的 JSON 报告，如账户健康 V2）。路径形如 $.performanceMetrics[0].orderDefectRate.afn.rate；
+ * 只输出叶子值（字符串、数字、布尔），null 与空对象跳过。
+ */
+export function flattenJson(v: unknown, path = '$', out: Cell[][] = []): Cell[][] {
+  if (v == null) return out;
+  if (Array.isArray(v)) v.forEach((x, i) => flattenJson(x, `${path}[${i}]`, out));
+  else if (typeof v === 'object') for (const [k, x] of Object.entries(v as Record<string, unknown>)) flattenJson(x, `${path}.${k}`, out);
+  else out.push([path, typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : (v as string | number)]);
+  return out;
+}
+
+const XML_ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+const xmlText = (s: string) =>
+  s.replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (_, e: string) =>
+    e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : XML_ENTITIES[e.toLowerCase()],
+  );
+
+/**
+ * XML → [路径, 值] 行（亚马逊 SP-API 的 XML 报告，如卖家绩效 V1）。路径形如 /root/a/b[1]/c；同名兄弟元素从第二个起带序号，
+ * 属性记为 路径/@属性名；忽略命名空间前缀、注释、声明与 CDATA 外的空白。轻量实现，不校验 DTD。
+ */
+export function flattenXml(xml: string): Cell[][] {
+  const out: Cell[][] = [];
+  const stack: { name: string; path: string; text: string; kids: Map<string, number>; hasKids: boolean }[] = [];
+  const src = xml.replace(/^\uFEFF/, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<\?[\s\S]*?\?>/g, '').replace(/<!DOCTYPE[^>]*>/gi, '');
+  const re = /<!\[CDATA\[([\s\S]*?)\]\]>|<(\/?)([A-Za-z_][\w.:-]*)((?:\s+[^\s=/>]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>|([^<]+)/g;
+  const local = (n: string) => n.replace(/^.*:/, '');
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(src))) {
+    const top = stack[stack.length - 1];
+    if (m[1] != null) {
+      if (top) top.text += m[1];
+    } else if (m[6] != null) {
+      if (top) top.text += xmlText(m[6]);
+    } else if (m[2] === '/') {
+      const el = stack.pop();
+      if (el && !el.hasKids && el.text.trim() !== '') out.push([el.path, el.text.trim()]);
+    } else {
+      const name = local(m[3]);
+      let path = `/${name}`;
+      if (top) {
+        top.hasKids = true;
+        const n = (top.kids.get(name) ?? 0) + 1;
+        top.kids.set(name, n);
+        path = `${top.path}/${name}${n > 1 ? `[${n}]` : ''}`;
+      }
+      const attrRe = /([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+      let a: RegExpExecArray | null;
+      while ((a = attrRe.exec(m[4] ?? ''))) if (!/^xmlns(:|$)/.test(a[1])) out.push([`${path}/@${local(a[1])}`, xmlText(a[2] ?? a[3] ?? '')]);
+      if (m[5] !== '/') stack.push({ name, path, text: '', kids: new Map(), hasKids: false });
+    }
+  }
+  return out;
+}
+
+/** 文件内容 → 二维数组。支持 .csv / .txt（UTF-8，可带 BOM，逗号或制表符）、.xlsx（取第一个工作表）、.json / .xml（展开为“路径, 值”两列）。 */
 export async function readTable(fileName: string, content: Buffer): Promise<Cell[][]> {
   const lower = fileName.toLowerCase();
   if (lower.endsWith('.xlsx')) {
@@ -68,6 +124,8 @@ export async function readTable(fileName: string, content: Buffer): Promise<Cell
     });
     return Array.from(out, (r) => r ?? []);
   }
-  if (lower.endsWith('.csv') || lower.endsWith('.txt')) return parseCsvText(content.toString('utf8'));
-  throw new Error('仅支持 .csv 与 .xlsx 文件');
+  if (lower.endsWith('.csv') || lower.endsWith('.txt') || lower.endsWith('.tsv')) return parseCsvText(content.toString('utf8'));
+  if (lower.endsWith('.json')) return [['path', 'value'], ...flattenJson(JSON.parse(content.toString('utf8').replace(/^\uFEFF/, '')))];
+  if (lower.endsWith('.xml')) return [['path', 'value'], ...flattenXml(content.toString('utf8'))];
+  throw new Error('仅支持 .csv / .txt / .xlsx / .json / .xml 文件');
 }

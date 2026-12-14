@@ -1,0 +1,49 @@
+Date	Rating	Comments	Your Response	Order ID	Rater Email
+09/03/26	3	Shipping took longer than promised	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	112-9339450-0741143	deprecated@example.invalid
+09/03/26	2	Product works but much smaller than expected		112-9820713-1478874	deprecated@example.invalid
+09/06/26	3	Shipping took longer than promised	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	111-1754024-0587348	deprecated@example.invalid
+09/06/26	3	Average quality	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	114-6619243-8609187	deprecated@example.invalid
+09/09/26	1	Never received, very disappointed	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	112-1173262-6956634	deprecated@example.invalid
+09/13/26	2	Late delivery	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	114-3064206-9989435	deprecated@example.invalid
+09/16/26	3	OK for the price		113-8973674-2445080	deprecated@example.invalid
+09/17/26	3	Shipping took longer than promised	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	113-4365553-5991152	deprecated@example.invalid
+09/23/26	3	Shipping took longer than promised	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	113-5705977-4580224	deprecated@example.invalid
+09/26/26	2	Product works but much smaller than expected	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	114-7411929-3847457	deprecated@example.invalid
+09/28/26	2	Missing parts, had to contact seller	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	112-4314051-8077866	deprecated@example.invalid
+09/28/26	2	Late delivery	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	114-7048567-8378563	deprecated@example.invalid
+09/29/26	1	Item broke in a week, seller did not reply	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	114-1493043-8334524	deprecated@example.invalid
+10/01/26	3	Shipping took longer than promised	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	112-3973436-6813278	deprecated@example.invalid
+10/01/26	3	Average quality	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	113-7147636-9443143	deprecated@example.invalid
+10/03/26	3	Shipping took longer than promised	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	114-0722509-2970373	deprecated@example.invalid
+10/04/26	1	Arrived damaged	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	111-2425254-9911966	deprecated@example.invalid
+10/04/26	1	Never received, very disappointed	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	113-8822203-2458845	deprecated@example.invalid
+10/06/26	3	Shipping took longer than promised	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	113-0839848-2264269	deprecated@example.invalid
+10/15/26	2	Product works but much smaller than expected	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	113-3689206-5045252	deprecated@example.invalid
+10/15/26	3	OK for the price		113-4871981-8929354	deprecated@example.invalid
+10/17/26	2	Missing parts, had to contact seller	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	112-0871045-8116653	deprecated@example.invalid
+10/17/26	2	Missing parts, had to contact seller		112-1394489-4341302	deprecated@example.invalid
+10/21/26	1	Never received, very disappointed	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	112-4672571-6679148	deprecated@example.invalid
+10/23/26	2	Product works but much smaller than expected	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	112-4683975-0543669	deprecated@example.invalid
+10/26/26	2	Product works but much smaller than expected	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	111-4940265-9598696	deprecated@example.invalid
+10/30/26	3	Average quality	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	113-0476503-7026619	deprecated@example.invalid
+10/31/26	2	Missing parts, had to contact seller	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	112-7575430-0946619	deprecated@example.invalid
+11/03/26	2	Missing parts, had to contact seller	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	111-3729723-6666502	deprecated@example.invalid
+11/04/26	1	Arrived damaged	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	113-0926929-1226839	deprecated@example.invalid
+11/04/26	1	Never received, very disappointed	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	114-3049605-5924950	deprecated@example.invalid
+11/05/26	3	Average quality	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	111-3412719-3387154	deprecated@example.invalid
+11/05/26	1	Item broke in a week, seller did not reply	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	112-1452004-2079011	deprecated@example.invalid
+11/08/26	3	Average quality	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	113-0270405-7051539	deprecated@example.invalid
+11/08/26	3	OK for the price	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	113-3071489-4356073	deprecated@example.invalid
+11/12/26	2	Product works but much smaller than expected	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	112-0474402-3556804	deprecated@example.invalid
+11/14/26	1	Arrived damaged	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	114-7312728-1120911	deprecated@example.invalid
+11/15/26	1	Item broke in a week, seller did not reply	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	112-4675759-3757879	deprecated@example.invalid
+11/15/26	2	Missing parts, had to contact seller	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	114-7060965-0287390	deprecated@example.invalid
+11/15/26	1	Item broke in a week, seller did not reply		114-8727136-0350464	deprecated@example.invalid
+11/17/26	2	Missing parts, had to contact seller	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	114-3813037-4920027	deprecated@example.invalid
+11/20/26	1	Item broke in a week, seller did not reply	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	114-1399878-4704399	deprecated@example.invalid
+11/21/26	1	Arrived damaged	Sorry for the trouble. We have contacted you via Buyer-Seller Messaging to arrange a replacement or refund.	113-7958186-2664414	deprecated@example.invalid
+11/24/26	1	Item broke in a week, seller did not reply		114-4668802-6660052	deprecated@example.invalid
+11/27/26	3	OK for the price		114-4276658-5983802	deprecated@example.invalid
+11/29/26	2	Missing parts, had to contact seller		112-6350950-7693457	deprecated@example.invalid
+11/30/26	2	Product works but much smaller than expected		111-6637003-2618967	deprecated@example.invalid
+11/30/26	3	Average quality		114-0480645-8565226	deprecated@example.invalid

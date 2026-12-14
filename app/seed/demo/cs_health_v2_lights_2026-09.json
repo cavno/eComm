@@ -1,0 +1,60 @@
+{
+  "accountStatuses": [
+    {
+      "marketplaceId": "ATVPDKIKX0DER",
+      "status": "NORMAL"
+    }
+  ],
+  "performanceMetrics": [
+    {
+      "marketplaceId": "ATVPDKIKX0DER",
+      "orderDefectRate": {
+        "afn": {
+          "reportingDateRange": {
+            "reportingDateFrom": "2026-08-02",
+            "reportingDateTo": "2026-09-30"
+          },
+          "orderCount": 14900,
+          "orderWithDefects": {
+            "count": 28,
+            "status": "GOOD"
+          },
+          "claims": {
+            "count": 4,
+            "status": "GOOD"
+          },
+          "chargebacks": {
+            "count": 1,
+            "status": "GOOD"
+          },
+          "negativeFeedback": {
+            "count": 24,
+            "status": "GOOD"
+          },
+          "fulfillmentType": "AFN",
+          "status": "GOOD",
+          "rate": 0.0019,
+          "targetValue": 0.01,
+          "targetCondition": "LESS_THAN"
+        }
+      },
+      "accountHealthRating": {
+        "reportingDateRange": {
+          "reportingDateFrom": "2026-08-02",
+          "reportingDateTo": "2026-09-30"
+        },
+        "accountHealthRatingStatus": "GREAT"
+      },
+      "listingPolicyViolations": {
+        "reportingDateRange": {
+          "reportingDateFrom": "2026-04-04",
+          "reportingDateTo": "2026-09-30"
+        },
+        "defectsCount": 1,
+        "status": "GOOD",
+        "targetValue": 0,
+        "targetCondition": "LESS_THAN"
+      }
+    }
+  ]
+}

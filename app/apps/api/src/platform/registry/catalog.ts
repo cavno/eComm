@@ -244,7 +244,11 @@ export const CATALOG: DomainManifest[] = [
     layer: 'L2',
     description: '账户健康、评价、买家消息、售后 RMA、VOC',
     prdRef: 'D10',
-    apps: [planned('account-health', '账户健康', '阶段 3', 'ODR、迟发率、政策合规监控')],
+    apps: [
+      { code: 'account-health', name: '账户健康与客服总览', kind: 'native', route: '/cs?tab=overview', phase: '阶段 3', description: 'SP-API 卖家绩效报告（V2 JSON：ODR / A-to-Z / 拒付 / 差评 / 迟发 / 取消 / 有效追踪；V1 XML：买家消息 24 小时回复率）按店铺 × 月；Feedback 差评回复率；客服岗位考核取数', permission: 'l2.cs.view' },
+      { code: 'returns-voc', name: '退货原因与 Feedback', kind: 'native', route: '/cs?tab=returns', phase: '阶段 3', description: 'FBA / 自发货退货报告按父 ASIN 对照销量（退货率警戒线、原因归类、质量类占比、A-to-Z 标记）；Feedback 差评待回复进待办', permission: 'l2.cs.view' },
+      planned('buyer-messages', '买家消息工单', '阶段 3+', 'SP-API 不提供买家消息原文，需接卖家邮箱（暂不做）'),
+    ],
   },
   {
     code: 'd11-finance',

@@ -1,0 +1,124 @@
+{
+  "accountStatuses": [
+    {
+      "marketplaceId": "ATVPDKIKX0DER",
+      "status": "NORMAL"
+    }
+  ],
+  "performanceMetrics": [
+    {
+      "marketplaceId": "ATVPDKIKX0DER",
+      "orderDefectRate": {
+        "afn": {
+          "reportingDateRange": {
+            "reportingDateFrom": "2026-10-02",
+            "reportingDateTo": "2026-11-30"
+          },
+          "orderCount": 19100,
+          "orderWithDefects": {
+            "count": 53,
+            "status": "GOOD"
+          },
+          "claims": {
+            "count": 8,
+            "status": "GOOD"
+          },
+          "chargebacks": {
+            "count": 2,
+            "status": "GOOD"
+          },
+          "negativeFeedback": {
+            "count": 44,
+            "status": "GOOD"
+          },
+          "fulfillmentType": "AFN",
+          "status": "GOOD",
+          "rate": 0.0028,
+          "targetValue": 0.01,
+          "targetCondition": "LESS_THAN"
+        },
+        "mfn": {
+          "reportingDateRange": {
+            "reportingDateFrom": "2026-10-02",
+            "reportingDateTo": "2026-11-30"
+          },
+          "orderCount": 24,
+          "orderWithDefects": {
+            "count": 1,
+            "status": "BAD"
+          },
+          "claims": {
+            "count": 1,
+            "status": "GOOD"
+          },
+          "chargebacks": {
+            "count": 0,
+            "status": "GOOD"
+          },
+          "negativeFeedback": {
+            "count": 0,
+            "status": "GOOD"
+          },
+          "fulfillmentType": "MFN",
+          "status": "BAD",
+          "rate": 0.0417,
+          "targetValue": 0.01,
+          "targetCondition": "LESS_THAN"
+        }
+      },
+      "accountHealthRating": {
+        "reportingDateRange": {
+          "reportingDateFrom": "2026-10-02",
+          "reportingDateTo": "2026-11-30"
+        },
+        "accountHealthRatingStatus": "GOOD"
+      },
+      "listingPolicyViolations": {
+        "reportingDateRange": {
+          "reportingDateFrom": "2026-06-04",
+          "reportingDateTo": "2026-11-30"
+        },
+        "defectsCount": 1,
+        "status": "GOOD",
+        "targetValue": 0,
+        "targetCondition": "LESS_THAN"
+      },
+      "lateShipmentRate": {
+        "reportingDateRange": {
+          "reportingDateFrom": "2026-11-01",
+          "reportingDateTo": "2026-11-30"
+        },
+        "orderCount": 24,
+        "lateShipmentCount": 1,
+        "status": "BAD",
+        "rate": 0.042,
+        "targetValue": 0.04,
+        "targetCondition": "LESS_THAN"
+      },
+      "preFulfillmentCancellationRate": {
+        "reportingDateRange": {
+          "reportingDateFrom": "2026-11-01",
+          "reportingDateTo": "2026-11-30"
+        },
+        "orderCount": 24,
+        "cancellationCount": 0,
+        "status": "GOOD",
+        "rate": 0.0,
+        "targetValue": 0.025,
+        "targetCondition": "LESS_THAN"
+      },
+      "validTrackingRate": {
+        "reportingDateRange": {
+          "reportingDateFrom": "2026-11-01",
+          "reportingDateTo": "2026-11-30"
+        },
+        "shipmentCount": 24,
+        "validTrackingCount": 23,
+        "status": "GOOD",
+        "rate": 0.958,
+        "targetValue": 0.95,
+        "targetCondition": "GREATER_THAN"
+      }
+    }
+  ]
+}
