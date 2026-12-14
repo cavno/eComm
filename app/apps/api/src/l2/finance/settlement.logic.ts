@@ -45,7 +45,19 @@ export interface SettlementSettings {
   rules: SettlementRule[];
   /** 逐单计提台账：发货后超过 overdue_days 天仍未结算算“超期”；未结算订单按近 lookback_days 天同 MSKU 已结算订单的单件净额估计，没有时按发货金额 × default_net_rate */
   accrual?: AccrualSettings;
+  /**
+   * FBA 赔偿：退款后买家未退货、也没有赔偿的订单，退款满 claim_after_days 天进入“可申请”，超过 claim_until_days 天视为过期；
+   * 赔偿与结算交易按 MSKU + 金额匹配，结算过账允许比批准日晚 post_lag_days 天。缺省按美国站 60–120 天（以卖家后台政策为准）。
+   */
+  reimbursement?: ReimbursementSettings;
 }
+
+export interface ReimbursementSettings {
+  claim_after_days: number;
+  claim_until_days: number;
+  post_lag_days: number;
+}
+export const DEFAULT_REIMBURSEMENT: ReimbursementSettings = { claim_after_days: 60, claim_until_days: 120, post_lag_days: 30 };
 
 export interface AccrualSettings {
   overdue_days: number;
@@ -72,6 +84,7 @@ export const DEFAULT_SETTLEMENT_SETTINGS: SettlementSettings = {
   ignore_columns: TAX_COLUMNS,
   items: ['销量', '销售额', '买家运费', '促销折扣', '退款金额', '退款量', '其它收入', 'FBA库存赔偿', '平台费', 'FBA发货费', '其他订单费用', '月仓储', '长期仓储', 'FBA销毁费', 'FBA移除费', '其他仓储费', '广告费', '推广费', '调整费', '平台其他费', '入库配置费'],
   accrual: DEFAULT_ACCRUAL,
+  reimbursement: DEFAULT_REIMBURSEMENT,
   rules: [
     { type: '^transfer$', item: PAYOUT_ITEM },
     { type: '^order$', column: 'quantity', item: '销量' },
@@ -153,6 +166,12 @@ export function validateSettlementSettings(raw: unknown): string[] {
     if (!Number.isInteger(a.overdue_days) || a.overdue_days < 1 || a.overdue_days > 90) e.push('accrual.overdue_days 应为 1–90 的整数');
     if (!Number.isInteger(a.lookback_days) || a.lookback_days < 7 || a.lookback_days > 365) e.push('accrual.lookback_days 应为 7–365 的整数');
     if (!isNum(a.default_net_rate) || a.default_net_rate <= 0 || a.default_net_rate > 1) e.push('accrual.default_net_rate 应在 (0, 1]');
+  }
+  if (p.reimbursement != null) {
+    const r = p.reimbursement;
+    if (!Number.isInteger(r.claim_after_days) || r.claim_after_days < 1 || r.claim_after_days > 365) e.push('reimbursement.claim_after_days 应为 1–365 的整数');
+    if (!Number.isInteger(r.claim_until_days) || r.claim_until_days <= r.claim_after_days || r.claim_until_days > 730) e.push('reimbursement.claim_until_days 应大于 claim_after_days、不超过 730');
+    if (!Number.isInteger(r.post_lag_days) || r.post_lag_days < 0 || r.post_lag_days > 90) e.push('reimbursement.post_lag_days 应为 0–90 的整数');
   }
   if (!Array.isArray(p.rules) || !p.rules.length) e.push('rules 至少要有一条');
   else

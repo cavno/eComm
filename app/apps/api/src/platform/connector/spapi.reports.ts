@@ -17,6 +17,8 @@ export interface SpReport {
   ext: '.txt' | '.json' | '.xml';
   /** 不传 dataStartTime / dataEndTime（报告自带固定窗口，如卖家绩效） */
   noWindow?: boolean;
+  /** 报告只接受一个站点（全部 Listing 报告）：只传店铺的第一个 marketplaceId */
+  singleMarketplace?: boolean;
   /** mode = api：多少天跑一轮（亚马逊每周刷新 Review 主题） */
   everyDays?: number;
   /** mode = api：接口路径（{asin} 替换为子 ASIN） */
@@ -34,6 +36,8 @@ export const SP_REPORTS: SpReport[] = [
   { code: 'health_v2', name: '卖家绩效 V2（账户健康）', reportType: 'GET_V2_SELLER_PERFORMANCE_REPORT', importer: 'sp_account_health', mode: 'create', lookbackDays: 1, ext: '.json', noWindow: true },
   { code: 'health_v1', name: '卖家绩效 V1（回复时效）', reportType: 'GET_V1_SELLER_PERFORMANCE_REPORT', importer: 'sp_account_health', mode: 'create', lookbackDays: 1, ext: '.xml', noWindow: true },
   { code: 'fba_inventory', name: 'FBA 库存与库龄（库存规划）', reportType: 'GET_FBA_INVENTORY_PLANNING_DATA', importer: 'sp_fba_inventory', mode: 'create', lookbackDays: 1, ext: '.txt', noWindow: true },
+  { code: 'reimbursements', name: 'FBA 赔偿', reportType: 'GET_FBA_REIMBURSEMENTS_DATA', importer: 'sp_reimbursements', mode: 'create', lookbackDays: 30, ext: '.txt' },
+  { code: 'listings', name: '全部 Listing（变更日志快照）', reportType: 'GET_MERCHANT_LISTINGS_ALL_DATA', importer: 'sp_listings_all', mode: 'create', lookbackDays: 1, ext: '.txt', noWindow: true, singleMarketplace: true },
   { code: 'review_topics', name: 'Review 主题', reportType: 'customerFeedback.getItemReviewTopics', importer: 'sp_review_topics', mode: 'api', lookbackDays: 7, everyDays: 7, ext: '.json', path: '/customerFeedback/2024-06-01/items/{asin}/reviews/topics', query: { sortBy: 'MENTIONS' } },
   { code: 'review_trends', name: 'Review 主题趋势', reportType: 'customerFeedback.getItemReviewTrends', importer: 'sp_review_trends', mode: 'api', lookbackDays: 7, everyDays: 7, ext: '.json', path: '/customerFeedback/2024-06-01/items/{asin}/reviews/trends' },
 ];

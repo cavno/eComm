@@ -201,7 +201,10 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
     if (r.mode === 'api') return j.params ? this.callApi(j, a, r, c, key) : this.fanOut(j, a, r);
     if (j.status === 'pending') {
       this.client.take('createReport', key);
-      const req: { reportType: string; marketplaceIds: string[]; dataStartTime?: string; dataEndTime?: string } = { reportType: r.reportType, marketplaceIds: a.marketplaceIds };
+      const req: { reportType: string; marketplaceIds: string[]; dataStartTime?: string; dataEndTime?: string } = {
+        reportType: r.reportType,
+        marketplaceIds: r.singleMarketplace ? a.marketplaceIds.slice(0, 1) : a.marketplaceIds,
+      };
       if (!r.noWindow && j.dataStart && j.dataEnd) {
         req.dataStartTime = new Date(j.dataStart).toISOString();
         req.dataEndTime = new Date(j.dataEnd).toISOString();
@@ -287,10 +290,10 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
     const importer = this.ingest.get(r.importer);
     if (!importer) throw new SpApiError(`导入器 ${r.importer} 未登记`, 0, null);
     let p = await prepare(importer, { fileName, content, label });
-    // 卖家绩效 V1 没有报告期日期时，以请求日为快照日
+    // 卖家绩效 V1、全部 Listing 报告没有快照日期时，以请求日为快照日
     if (p.parsed.fatal && /快照日/.test(p.parsed.fatal) && j.dataEnd && label) p = await prepare(importer, { fileName, content, label: `${label}@${new Date(j.dataEnd).toISOString().slice(0, 10)}` });
     if (p.parsed.fatal || !p.parsed.rows.length) return this.update(j.id, { status: 'skipped', rows: 0, error: p.parsed.fatal ?? '报告里没有数据行' });
-    const dup = await this.db.query<{ id: string }>(`SELECT id FROM platform_ingest.batches WHERE importer = $1 AND file_sha256 = $2 AND status = 'active' LIMIT 1`, [importer.code, p.sha256]);
+    const dup = await this.db.query<{ id: string }>(`SELECT id FROM platform_ingest.batches WHERE importer = $1 AND file_sha256 = $2 AND label = $3 AND status = 'active' LIMIT 1`, [importer.code, p.sha256, p.label]);
     if (dup.length) return this.update(j.id, { status: 'imported', batch_id: Number(dup[0].id), rows: 0, error: '与已导入的文件相同，跳过' });
     const out = await this.db.tx((cl) => commit(cl, importer, p, { fileName, mode: 'merge', userId: null }));
     await this.audit.record({

@@ -157,7 +157,9 @@ export const CATALOG: DomainManifest[] = [
     layer: 'L2',
     description: 'Listing、刊登、调价、促销、订单中心',
     prdRef: 'D2',
-    apps: [planned('listings', 'Listing 管理', '阶段 3', 'Listing 同步、父子关系、Buy Box、FBA 费差异'), planned('orders', '订单中心', '阶段 3', 'FBA / FBM 订单、退货与订单利润')],
+    apps: [
+      { code: 'listing-changes', name: 'Listing 变更日志', kind: 'native', route: '/listing/changes', phase: '阶段 3', description: 'SP-API 全部 Listing 报告每天一份快照，相邻两份逐字段比较（标题、价格、状态、配送方式、主图、描述、运费模板、绑定 ASIN、上架 / 消失）；大幅调价、月末调价、变为不可售标记；不可售进待办。亚马逊后台或领星里的改动在此可见', permission: 'l2.listing.view' },
+      planned('orders', '订单中心', '阶段 3', 'FBA / FBM 订单、退货与订单利润')],
   },
   {
     code: 'd3-traffic',
@@ -258,7 +260,7 @@ export const CATALOG: DomainManifest[] = [
     prdRef: 'D11',
     apps: [
       { code: 'profit-report', name: '利润报表', kind: 'native', route: '/finance/profit', phase: 'M3', description: '父 ASIN / 事业部的销售额、毛利、回款、ROI（当月与滚动 3 个月），结算口径 / 发货口径即时切换', permission: 'platform.metrics.view' },
-      { code: 'settlement', name: '结算中心', kind: 'native', route: '/finance/settlement', phase: '阶段 3', description: '亚马逊结算报告（Flat File V2）或交易报告（Date Range Transaction）按店铺导入，按规则归入 42 列费用项，与销售明细逐店铺 / 父 ASIN × 月对账；未匹配 MSKU、未分类交易、行合计校验；结算批次与回款；逐单计提台账（FBA 发货报告 ↔ 结算按订单配对，在途 / 超期 / 跨期计提与转回，发货口径 → 结算口径桥接）', permission: 'l2.finance.settlement.view' },
+      { code: 'settlement', name: '结算中心', kind: 'native', route: '/finance/settlement', phase: '阶段 3', description: '亚马逊结算报告（Flat File V2）或交易报告（Date Range Transaction）按店铺导入，按规则归入 42 列费用项，与销售明细逐店铺 / 父 ASIN × 月对账；未匹配 MSKU、未分类交易、行合计校验；结算批次与回款；逐单计提台账（FBA 发货报告 ↔ 结算按订单配对，在途 / 超期 / 跨期计提与转回，发货口径 → 结算口径桥接）；FBA 赔偿（赔偿报告按原因 / 父 ASIN，现金赔偿与结算逐笔对账，退款未退货的待索赔线索）', permission: 'l2.finance.settlement.view' },
     ],
   },
   {

@@ -150,7 +150,7 @@ export function Ingest() {
                 {mode === 'isolate' && <div className="stat warn"><b>{preview.compare?.isolateWouldDeactivate ?? 0}</b>隔离将停用</div>}
               </div>
               {!!preview.compare?.sameFileBatches.length && (
-                <p className="warn">同一文件已导入过（批次 {preview.compare.sameFileBatches.map((b) => `#${b}`).join('、')}）</p>
+                <p className="warn">同一文件、同一批次标签已导入过（批次 {preview.compare.sameFileBatches.map((b) => `#${b}`).join('、')}）</p>
               )}
             </>
           )}

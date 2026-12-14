@@ -1,6 +1,7 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { RequirePermission } from '../../platform/identity/permissions';
 import { AccrualService } from './accrual.service';
+import { ReimbursementService } from './reimbursement.service';
 import { SettlementService } from './settlement.service';
 
 @Controller('api/finance/settlement')
@@ -8,7 +9,28 @@ export class SettlementController {
   constructor(
     private readonly svc: SettlementService,
     private readonly accrual: AccrualService,
+    private readonly reimb: ReimbursementService,
   ) {}
+
+  /** FBA 赔偿：按店铺 / 原因 / 父 ASIN 汇总，与结算交易逐笔对账。 */
+  @Get('reimbursements')
+  @RequirePermission('l2.finance.settlement.view')
+  reimbursements(@Query('period') period?: string) {
+    return this.reimb.summary(period || undefined);
+  }
+
+  @Get('reimbursements/lines')
+  @RequirePermission('l2.finance.settlement.view')
+  reimbursementLines(@Query() q: { period?: string; shop?: string; group?: string; orderId?: string; msku?: string }) {
+    return this.reimb.list(q);
+  }
+
+  /** 待索赔线索：FBA 退款后未退货、也没有赔偿的订单。 */
+  @Get('reimbursements/leads')
+  @RequirePermission('l2.finance.settlement.view')
+  reimbursementLeads(@Query('shop') shop?: string, @Query('status') status?: string) {
+    return this.reimb.leads({ shop: shop || undefined, status: status || undefined });
+  }
 
   /** 逐单计提台账：月度计提滚动、发货口径 → 结算口径桥接、状态分布。 */
   @Get('accrual')

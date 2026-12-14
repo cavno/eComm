@@ -87,18 +87,9 @@ export class ReviewService implements OnModuleInit {
     return (await this.db.query<{ m: string }>(`SELECT DISTINCT marketplace AS m FROM l2_cs.review_topics WHERE active ORDER BY 1`)).map((r) => r.m);
   }
 
-  /** 数据范围内的父 ASIN（null = 全部）：与指标看板同一口径（全量 / 部门子树 / 本人归属）。 */
-  async visibleParents(user: AuthUser): Promise<Set<string> | null> {
-    const scope = await this.mdm.scopeFor(user, 'platform.metrics.view_all');
-    if (scope.all) return null;
-    const rows = await this.db.query<{ asin: string }>(
-      `SELECT p.asin FROM platform_mdm.parent_asins p
-        WHERE p.bu_unit = ANY($1)
-           OR EXISTS (SELECT 1 FROM platform_mdm.ownerships o WHERE o.object_type = 'parent_asin' AND o.object_id = p.asin AND o.employee_id = $2
-                       AND o.valid_from <= current_date AND (o.valid_to IS NULL OR o.valid_to >= current_date))`,
-      [scope.units, scope.employeeId],
-    );
-    return new Set(rows.map((r) => r.asin));
+  /** 数据范围内的父 ASIN（null = 全部）。 */
+  visibleParents(user: AuthUser): Promise<Set<string> | null> {
+    return this.mdm.parentsInScope(user);
   }
 
   /**

@@ -1,0 +1,5 @@
+approval-date	reimbursement-id	case-id	amazon-order-id	reason	sku	fnsku	asin	product-name	condition	currency-unit	amount-per-unit	amount-total	quantity-reimbursed-cash	quantity-reimbursed-inventory	quantity-reimbursed-total	original-reimbursement-id	original-reimbursement-type
+2026-11-04T08:15:00+00:00	5203117001			Damaged_Warehouse	T02-B-US	X00T02B9K	B0TOYT02B0	Kids Toy Phone (Style B)	NewItem	USD	0.00	0.00	0	3	3		
+2026-11-15T08:15:00+00:00	5203117002			Lost_Warehouse	T01-A-US	X00T01A9K	B0TOYT01A0	Kids LCD Writing Tablet (Style A)	NewItem	USD	56.76	113.52	2	0	2		
+2026-11-20T08:15:00+00:00	5203117003		113-0000000-7700001	CustomerReturn	T01-B-US	X00T01B9K	B0TOYT01B0	Kids LCD Writing Tablet (Style B)	NewItem	USD	0.00	0.00	0	1	1		
+2026-11-27T08:15:00+00:00	5203117004			Lost_Warehouse	T03-A-US	X00T03A9K	B0TOYT03A0	Magnetic Drawing Board (Style A)	NewItem	USD	12.40	12.40	1	0	1		

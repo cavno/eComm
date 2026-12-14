@@ -28,6 +28,9 @@ import { accountHealthImporter, fbaReturnsImporter, feedbackImporter, mfnReturns
 import { CS_SETTINGS, CsSettings, DEFAULT_CS_SETTINGS } from '../l2/cs/cs.config';
 import { reviewTopicsImporter, reviewTrendsImporter } from '../l2/cs/review.importers';
 import { spFbaInventoryImporter } from '../l2/supply/fba.sp.importer';
+import { reimbursementImporter } from '../l2/finance/reimbursement.importer';
+import { listingsAllImporter } from '../l2/listing/listing.importer';
+import { DEFAULT_LISTING_SETTINGS, LISTING_SETTINGS } from '../l2/listing/listing.config';
 import { DEFAULT_LIFECYCLE_RULES, G0_ITEMS, LaunchParams, LIFECYCLE_RULES } from '../l2/lifecycle/lifecycle.logic';
 
 /**
@@ -696,6 +699,33 @@ export async function importStage3eDemo(pool: Pool, dir: string, log: (m: string
   await runJobs(pool, dir, DEMO_S3_FILES, log);
 }
 
+/** S3 收尾：FBA 赔偿报告（与 11 月结算里的赔偿行对上）+ 两个店铺 2026-11-24 至 12-07 每天一份全部 Listing 报告（gen_stage3f.py）。 */
+export function demoStage3fFiles(): [Importer, string, string][] {
+  const out: [Importer, string, string][] = [
+    [reimbursementImporter, 'sp_reimbursements_toys_2026-12-07.txt', '玩具店-US'],
+    [reimbursementImporter, 'sp_reimbursements_lights_2026-12-07.txt', '灯具店-US'],
+  ];
+  for (let d = Date.UTC(2026, 10, 24); d <= Date.UTC(2026, 11, 7); d += 86400_000) {
+    const day = new Date(d).toISOString().slice(0, 10);
+    out.push([listingsAllImporter, `listings/sp_listings_toys_${day}.txt`, `玩具店-US@${day}`], [listingsAllImporter, `listings/sp_listings_lights_${day}.txt`, `灯具店-US@${day}`]);
+  }
+  return out;
+}
+export async function importStage3fDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    if (await seedConfig(c, LISTING_SETTINGS, 'LISTING', 'Listing 变更日志参数', DEFAULT_LISTING_SETTINGS, 'SP-API 接入评估 §6 S3')) log('[seed] 已发布 Listing 变更日志参数 LISTING v1');
+    await c.query('COMMIT');
+  } catch (e) {
+    await c.query('ROLLBACK');
+    throw e;
+  } finally {
+    c.release();
+  }
+  await runJobs(pool, dir, demoStage3fFiles(), log);
+}
+
 interface DemoTicket {
   type: string; subtype: string | null; title: string; parent_asin: string | null; priority: string; requester: string; assignee: string | null; status: string;
   sla_days: number; due_date: string; created_at: string; assigned_at: string | null; delivered_at: string | null; closed_at: string | null; rework_count: number;
@@ -708,9 +738,10 @@ async function runJobs(pool: Pool, demoDir: string, jobs: [Importer, string, str
     const p = await prepare(importer, { fileName: basename(file), content, label });
     const client = await pool.connect();
     try {
-      const dup = await client.query(`SELECT id FROM platform_ingest.batches WHERE importer = $1 AND file_sha256 = $2 AND status = 'active'`, [
+      const dup = await client.query(`SELECT id FROM platform_ingest.batches WHERE importer = $1 AND file_sha256 = $2 AND label = $3 AND status = 'active'`, [
         importer.code,
         p.sha256,
+        p.label,
       ]);
       if (dup.rowCount) {
         log(`[seed] ${file} 已导入（批次 #${dup.rows[0].id}），跳过`);
