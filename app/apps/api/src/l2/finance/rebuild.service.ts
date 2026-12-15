@@ -9,6 +9,7 @@ import { AuthUser } from '../../platform/identity/permissions';
 import { commit } from '../../platform/ingest/engine';
 import { CALIBER_SCOPE, DIM_COLUMNS, NUM_COLUMNS, SalesCaliber, SALES_HEADERS } from '../sales/columns';
 import { salesImporter, shippingSalesImporter } from '../sales/sales.importer';
+import { COUNTRY } from './fx';
 import {
   DEFAULT_SALES_REBUILD,
   DEFAULT_SHIPPING_REBUILD,
@@ -27,11 +28,6 @@ const lastDay = (p: string) => new Date(Date.UTC(Number(p.slice(0, 4)), Number(p
 const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86400_000).toISOString().slice(0, 10);
 const DESC_SQL = `CASE WHEN msku <> '' AND txn_type ~* '^(order|refund)$' THEN '' ELSE description END`;
 const SUM_COLS = TXN_COLUMNS.map((c, i) => `sum(${c})::float8 AS c${i}`).join(', ');
-/** 站点代码 → 42 列“国家” */
-const COUNTRY: Record<string, string> = {
-  US: '美国', CA: '加拿大', MX: '墨西哥', BR: '巴西', UK: '英国', GB: '英国', DE: '德国', FR: '法国', IT: '意大利', ES: '西班牙', NL: '荷兰', SE: '瑞典',
-  PL: '波兰', BE: '比利时', TR: '土耳其', JP: '日本', AU: '澳大利亚', SG: '新加坡', AE: '阿联酋', SA: '沙特', IN: '印度',
-};
 const ITEMS = NUM_COLUMNS.map(([h]) => h as string);
 const MONEY = ITEMS.filter((h) => !isQtyItem(h) && !['采购单价', '头程单价', '毛利'].includes(h));
 const UNMATCHED_PARENT = '(未匹配父ASIN)';

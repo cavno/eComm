@@ -6,6 +6,7 @@ import { round2 } from '../../platform/ingest/normalize';
 import { MdmService } from '../../platform/mdm/mdm.service';
 import { MetricsService } from '../../platform/metrics/metrics.service';
 import { SalesService } from '../sales/sales.service';
+import { adsProductImporter } from './ads.api.importer';
 import { adDailyImporter } from './ads.importer';
 
 const PERIOD_RE = /^\d{4}-\d{2}$/;
@@ -55,6 +56,7 @@ export class AdsService implements OnModuleInit {
 
   onModuleInit() {
     this.ingest.register(adDailyImporter);
+    this.ingest.register(adsProductImporter);
   }
 
   async periods(): Promise<string[]> {

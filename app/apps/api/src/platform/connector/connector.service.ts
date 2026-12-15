@@ -4,7 +4,7 @@ import { DbService } from '../db/db.service';
 import { commit, prepare } from '../ingest/engine';
 import { IngestRegistry } from '../ingest/ingest.registry';
 import { Credentials, SpApiClient, SpApiError, SpApiThrottled } from './spapi.client';
-import { economicsQuery, REGION_ENDPOINT, REVIEW_MARKETPLACES, SP_REPORTS, SpReport } from './spapi.reports';
+import { ADS_ENDPOINT, economicsQuery, REGION_ENDPOINT, REVIEW_MARKETPLACES, SP_REPORTS, SpReport } from './spapi.reports';
 
 export interface Account {
   id: number;
@@ -14,6 +14,9 @@ export interface Account {
   refreshTokenEnv: string;
   reports: string[];
   active: boolean;
+  /** Amazon Ads API 广告账户（profile）与广告授权 refresh token 的环境变量名；不填则不拉广告报告 */
+  adsProfileId?: string | null;
+  adsRefreshTokenEnv?: string | null;
 }
 
 interface Job {
@@ -87,7 +90,47 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
   }
 
   credentialsStatus() {
-    return { clientId: !!this.env.SPAPI_CLIENT_ID, clientSecret: !!this.env.SPAPI_CLIENT_SECRET, enabled: this.env.SPAPI_ENABLED === '1' };
+    return {
+      clientId: !!this.env.SPAPI_CLIENT_ID,
+      clientSecret: !!this.env.SPAPI_CLIENT_SECRET,
+      adsClientId: !!this.env.ADS_CLIENT_ID,
+      adsClientSecret: !!this.env.ADS_CLIENT_SECRET,
+      enabled: this.env.SPAPI_ENABLED === '1',
+    };
+  }
+
+  /** Ads API 凭据：应用 ADS_CLIENT_ID / ADS_CLIENT_SECRET + 店铺登记的广告 refresh token 变量 */
+  private adsCreds(a: Pick<Account, 'adsRefreshTokenEnv'>): Credentials {
+    const clientId = this.env.ADS_CLIENT_ID;
+    const clientSecret = this.env.ADS_CLIENT_SECRET;
+    const refreshToken = a.adsRefreshTokenEnv ? this.env[a.adsRefreshTokenEnv] : undefined;
+    const miss = [!clientId && 'ADS_CLIENT_ID', !clientSecret && 'ADS_CLIENT_SECRET', !refreshToken && (a.adsRefreshTokenEnv || '广告 refresh token 变量名（未登记）')].filter(Boolean);
+    if (miss.length) throw new SpApiError(`服务器缺少环境变量：${miss.join('、')}`, 0, null);
+    return { clientId: clientId!, clientSecret: clientSecret!, refreshToken: refreshToken! };
+  }
+
+  /** 列出广告授权下的广告账户（登记店铺时选 profileId 用）。 */
+  async adsProfiles(input: { region?: string; refreshTokenEnv?: string }) {
+    if (!input.region || !ADS_ENDPOINT[input.region]) throw new BadRequestException('区域应为 na（北美）/ eu（欧洲）/ fe（远东）');
+    const env = (input.refreshTokenEnv ?? '').trim();
+    if (!/^[A-Z][A-Z0-9_]*$/.test(env)) throw new BadRequestException('请填写广告 refresh token 的环境变量名（如 ADS_REFRESH_TOKEN_NA）');
+    let c: Credentials;
+    try {
+      c = this.adsCreds({ adsRefreshTokenEnv: env });
+    } catch (e) {
+      throw new BadRequestException((e as Error).message);
+    }
+    this.client.take('adsProfiles', `ads|${input.region}|${env}`);
+    const list = await this.client.adsProfiles(c, input.region);
+    return list.map((p) => ({
+      profileId: String(p.profileId),
+      countryCode: p.countryCode,
+      currencyCode: p.currencyCode,
+      timezone: p.timezone,
+      marketplaceId: p.accountInfo?.marketplaceStringId ?? '',
+      type: p.accountInfo?.type ?? '',
+      name: p.accountInfo?.name ?? '',
+    }));
   }
 
   private creds(a: Account): Credentials {
@@ -103,7 +146,8 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
 
   async accounts(): Promise<Account[]> {
     return this.db.query<Account>(
-      `SELECT id, shop_code AS "shopCode", region, marketplace_ids AS "marketplaceIds", refresh_token_env AS "refreshTokenEnv", reports, active
+      `SELECT id, shop_code AS "shopCode", region, marketplace_ids AS "marketplaceIds", refresh_token_env AS "refreshTokenEnv", reports, active,
+              ads_profile_id AS "adsProfileId", ads_refresh_token_env AS "adsRefreshTokenEnv"
          FROM platform_connector.accounts ORDER BY shop_code`,
     );
   }
@@ -117,14 +161,27 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
     const env = (input.refreshTokenEnv ?? '').trim();
     if (!/^[A-Z][A-Z0-9_]*$/.test(env)) throw new BadRequestException('refresh token 的环境变量名只能是大写字母、数字、下划线（如 SPAPI_REFRESH_TOKEN_TOYS_US）；不要把 token 本身填在这里');
     const reports = (input.reports ?? []).filter((r) => SP_REPORTS.some((x) => x.code === r));
+    const profile = String(input.adsProfileId ?? '').trim() || null;
+    const adsEnv = String(input.adsRefreshTokenEnv ?? '').trim() || null;
+    if (profile && !/^[0-9]{1,20}$/.test(profile)) throw new BadRequestException('广告账户 profileId 应为数字（在“查询广告账户”里选）');
+    if (adsEnv && !/^[A-Z][A-Z0-9_]*$/.test(adsEnv)) throw new BadRequestException('广告 refresh token 的环境变量名只能是大写字母、数字、下划线（如 ADS_REFRESH_TOKEN_NA）；不要把 token 本身填在这里');
+    if (!!profile !== !!adsEnv) throw new BadRequestException('广告账户 profileId 与广告 refresh token 变量名要一起填（不拉广告报告时都留空）');
     const [row] = await this.db.query<{ id: number }>(
-      `INSERT INTO platform_connector.accounts(shop_code, region, marketplace_ids, refresh_token_env, reports, active)
-       VALUES ($1,$2,$3,$4,$5,$6)
-       ON CONFLICT (shop_code) DO UPDATE SET region = $2, marketplace_ids = $3, refresh_token_env = $4, reports = $5, active = $6, updated_at = now()
+      `INSERT INTO platform_connector.accounts(shop_code, region, marketplace_ids, refresh_token_env, reports, active, ads_profile_id, ads_refresh_token_env)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+       ON CONFLICT (shop_code) DO UPDATE SET region = $2, marketplace_ids = $3, refresh_token_env = $4, reports = $5, active = $6,
+         ads_profile_id = $7, ads_refresh_token_env = $8, updated_at = now()
        RETURNING id`,
-      [shop, input.region, mk, env, reports, input.active !== false],
+      [shop, input.region, mk, env, reports, input.active !== false, profile, adsEnv],
     );
-    await this.audit.record({ action: 'connector.account_saved', actorId: user.id, actorName: user.username, objectType: 'connector_account', objectId: String(row.id), detail: { shop, region: input.region, marketplaceIds: mk, refreshTokenEnv: env, reports } });
+    await this.audit.record({
+      action: 'connector.account_saved',
+      actorId: user.id,
+      actorName: user.username,
+      objectType: 'connector_account',
+      objectId: String(row.id),
+      detail: { shop, region: input.region, marketplaceIds: mk, refreshTokenEnv: env, reports, adsProfileId: profile, adsRefreshTokenEnv: adsEnv },
+    });
     return { id: row.id };
   }
 
@@ -141,6 +198,7 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
     let n = 0;
     for (const a of (await this.accounts()).filter((x) => x.active)) {
       for (const r of this.enabled(a)) {
+        if (r.mode === 'ads' && !a.adsProfileId) continue;
         if (r.mode === 'kiosk') {
           // 按自然月：本月 1 日到昨天；月初 refreshPrevDays 天内（且昨天不是上月末）再查一次上月全月
           const y = new Date(end.getTime() - 86400_000);
@@ -224,6 +282,7 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
   }
 
   private async step(j: Job, a: Account, r: SpReport) {
+    if (r.mode === 'ads') return this.adsStep(j, a, r);
     const c = this.creds(a);
     const key = `${a.region}|${a.refreshTokenEnv}`;
     if (j.status === 'pending' && r.mode === 'list') return this.list(j, a, r, c, key);
@@ -255,6 +314,40 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
       return this.update(j.id, { attempts: polls, next_at: this.later(POLL_MS[Math.min(polls, POLL_MS.length - 1)]) });
     }
     if (j.status === 'done') return this.importDoc(j, a, r, c, key);
+  }
+
+  /**
+   * Ads API 报告 v3：pending → 请求报告（DAILY、GZIP_JSON，日期 = 时间窗起日 ~ 请求日前一天）；requested → 查状态，COMPLETED 下载导入（覆盖模式，归因回补的旧值被替换）。
+   * 同样的请求还在生成时 Ads API 返回 425 并带原报告编号，直接接着查那个报告。
+   */
+  private async adsStep(j: Job, a: Account, r: SpReport): Promise<void> {
+    const c = this.adsCreds(a);
+    const key = `ads|${a.region}|${a.adsRefreshTokenEnv}|${a.adsProfileId}`;
+    if (j.status === 'pending') {
+      this.client.take('adsCreateReport', key);
+      const start = ymd(new Date(j.dataStart!));
+      const end = ymd(new Date(new Date(j.dataEnd!).getTime() - 86400_000));
+      const body = {
+        name: `eComm OS ${r.code} ${a.shopCode} ${start}~${end}`,
+        startDate: start,
+        endDate: end,
+        configuration: { adProduct: r.ads!.adProduct, groupBy: r.ads!.groupBy, columns: r.ads!.columns, reportTypeId: r.reportType, timeUnit: 'DAILY', format: 'GZIP_JSON' },
+      };
+      const { reportId } = await this.client.adsCreateReport(c, a.region, a.adsProfileId!, body);
+      return this.update(j.id, { status: 'requested', report_id: reportId, attempts: 0, error: null, next_at: this.later(POLL_MS[0]) });
+    }
+    if (j.status === 'requested' || j.status === 'done') {
+      this.client.take('adsGetReport', key);
+      const rep = await this.client.adsGetReport(c, a.region, a.adsProfileId!, j.reportId!);
+      if (rep.status === 'COMPLETED' && rep.url) {
+        const content = await this.client.download({ url: rep.url });
+        const fileName = `${r.reportType}_${a.shopCode}_${ymd(new Date(j.dataStart!))}_${ymd(new Date(j.dataEnd!))}.json`;
+        return this.importContent(j, r, fileName, content, a.shopCode);
+      }
+      if (rep.status === 'FAILED') return this.update(j.id, { status: 'failed', error: `Ads API 报告生成失败：${rep.failureReason ?? '未说明原因'}` });
+      const polls = j.attempts + 1;
+      return this.update(j.id, { attempts: polls, next_at: this.later(POLL_MS[Math.min(polls, POLL_MS.length - 1)]) });
+    }
   }
 
   /**
@@ -405,7 +498,7 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
     return {
       credentials: this.credentialsStatus(),
       reports: SP_REPORTS.map((r) => ({ code: r.code, name: r.name, reportType: r.reportType, importer: r.importer, mode: r.mode, lookbackDays: r.lookbackDays, everyDays: r.everyDays ?? null })),
-      accounts: accounts.map((a) => ({ ...a, tokenPresent: !!this.env[a.refreshTokenEnv] })),
+      accounts: accounts.map((a) => ({ ...a, tokenPresent: !!this.env[a.refreshTokenEnv], adsTokenPresent: a.adsRefreshTokenEnv ? !!this.env[a.adsRefreshTokenEnv] : null })),
       jobs,
     };
   }

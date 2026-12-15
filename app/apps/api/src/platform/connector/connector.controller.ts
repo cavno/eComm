@@ -23,6 +23,13 @@ export class ConnectorController {
     return this.svc.saveAccount(body, req.user);
   }
 
+  /** 列出广告授权下的广告账户（profileId、国家、币种、站点），登记店铺时选用。 */
+  @Post('ads-profiles')
+  @RequirePermission('platform.connector.manage')
+  adsProfiles(@Body() body: { region?: string; refreshTokenEnv?: string }) {
+    return this.svc.adsProfiles(body ?? {});
+  }
+
   /** 立即排今天的任务并推进一轮（与定时任务相同）。 */
   @Post('run')
   @RequirePermission('platform.connector.manage')
