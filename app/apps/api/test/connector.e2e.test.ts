@@ -35,7 +35,11 @@ function fakeAmazon() {
     GET_FBA_INVENTORY_PLANNING_DATA: 'sp_fba_inventory_toys_2026-12-07.txt',
     GET_FBA_REIMBURSEMENTS_DATA: 'sp_reimbursements_toys_2026-12-07.txt',
     GET_MERCHANT_LISTINGS_ALL_DATA: 'listings/sp_listings_toys_2026-12-07.txt',
+    GET_FLAT_FILE_ALL_ORDERS_DATA_BY_LAST_UPDATE_GENERAL: 'orders_toys_2026-11.txt',
   };
+  // Data Kiosk：11 月的查询分两页（前 3 行 + 后 3 行），12 月的查询没有数据，10 月的查询出错
+  const econ = readFileSync(join(STAGE, 'sp_economics_toys_2026-11.jsonl'), 'utf8').trim().split('\n');
+  const queries = new Map<string, { body: { query: string; paginationToken?: string }; polls: number }>();
   // Customer Feedback API：按 ASIN 返回 Demo 响应；没有的 ASIN 返回 404（Review 不足）
   const cf = {
     topics: JSON.parse(readFileSync(join(STAGE, 'review_topics_2026-12-06.json'), 'utf8')) as { asin: string }[],
@@ -90,7 +94,27 @@ function fakeAmazon() {
       const hit = cf[fb[2] as 'topics' | 'trends'].find((x) => x.asin === fb[1]);
       return hit ? res(200, JSON.stringify(hit)) : res(404, JSON.stringify({ errors: [{ code: 'NotFound', message: 'Not enough reviews' }] }));
     }
-    let m = /^\/reports\/2021-06-30\/reports\/(\w+)$/.exec(u.pathname);
+    if (u.pathname === '/dataKiosk/2023-11-15/queries' && init.method === 'POST') {
+      const id = `Q${++seq}`;
+      queries.set(id, { body: JSON.parse(init.body!), polls: 0 });
+      return res(202, JSON.stringify({ queryId: id }));
+    }
+    let m = /^\/dataKiosk\/2023-11-15\/queries\/(\w+)$/.exec(u.pathname);
+    if (m) {
+      const q = queries.get(m[1])!;
+      if (++q.polls < 2) return res(200, JSON.stringify({ queryId: m[1], processingStatus: 'IN_QUEUE' }));
+      if (q.body.query.includes('startDate:"2026-10-01"')) {
+        docs.set(`E${m[1]}`, { body: Buffer.from('{"errorMessage":"Invalid marketplace"}'), gzip: false });
+        return res(200, JSON.stringify({ queryId: m[1], processingStatus: 'FATAL', errorDocumentId: `E${m[1]}` }));
+      }
+      if (!q.body.query.includes('startDate:"2026-11-01"')) return res(200, JSON.stringify({ queryId: m[1], processingStatus: 'DONE' }));
+      const second = q.body.paginationToken === 'tok2';
+      docs.set(`K${m[1]}`, { body: Buffer.from((second ? econ.slice(3) : econ.slice(0, 3)).join('\n')), gzip: true });
+      return res(200, JSON.stringify({ queryId: m[1], processingStatus: 'DONE', dataDocumentId: `K${m[1]}`, ...(second ? {} : { pagination: { nextToken: 'tok2' } }) }));
+    }
+    m = /^\/dataKiosk\/2023-11-15\/documents\/(\w+)$/.exec(u.pathname);
+    if (m) return res(200, JSON.stringify({ documentId: m[1], documentUrl: `https://s3.example/${m[1]}` }));
+    m = /^\/reports\/2021-06-30\/reports\/(\w+)$/.exec(u.pathname);
     if (m) {
       const r = reports.get(m[1])!;
       r.polls++;
@@ -257,6 +281,46 @@ describe('SP-API 连接器（离线：录制式假接口）：授权店铺 → �
     assert.deepEqual(snap, { shop: '玩具店-US', d: '2026-12-08', n: 6 });
     const [{ n }] = (await pool.query(`SELECT count(*)::int AS n FROM l2_finance.reimbursements WHERE active AND shop = '玩具店-US'`)).rows;
     assert.equal(n, 4);
+  });
+
+  it('订单报告按最后更新拉取、按“替换”导入；Data Kiosk 经济数据：按月查询、分页、无数据跳过、错误文档', async () => {
+    await pool.query(`DELETE FROM platform_connector.jobs`);
+    await request(server())
+      .post('/api/connector/accounts')
+      .set(admin)
+      .send({ shopCode: '玩具店-US', region: 'na', marketplaceIds: ['ATVPDKIKX0DER'], refreshTokenEnv: 'SPAPI_REFRESH_TOKEN_TOYS_US', reports: ['orders', 'economics'] })
+      .expect(201);
+    // 12-05：订单 1 个；经济数据 本月（12-01~12-04）+ 上月全月（月初 10 天内）
+    assert.equal(await svc.plan(new Date('2026-12-05T08:00:00Z')), 3);
+    // 12-20：上月不再重查
+    assert.equal(await svc.plan(new Date('2026-12-20T08:00:00Z')), 2);
+    // 11-01：昨天是 10 月末，只查 10 月全月（假接口返回错误文档）
+    assert.equal(await svc.plan(new Date('2026-11-01T08:00:00Z')), 2);
+    for (let i = 0; i < 6; i++) await due();
+    const jobs = (await pool.query(`SELECT id, report_code AS code, status, error, params, batch_id FROM platform_connector.jobs ORDER BY id`)).rows;
+    const kiosk = jobs.filter((j) => j.code === 'economics');
+    const nov = kiosk.filter((j) => j.params.start === '2026-11-01');
+    assert.deepEqual(nov.map((j) => [j.params.page, j.status]), [[1, 'imported'], [2, 'imported']], JSON.stringify(nov));
+    assert.ok(kiosk.filter((j) => j.params.start === '2026-12-01').every((j) => j.status === 'skipped' && /没有数据/.test(j.error)));
+    const oct = kiosk.find((j) => j.params.start === '2026-10-01')!;
+    assert.equal(oct.status, 'failed');
+    assert.match(oct.error, /Invalid marketplace/);
+    const q = fake.calls.find((c) => c.url.endsWith('/dataKiosk/2023-11-15/queries') && c.body!.includes('2026-11-01'))!;
+    const body = JSON.parse(q.body!);
+    assert.match(body.query, /economics\(startDate:"2026-11-01",endDate:"2026-11-30",aggregateBy:\{date:RANGE,productId:MSKU\},marketplaceIds:\["ATVPDKIKX0DER"\]\)/);
+    assert.ok(body.query.replace(/\s+/g, ' ').length <= 8000);
+    assert.ok(fake.calls.some((c) => c.url.endsWith('/queries') && c.body!.includes('"paginationToken":"tok2"')), '第二页带分页令牌');
+    const bm = (await pool.query(`SELECT b.mode, b.label FROM platform_ingest.batches b WHERE b.id = ANY($1) ORDER BY b.id`, [nov.map((j) => j.batch_id)])).rows;
+    assert.deepEqual(bm.map((b) => b.mode), ['isolate', 'merge'], '第一页同月同店铺整体替换，后续页追加');
+    const [{ n }] = (await pool.query(`SELECT count(*)::int AS n FROM l2_sales.economics WHERE active AND shop = '玩具店-US' AND period = '2026-11'`)).rows;
+    assert.equal(n, 6);
+    // 订单报告：替换模式（同一订单商品行覆盖旧状态）
+    const ord = jobs.filter((j) => j.code === 'orders');
+    assert.ok(ord.every((j) => j.status === 'imported'), JSON.stringify(ord));
+    const ob = (await pool.query(`SELECT mode FROM platform_ingest.batches WHERE importer = 'sp_orders' ORDER BY id`)).rows;
+    assert.ok(ob.length >= 1 && ob.every((b) => b.mode === 'replace'));
+    const cr = fake.calls.filter((c) => c.url.endsWith('/reports/2021-06-30/reports') && c.method === 'POST').map((c) => JSON.parse(c.body!)).find((b) => b.reportType.includes('ALL_ORDERS'));
+    assert.equal(cr.dataStartTime, '2026-12-02T00:00:00.000Z', '按最后更新、近 3 天');
   });
 
   it('限流 429 顺延重试；缺凭据直接失败并可重试；令牌桶不足时不发请求', async () => {

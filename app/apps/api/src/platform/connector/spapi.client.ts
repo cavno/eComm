@@ -35,7 +35,7 @@ export interface Credentials {
 
 /**
  * 亚马逊 SP-API 最小客户端：LWA 换 access token（缓存到过期前 1 分钟）、只读 GET 接口、Reports API 2021-06-30 的
- * createReport / getReport / getReports / getReportDocument 与文档下载（GZIP 解压、按 Content-Type 的字符集转 UTF-8）。
+ * createReport / getReport / getReports / getReportDocument、Data Kiosk 的 createQuery / getQuery / getDocument 与文档下载（GZIP 解压、按 Content-Type 的字符集转 UTF-8）。
  * 2023-10 起 SP-API 不再需要 AWS SigV4 签名，只带 x-amz-access-token。fetchImpl 可替换，便于离线测试。
  */
 @Injectable()
@@ -126,6 +126,27 @@ export class SpApiClient {
 
   getReportDocument(c: Credentials, region: string, documentId: string) {
     return this.call<{ reportDocumentId: string; url: string; compressionAlgorithm?: 'GZIP' }>(c, region, 'GET', `/reports/2021-06-30/documents/${encodeURIComponent(documentId)}`);
+  }
+
+  // ───────── Data Kiosk API 2023-11-15 ─────────
+
+  createQuery(c: Credentials, region: string, body: { query: string; paginationToken?: string }) {
+    return this.call<{ queryId: string }>(c, region, 'POST', '/dataKiosk/2023-11-15/queries', body);
+  }
+
+  getQuery(c: Credentials, region: string, queryId: string) {
+    return this.call<{
+      queryId: string;
+      processingStatus: 'IN_QUEUE' | 'IN_PROGRESS' | 'DONE' | 'CANCELLED' | 'FATAL';
+      dataDocumentId?: string;
+      errorDocumentId?: string;
+      pagination?: { nextToken?: string };
+    }>(c, region, 'GET', `/dataKiosk/2023-11-15/queries/${encodeURIComponent(queryId)}`);
+  }
+
+  /** 文档地址 5 分钟内有效；压缩时由 Content-Encoding 标明（fetch 自动解压，download 也认 GZIP 头）。 */
+  getDocument(c: Credentials, region: string, documentId: string) {
+    return this.call<{ documentId: string; documentUrl: string }>(c, region, 'GET', `/dataKiosk/2023-11-15/documents/${encodeURIComponent(documentId)}`);
   }
 
   /** 只读 GET 接口（如 Customer Feedback API），返回响应原文（导入器按 JSON 原文件解析）。 */

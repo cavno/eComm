@@ -26,7 +26,7 @@ const detail = (v: unknown) => {
  * Data Kiosk 经济数据（SP-API Analytics_Economics_2024_03_15 的 economics 查询结果，JSON Lines，每行一条 MSKU × 日期段）。
  * 取销售（下单件数、退款件数、下单销售额、退款额）、各类费用（feeTypeName → charges[].aggregatedDetail）与广告（adTypeName → charge）。
  * 用途：重建销售明细时，把结算报告里不带 MSKU 的账户级费用（广告、月仓储等）按这里的 MSKU 金额分摊；不直接作为销售额来源（经济数据按下单日、结算口径按过账日）。
- * 批次标签 = 店铺编码。查询建议 aggregateBy: { productId: MSKU, date: MONTH }。
+ * 批次标签 = 店铺编码。查询建议 aggregateBy: { productId: MSKU, date: RANGE }、每次查一个自然月内的区间（date: MONTH 会把月中的结束日退到上月末，当月累计查不到）。连接器即如此。
  */
 export const economicsImporter: Importer = {
   code: 'sp_economics',
@@ -114,7 +114,7 @@ export const economicsImporter: Importer = {
     if (!rows.length && !issues.badDate.length) return fail('文件里没有 economics 记录，请确认是 Analytics_Economics_2024_03_15 的查询结果');
     if (noMsku) issues.warnings.push(`${noMsku} 条没有 MSKU（查询的 productId 聚合不是 MSKU），这些记录不能用于按 MSKU 分摊`);
     const cross = rows.filter((r) => String(r.values[2]).slice(0, 7) !== String(r.values[3]).slice(0, 7)).length;
-    if (cross) issues.warnings.push(`${cross} 条日期段跨月，按起始日归月；分摊依据建议按月（date: MONTH）或按日查询`);
+    if (cross) issues.warnings.push(`${cross} 条日期段跨月，按起始日归月；分摊依据建议每次查一个自然月内的区间（date: RANGE）`);
     return { rows, issues, periods: [...new Set(rows.map((r) => r.period))].sort(), scopes: [shop] };
   },
 };
