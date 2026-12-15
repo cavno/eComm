@@ -140,7 +140,7 @@ export function flattenXml(xml: string): Cell[][] {
   return out;
 }
 
-/** 文件内容 → 二维数组。支持 .csv / .txt（UTF-8，可带 BOM，逗号或制表符）、.xlsx（取第一个工作表）、.json / .xml（展开为“路径, 值”两列）。 */
+/** 文件内容 → 二维数组。支持 .csv / .txt（UTF-8，可带 BOM，逗号或制表符）、.xlsx（取第一个工作表）、.json / .jsonl / .xml（展开为“路径, 值”两列）。 */
 export async function readTable(fileName: string, content: Buffer): Promise<Cell[][]> {
   const lower = fileName.toLowerCase();
   if (lower.endsWith('.xlsx')) {
@@ -157,6 +157,17 @@ export async function readTable(fileName: string, content: Buffer): Promise<Cell
   }
   if (lower.endsWith('.csv') || lower.endsWith('.txt') || lower.endsWith('.tsv')) return parseCsvText(content.toString('utf8'));
   if (lower.endsWith('.json')) return [['path', 'value'], ...flattenJson(JSON.parse(content.toString('utf8').replace(/^\uFEFF/, '')))];
+  // JSON Lines（Data Kiosk 查询结果）：每行一个对象，按数组展开（$[0].…、$[1].…）
+  if (lower.endsWith('.jsonl') || lower.endsWith('.ndjson')) {
+    const lines = content.toString('utf8').replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim());
+    return [['path', 'value'], ...flattenJson(lines.map((l, i) => {
+      try {
+        return JSON.parse(l);
+      } catch {
+        throw new Error(`第 ${i + 1} 行不是合法的 JSON`);
+      }
+    }))];
+  }
   if (lower.endsWith('.xml')) return [['path', 'value'], ...flattenXml(content.toString('utf8'))];
-  throw new Error('仅支持 .csv / .txt / .xlsx / .json / .xml 文件');
+  throw new Error('仅支持 .csv / .txt / .xlsx / .json / .jsonl / .xml 文件');
 }

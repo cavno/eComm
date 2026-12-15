@@ -261,6 +261,7 @@ export const CATALOG: DomainManifest[] = [
     apps: [
       { code: 'profit-report', name: '利润报表', kind: 'native', route: '/finance/profit', phase: 'M3', description: '父 ASIN / 事业部的销售额、毛利、回款、ROI（当月与滚动 3 个月），结算口径 / 发货口径即时切换', permission: 'platform.metrics.view' },
       { code: 'settlement', name: '结算中心', kind: 'native', route: '/finance/settlement', phase: '阶段 3', description: '亚马逊结算报告（Flat File V2）或交易报告（Date Range Transaction）按店铺导入，按规则归入 42 列费用项，与销售明细逐店铺 / 父 ASIN × 月对账；未匹配 MSKU、未分类交易、行合计校验；结算批次与回款；逐单计提台账（FBA 发货报告 ↔ 结算按订单配对，在途 / 超期 / 跨期计提与转回，发货口径 → 结算口径桥接）；FBA 赔偿（赔偿报告按原因 / 父 ASIN，现金赔偿与结算逐笔对账，退款未退货的待索赔线索）', permission: 'l2.finance.settlement.view' },
+      { code: 'sales-rebuild', name: '销售明细重建（SP-API）', kind: 'native', route: '/finance/sales-rebuild', phase: '阶段 3', description: '不依赖领星利润报表：结算交易按归类规则生成结算口径 42 列销售明细，账户级费用按 Data Kiosk 经济数据 / 广告日报 / 销量分摊到 MSKU，成本单价取领星库存与入库单，负责人交接按日拆行；与现有销售明细逐列对照，确认后发布（导入中心批次，可回滚）', permission: 'l2.finance.settlement.view' },
     ],
   },
   {

@@ -89,6 +89,7 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
       'settlement_txn',
       'settlement_v2',
       'sp_account_health',
+      'sp_economics',
       'sp_fba_inventory',
       'sp_fba_returns',
       'sp_feedback',

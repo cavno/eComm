@@ -46,6 +46,7 @@ import { StrategyMap } from './pages/StrategyMap';
 import { ProductGovernance } from './pages/ProductGovernance';
 import { Analysis } from './pages/Analysis';
 import { Settlement } from './pages/Settlement';
+import { SalesRebuild } from './pages/SalesRebuild';
 import { Supply } from './pages/Supply';
 import { Cs } from './pages/Cs';
 import { ListingChanges } from './pages/ListingChanges';
@@ -105,6 +106,7 @@ function App() {
         <Route path="performance/appraisal" element={<Performance />} />
         <Route path="finance/profit" element={<Metrics key="profit" initialTab="parents" />} />
         <Route path="finance/settlement" element={<Settlement />} />
+        <Route path="finance/sales-rebuild" element={<SalesRebuild />} />
         <Route path="supply" element={<Supply />} />
         <Route path="cs" element={<Cs />} />
         <Route path="listing/changes" element={<ListingChanges />} />

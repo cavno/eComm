@@ -120,7 +120,7 @@ export function Ingest() {
               <input value={label} placeholder="默认取文件名" onChange={(e) => setLabel(e.target.value)} />
             </label>
             <label>文件（.csv / .xlsx）
-              <input type="file" accept=".csv,.txt,.tsv,.xlsx,.json,.xml" onChange={(e) => { setFile(e.target.files?.[0] ?? null); setPreview(null); }} />
+              <input type="file" accept=".csv,.txt,.tsv,.xlsx,.json,.jsonl,.xml" onChange={(e) => { setFile(e.target.files?.[0] ?? null); setPreview(null); }} />
             </label>
             <button disabled={!file || busy} onClick={doPreview}>预检</button>
             <button className="primary" disabled={!preview || !!preview.fatal || busy} onClick={doCommit}>确认导入</button>
