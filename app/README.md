@@ -1,6 +1,6 @@
 # eComm OS · 应用代码
 
-按 [PRD v2.0](../docs/prd/02_eComm_OS_PRD_v2.0.md) 实现的模块化单体。当前进度：**M4 完成**（配置治理 · 业绩归属引擎 · 提成引擎，Demo 金标准 10 / 11 / 13 号逐行一致）；**M5（上）绩效考核**、**M5（下）员工提成明细下钻、提成申诉与发放批次**完成（演示完整月度核算流程）；**M6 战略与组合（战略意图、组合角色、资源额度、月度组合评审联动）、经营驾驶舱、激励健康度**完成，MVP 里程碑 M1–M6 全部交付；阶段 2 **月度复盘包与行动项**、**日粒度广告与发货口径接入**完成；MVP 补齐 **待办中心** 与 **目标分解** 完成；阶段 2 **任务工单**、**认证档案与到期阻断** 完成；阶段 2 **规则引擎**、**广告策略包**、**生命周期**、**预测与补货**、**关键词规则包**、**站外营销（D13）**、**战略地图**、**产品主数据治理**、**自助分析**、**组织切换预演** 完成，阶段 2 除领星 OpenAPI 外全部交付；阶段 3 只读切片 ① **结算中心** 完成（结算交易导入、费用项归类与对账、回款跟踪、逐单计提台账与在途 / 延迟结算拆分）；② **供应链只读镜像与供应商绩效** 完成（领星采购单 / 入库单 / 供应商 / 库存导入，供应商与采购员绩效，库存镜像；供应链指标按岗位接入考核，补货建议采纳率，库存资金对照资源额度）；③ **客服与账户健康（第一批）** 完成（按亚马逊 SP-API 报告原格式导入 Feedback、FBA / 自发货退货、卖家绩效 V2 / V1，客服岗位考核取数）；SP-API **连接器骨架（S2）** 与 **S3（Review 主题、FBA 库存与库龄、FBA 赔偿进结算中心、Listing 变更日志）** 完成；**S4（上）结算口径销售明细重建**（结算交易 + Data Kiosk 经济数据 + 系统成本表重建 42 列，逐列对照后发布）完成。数据源方向改为亚马逊官方 SP-API，见 [SP-API 接入评估](../docs/prd/04_SP-API接入评估.md)。
+按 [PRD v2.0](../docs/prd/02_eComm_OS_PRD_v2.0.md) 实现的模块化单体。当前进度：**M4 完成**（配置治理 · 业绩归属引擎 · 提成引擎，Demo 金标准 10 / 11 / 13 号逐行一致）；**M5（上）绩效考核**、**M5（下）员工提成明细下钻、提成申诉与发放批次**完成（演示完整月度核算流程）；**M6 战略与组合（战略意图、组合角色、资源额度、月度组合评审联动）、经营驾驶舱、激励健康度**完成，MVP 里程碑 M1–M6 全部交付；阶段 2 **月度复盘包与行动项**、**日粒度广告与发货口径接入**完成；MVP 补齐 **待办中心** 与 **目标分解** 完成；阶段 2 **任务工单**、**认证档案与到期阻断** 完成；阶段 2 **规则引擎**、**广告策略包**、**生命周期**、**预测与补货**、**关键词规则包**、**站外营销（D13）**、**战略地图**、**产品主数据治理**、**自助分析**、**组织切换预演** 完成，阶段 2 除领星 OpenAPI 外全部交付；阶段 3 只读切片 ① **结算中心** 完成（结算交易导入、费用项归类与对账、回款跟踪、逐单计提台账与在途 / 延迟结算拆分）；② **供应链只读镜像与供应商绩效** 完成（领星采购单 / 入库单 / 供应商 / 库存导入，供应商与采购员绩效，库存镜像；供应链指标按岗位接入考核，补货建议采纳率，库存资金对照资源额度）；③ **客服与账户健康（第一批）** 完成（按亚马逊 SP-API 报告原格式导入 Feedback、FBA / 自发货退货、卖家绩效 V2 / V1，客服岗位考核取数）；SP-API **连接器骨架（S2）** 与 **S3（Review 主题、FBA 库存与库龄、FBA 赔偿进结算中心、Listing 变更日志）** 完成；**S4 销售明细重建**完成（结算交易 + Data Kiosk 经济数据 + 系统成本表重建结算口径 42 列；FBA 发货报告 + 订单报告重建发货口径；逐列对照后发布；连接器每天拉订单报告、按月查询经济数据）。数据源方向改为亚马逊官方 SP-API，见 [SP-API 接入评估](../docs/prd/04_SP-API接入评估.md)。
 
 ## 结构
 
@@ -23,7 +23,7 @@ app/
 │       ├── stats      平台统计服务：小样本比率的 DerSimonian-Laird 经验贝叶斯先验、收缩估计、Wilson 区间（关键词等模块共用）
 │       ├── metrics    K5 指标注册（公式、口径参数、方向、护栏、Owner）与看板计算，含滚动 3 个月口径；结算 / 发货口径切换（caliber.ts）
 │       └── db         数据库访问与按模块迁移（src/<层>/<模块>/migrations/*.sql）
-│   └── src/l2/sales           L2 销售事实（42 列）：结算口径与发货口径两个导入器（同表并存，scope 区分），指标事实数据源按口径取数；Data Kiosk 经济数据导入器 sp_economics（l2_sales.economics，每 MSKU 的费用与广告，作分摊依据）
+│   └── src/l2/sales           L2 销售事实（42 列）：结算口径与发货口径两个导入器（同表并存，scope 区分），指标事实数据源按口径取数；Data Kiosk 经济数据导入器 sp_economics（l2_sales.economics，每 MSKU 的费用与广告，作分摊依据）；订单报告导入器 sp_orders（l2_sales.orders，按最后更新拉取、替换模式覆盖订单状态，不存收货城市与邮编）
 │   └── src/l2/compliance      L2 合规与认证（D1）：认证档案挂在 SKU 上，必备认证由配置 cert_requirement 按品类 × 站点定义，到期前 60 / 30 / 7 天提醒；放行检查（ComplianceService.gate）对缺失 / 过期 SKU 阻断发货与采购审批，总经理特批限定动作与有效期，检查留痕
 │   └── src/l2/ads             L2 广告日报（日粒度，广告活动 × MSKU × 日）：导入器、父 ASIN 效率（ACOS / ROAS / CTR / CPC / CVR / TACOS）、与销售明细广告费对账、月末动作；广告策略包（配置 ad_strategy：保守 / 敏捷，按组合角色选用，角色与预算经 AdPolicyRegistry 由 L3 战略提供）、诊断（数据准入 → 大数定律 → 熔断器 → 优化节奏 → 财务判定 → 批量阻尼调价）、老品三本账按舱位归账；向规则引擎登记 ad_msku 对象
 │   └── src/l2/lifecycle       L2 运营生命周期（D5）：导入器 market_monthly（市场与品牌拆分，月）/ launch_weekly（新品作战周报）；配置 lifecycle_rules；老品档位判定树与份额 / 利润幻觉警报；新品发射项目（判决书参数、G0 清单、G1–G3 判决与签字、新品三本账），建议角色经 LifecycleService.suggestions 进入 L3 组合评审
@@ -32,7 +32,7 @@ app/
 │   └── src/l2/marketing       L2 站外营销与品牌（D13）：导入器 mkt_attribution（Amazon Attribution 标签 / 优惠码归因）/ mkt_edm_sends（邮件发送）/ mkt_members（会员与私域，月汇总）；营销活动（计划 → 按数据范围审批 → 结案复盘），归因按标识 × 活动期 + 14 天归到活动；按人指标经 l3/performance/marketing.kpi.ts 登记为考核专项指标「营销」
 │   └── src/l3/planning        L3 经营计划：年度目标导入器（批次标签 = 规划版本）；目标分解（公司 → 事业部 → 负责人 → 父 ASIN × 月，负责人份额取自业绩归属规则、按日拆分交接；事业部目标自上而下分解为新版本；负责人确认 / 异议 / 答复）
 │   └── src/l3/strategy        L3 战略与组合：战略意图（strategy_intent）与资源额度（resource_quota，合计受资金总上限约束）为配置类型；组合角色按月生效；月度组合评审分级批准（总监 / 总经理），批准后联动额度草案、下期目标草案（发布为目标版本，行上记录角色）、激励适用范围（方案 apply_roles）；战略地图（平衡计分卡四层面 18 个 KPI 自动取数、因果链，目标取战略意图的 scorecard）
-│   └── src/l2/finance         L2 财务 · 结算中心（D11，阶段 3 ①只读切片）：导入器 settlement_txn（Date Range Transaction Report）与 settlement_v2（结算报告 Flat File V2），批次标签 = 店铺编码；配置 settlement_settings（汇率、容差、类型 + 描述 + 列 → 42 列费用项规则）；在数据库内按 (店铺, MSKU, 类型, 描述) 聚合后归类，与销售明细逐店铺 / 父 ASIN × 月对账；结算批次与回款；未匹配 MSKU 经 MdmQualityRegistry 登记；逐单计提台账（导入器 fba_shipments，AccrualService 在 SQL 内配对发货 ↔ 结算，待办 settlement_overdue）；FBA 赔偿（导入器 sp_reimbursements，ReimbursementService 与结算交易逐笔对账、退款未退货的待索赔线索，待办 reimbursement_claim）；销售明细重建（SalesRebuildService，配置 sales_rebuild_settings，/finance/sales-rebuild 对照、导出、发布为结算口径批次）
+│   └── src/l2/finance         L2 财务 · 结算中心（D11，阶段 3 ①只读切片）：导入器 settlement_txn（Date Range Transaction Report）与 settlement_v2（结算报告 Flat File V2），批次标签 = 店铺编码；配置 settlement_settings（汇率、容差、类型 + 描述 + 列 → 42 列费用项规则）；在数据库内按 (店铺, MSKU, 类型, 描述) 聚合后归类，与销售明细逐店铺 / 父 ASIN × 月对账；结算批次与回款；未匹配 MSKU 经 MdmQualityRegistry 登记；逐单计提台账（导入器 fba_shipments，AccrualService 在 SQL 内配对发货 ↔ 结算，待办 settlement_overdue）；FBA 赔偿（导入器 sp_reimbursements，ReimbursementService 与结算交易逐笔对账、退款未退货的待索赔线索，待办 reimbursement_claim）；销售明细重建（SalesRebuildService，配置 sales_rebuild_settings，/finance/sales-rebuild 按结算 / 发货口径对照、导出、发布为该口径批次）
 │   └── src/l3/analysis        L3 自助分析：基于指标中心口径的透视（行 ≤ 3、列 1 个维度，负责人 / 归属角色按业绩归属份额拆分），下钻到销售明细，保存 / 共享视图（l3_analysis.views），导出 XLSX
 │   └── src/l2/cs              L2 客服与账户健康（D10，阶段 3 ③）：SP-API 报告原格式导入器 sp_feedback / sp_fba_returns / sp_mfn_returns / sp_account_health（V2 JSON、V1 XML 由导入中心展开为“路径, 值”），过渡来源 lx_shop_health（领星店铺绩效导出），批次标签 = 店铺编码；配置 cs_settings（店铺负责客服、回复时限、差评待办天数、退货率警戒线、退货原因归类）；待办 cs_feedback_open；专项指标“客服”
 │   └── src/l2/listing         L2 Listing 变更日志（D2，SP-API S3）：导入器 sp_listings_all（全部 Listing 报告，批次标签 = 店铺@快照日）；相邻快照逐字段比较，大幅 / 月末调价、不可售标记；配置 listing_settings；待办 listing_inactive
@@ -44,7 +44,7 @@ app/
 ├── seed/org_v1.json     组织版本 V1：12 个组织单元、19 个岗位、98 条职责与首版落点
 ├── seed/demo_products.json  Demo 父 ASIN 上架月份
 ├── seed/appraisal_v1.json   6 个岗位考核方案（配置基线 V1.1 第 2 节，按 PRD v2.0 §6.2 补护栏）
-├── seed/demo/           阶段 2 Demo（虚构）：广告日报、发货口径销售明细（gen_stage2.py 由 04 号推导）；任务工单与认证档案（gen_stage2b.py）；市场与品牌拆分、新品作战周报（gen_stage2c.py）；月度需求与流量、库存快照（gen_stage2d.py）；SP 搜索词报告（gen_stage2d_kw.py，规则包词库在 seed/keyword_packs_v1.json）；站外归因明细、邮件发送、会员与私域（gen_stage2e.py，营销活动在 demo-seed.ts 的 DEMO_CAMPAIGNS）；产品主数据治理的 SPU、两个未挂父体的新变体与一条待审批申请（demo-seed.ts 的 importStage2fDemo）；阶段 3 亚马逊结算交易明细（gen_stage3a.py 由 04 号 2026-11 反推，美元，汇率 7.10）与 FBA 发货报告（gen_stage3b.py 由结算交易反推，个人信息列为空）；领星采购单、入库单、供应商、FBA 库存与本地库存快照（gen_stage3c.py，供应商均为虚构）；SP-API 格式的 Feedback、FBA / 自发货退货、卖家绩效 V2 JSON 与 V1 XML（gen_stage3d.py，退货量取 04 号退款量）；SP-API 库存规划报告 2026-12-07 与 Review 主题 / 趋势 JSON（gen_stage3e.py）；FBA 赔偿报告与 2026-11-24 至 12-07 每天一份全部 Listing 报告（gen_stage3f.py，赔偿与 11 月结算里的赔偿行对得上）；Data Kiosk 经济数据 JSONL（gen_stage4a.py，由 04 号 11 月推导，美元）
+├── seed/demo/           阶段 2 Demo（虚构）：广告日报、发货口径销售明细（gen_stage2.py 由 04 号推导）；任务工单与认证档案（gen_stage2b.py）；市场与品牌拆分、新品作战周报（gen_stage2c.py）；月度需求与流量、库存快照（gen_stage2d.py）；SP 搜索词报告（gen_stage2d_kw.py，规则包词库在 seed/keyword_packs_v1.json）；站外归因明细、邮件发送、会员与私域（gen_stage2e.py，营销活动在 demo-seed.ts 的 DEMO_CAMPAIGNS）；产品主数据治理的 SPU、两个未挂父体的新变体与一条待审批申请（demo-seed.ts 的 importStage2fDemo）；阶段 3 亚马逊结算交易明细（gen_stage3a.py 由 04 号 2026-11 反推，美元，汇率 7.10）与 FBA 发货报告（gen_stage3b.py 由结算交易反推，个人信息列为空）；领星采购单、入库单、供应商、FBA 库存与本地库存快照（gen_stage3c.py，供应商均为虚构）；SP-API 格式的 Feedback、FBA / 自发货退货、卖家绩效 V2 JSON 与 V1 XML（gen_stage3d.py，退货量取 04 号退款量）；SP-API 库存规划报告 2026-12-07 与 Review 主题 / 趋势 JSON（gen_stage3e.py）；FBA 赔偿报告与 2026-11-24 至 12-07 每天一份全部 Listing 报告（gen_stage3f.py，赔偿与 11 月结算里的赔偿行对得上）；Data Kiosk 经济数据 JSONL（gen_stage4a.py，由 04 号 11 月推导，美元）；订单报告（gen_stage4b.py，由 FBA 发货报告与结算交易反推，含自发货、未发货、已取消订单）
 ├── apps/web        React 平台壳：登录、L4→L1 分层菜单、工作台、工具页、平台管理页
 ├── docker-compose.yml   本地一键启动（PostgreSQL + 应用）
 └── Dockerfile
@@ -222,7 +222,7 @@ pnpm test                       # 后端端到端测试（每次重建测试库�
 - **待办** `listing_inactive`：店铺最近一份快照里变为不可售（状态属于 `inactive_statuses` 或从报告消失）、而 7 天内还可售的 Listing，按店铺 × 父 ASIN 派给数据范围内的运营与运营经理；恢复可售后消失。Demo：12-07 智能氛围灯 L02-A-US 变为 Inactive；儿童玩具手机 11-26 降价 12.5%（大幅 + 月末），12-02 恢复。
 - 导入中心的“同一文件已导入”判断改为同一文件且同一批次标签（内容相同的每日快照属于不同日期，不能跳过）。
 
-### 销售明细重建（SP-API S4 上）
+### 销售明细重建（SP-API S4）
 
 目标是不再手工整理 42 列销售明细：由结算交易 + Data Kiosk 经济数据 + 系统成本表自动重建结算口径的明细，和现有明细逐列对照，财务确认后发布为新批次。
 
@@ -235,7 +235,9 @@ pnpm test                       # 后端端到端测试（每次重建测试库�
 - **页面** `/finance/sales-rebuild`（菜单“销售明细重建（SP-API）”，查看权限同结算中心）：按月看提醒、42 列逐列对照（重建 / 现有 / 差额，超出结算容差的标红）、店铺 × 父 ASIN 差异与重建明细、分摊依据、成本来源；可下载重建后的 42 列 XLSX。
 - **发布**（权限 `l2.finance.sales_rebuild.publish`，财务）：重建行与未重建店铺的现有行一起按结算口径导入器写入新批次（isolate 模式，替换当月结算口径），批次标签 `SP-API 重建 YYYY-MM`，记审计；导入中心可回滚到原明细。
 - Demo：11 月重建后，除预设的差异外与 04 号逐列一致。预设差异为灯具店-US 未匹配父体的 MSKU L09-X-US（无成本）、智能氛围灯在途退款、一笔未归类交易，以及推广费按销售额分摊的小额差。不导入经济数据时，仓储费按销量分摊，差异明显增多。
-- S4（下）待做：订单报告导入（不含买家信息）、发货口径重建、连接器拉取订单报告与 Data Kiosk 查询。
+- **订单报告** `sp_orders`（Flat File Orders，按下单日期 GET_FLAT_FILE_ALL_ORDERS_DATA_BY_ORDER_DATE_GENERAL 或按最后更新 BY_LAST_UPDATE_GENERAL，32 列，一次最多 30 天）：一行一个订单商品行，按下单日归期；配送方式归为 AFN / MFN。报告本身不含买家身份信息，收货城市、州、邮编在解析时丢弃。订单状态会变，同一订单商品行指纹固定，手动上传更新时选“替换”模式。
+- **发货口径重建**（页面“口径”切到发货口径）：销量、销售额、买家运费、促销折扣按发货取，亚马逊配送取 FBA 发货报告（按发货日；店铺当月没有发货报告时退回订单报告里已发货的订单，按下单日），自发货取订单报告里已发货的订单（按下单日）。平台费按销售额比例、其他订单费用按每件、FBA 发货费按每件且只算亚马逊配送，费率取结算口径近 `shipping.rate_days`（缺省 90）天，MSKU 有数据用 MSKU 费率，否则用店铺平均。退款、赔偿、调整与账户级费用仍取当月结算。页面另列每店铺的发货来源、件数、已下单未发货与已取消订单、店铺平均费率。发布只替换发货口径，结算口径不动。
+  - Demo 的现有发货口径明细是由 04 号按时间差推导的（gen_stage2.py），和由发货报告重建的结果有 1%–2% 的差异，这是 Demo 数据本身的差别。
 
 ### SP-API 连接器（S2 骨架）
 
@@ -243,7 +245,7 @@ pnpm test                       # 后端端到端测试（每次重建测试库�
 
 - **凭据只放服务器环境变量，不进数据库和仓库**：`SPAPI_CLIENT_ID`、`SPAPI_CLIENT_SECRET`（开发者应用的 LWA 凭据），每个店铺一个刷新令牌变量（如 `SPAPI_REFRESH_TOKEN_TOYS_US`，变量名登记在店铺授权账户上）。`SPAPI_ENABLED=1` 时每 15 分钟跑一轮；不设则只能在页面上手动运行。
 - **连接器页** `/platform/connector`（菜单“SP-API 连接器”）：登记店铺授权账户（店铺编码、区域 na / eu / fe、站点 ID、刷新令牌变量名、要拉的报告），查看凭据是否就绪、作业状态与错误，手动运行一轮、重试失败作业。
-- **拉取的报告**：结算报告 V2（列出亚马逊已生成的报告逐个下载）→ `settlement_v2`；FBA 发货（近 3 天）→ `fba_shipments`；店铺 Feedback（近 30 天）→ `sp_feedback`；FBA / 自发货退货（近 7 天）→ `sp_fba_returns` / `sp_mfn_returns`；卖家绩效 V2 JSON、V1 XML → `sp_account_health`；库存规划报告（每天）→ `sp_fba_inventory`；FBA 赔偿（近 30 天）→ `sp_reimbursements`；全部 Listing 报告（每天，只传店铺的第一个站点）→ `sp_listings_all`；Review 主题与趋势（每 7 天，按店铺 Listing 的子 ASIN × 支持站点拆成子任务，Review 不足返回 404 的记为跳过）→ `sp_review_topics` / `sp_review_trends`。时间窗重叠部分靠行指纹去重，文件内容与批次标签都与已有批次相同时跳过。
+- **拉取的报告**：订单报告（按最后更新，近 3 天，替换模式覆盖订单状态）→ `sp_orders`；Data Kiosk 经济数据（GraphQL 查询 createQuery → getQuery → getDocument，每天查本月 1 日到昨天、月初 10 天内再查上月全月，按 MSKU 与整段日期汇总；第一页按隔离替换同月同店铺，分页追加；无数据跳过，错误文档内容记入任务）→ `sp_economics`；结算报告 V2（列出亚马逊已生成的报告逐个下载）→ `settlement_v2`；FBA 发货（近 3 天）→ `fba_shipments`；店铺 Feedback（近 30 天）→ `sp_feedback`；FBA / 自发货退货（近 7 天）→ `sp_fba_returns` / `sp_mfn_returns`；卖家绩效 V2 JSON、V1 XML → `sp_account_health`；库存规划报告（每天）→ `sp_fba_inventory`；FBA 赔偿（近 30 天）→ `sp_reimbursements`；全部 Listing 报告（每天，只传店铺的第一个站点）→ `sp_listings_all`；Review 主题与趋势（每 7 天，按店铺 Listing 的子 ASIN × 支持站点拆成子任务，Review 不足返回 404 的记为跳过）→ `sp_review_topics` / `sp_review_trends`。时间窗重叠部分靠行指纹去重，文件内容与批次标签都与已有批次相同时跳过。
 - **限流与重试**：按 Reports API 2021-06-30 与 Customer Feedback API（1 次 / 秒，突发 10）官方配额做令牌桶；429 / 5xx 退避后重试，5 次失败或不可重试的错误标记失败；报告被亚马逊取消（无数据）记为跳过。
 - 权限：`platform.connector.view`（配置审批人、分析、财务）查看，`platform.connector.manage`（超级管理员）登记账户与运行。
 

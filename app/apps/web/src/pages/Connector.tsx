@@ -101,7 +101,7 @@ export function Connector() {
               <thead><tr><th>报告</th><th>SP-API reportType</th><th>导入器</th><th>方式</th></tr></thead>
               <tbody>
                 {st.reports.map((r) => (
-                  <tr key={r.code}><td>{r.name}</td><td className="small"><code>{r.reportType}</code></td><td className="small">{r.importer}</td><td className="small">{r.mode === 'list' ? `列出近 ${r.lookbackDays} 天已生成的报告` : r.mode === 'api' ? `每 ${r.everyDays ?? 7} 天按店铺子 ASIN × 站点查询` : `每天请求近 ${r.lookbackDays} 天`}</td></tr>
+                  <tr key={r.code}><td>{r.name}</td><td className="small"><code>{r.reportType}</code></td><td className="small">{r.importer}</td><td className="small">{r.mode === 'list' ? `列出近 ${r.lookbackDays} 天已生成的报告` : r.mode === 'api' ? `每 ${r.everyDays ?? 7} 天按店铺子 ASIN × 站点查询` : r.mode === 'kiosk' ? '每天查询本月 1 日到昨天（月初 10 天内再查上月全月），同月整体替换' : `每天请求近 ${r.lookbackDays} 天${r.code === 'orders' ? '，同一订单行覆盖旧状态' : ''}`}</td></tr>
                 ))}
               </tbody>
             </table>

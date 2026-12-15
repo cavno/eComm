@@ -31,6 +31,7 @@ import { spFbaInventoryImporter } from '../l2/supply/fba.sp.importer';
 import { reimbursementImporter } from '../l2/finance/reimbursement.importer';
 import { listingsAllImporter } from '../l2/listing/listing.importer';
 import { economicsImporter } from '../l2/sales/economics.importer';
+import { ordersImporter } from '../l2/sales/orders.importer';
 import { DEFAULT_LISTING_SETTINGS, LISTING_SETTINGS } from '../l2/listing/listing.config';
 import { DEFAULT_LIFECYCLE_RULES, G0_ITEMS, LaunchParams, LIFECYCLE_RULES } from '../l2/lifecycle/lifecycle.logic';
 
@@ -765,6 +766,8 @@ async function runJobs(pool: Pool, demoDir: string, jobs: [Importer, string, str
 export const DEMO_S4_FILES: [Importer, string, string][] = [
   [economicsImporter, 'sp_economics_toys_2026-11.jsonl', '玩具店-US'],
   [economicsImporter, 'sp_economics_lights_2026-11.jsonl', '灯具店-US'],
+  [ordersImporter, 'orders_toys_2026-11.txt', '玩具店-US'],
+  [ordersImporter, 'orders_lights_2026-11.txt', '灯具店-US'],
 ];
 export async function importStage4aDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
   await runJobs(pool, dir, DEMO_S4_FILES, log);

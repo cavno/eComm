@@ -4,7 +4,7 @@ import { DbService } from '../db/db.service';
 import { commit, prepare } from '../ingest/engine';
 import { IngestRegistry } from '../ingest/ingest.registry';
 import { Credentials, SpApiClient, SpApiError, SpApiThrottled } from './spapi.client';
-import { REGION_ENDPOINT, REVIEW_MARKETPLACES, SP_REPORTS, SpReport } from './spapi.reports';
+import { economicsQuery, REGION_ENDPOINT, REVIEW_MARKETPLACES, SP_REPORTS, SpReport } from './spapi.reports';
 
 export interface Account {
   id: number;
@@ -28,11 +28,21 @@ interface Job {
   reportId: string | null;
   documentId: string | null;
   attempts: number;
-  /** mode = api 的子任务：{ asin, marketplaceId } */
-  params: { asin: string; marketplaceId: string } | null;
+  /** mode = api 的子任务：{ asin, marketplaceId }；mode = kiosk：{ start, end, page, paginationToken? } */
+  params: JobParams | null;
+}
+
+interface JobParams {
+  asin?: string;
+  marketplaceId?: string;
+  start?: string;
+  end?: string;
+  page?: number;
+  paginationToken?: string;
 }
 
 const MAX_ATTEMPTS = 5;
+const ymd = (d: Date) => d.toISOString().slice(0, 10);
 const POLL_MS = [30_000, 60_000, 120_000, 300_000, 600_000];
 
 /**
@@ -131,6 +141,25 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
     let n = 0;
     for (const a of (await this.accounts()).filter((x) => x.active)) {
       for (const r of this.enabled(a)) {
+        if (r.mode === 'kiosk') {
+          // 按自然月：本月 1 日到昨天；月初 refreshPrevDays 天内（且昨天不是上月末）再查一次上月全月
+          const y = new Date(end.getTime() - 86400_000);
+          const ranges: [string, string][] = [[`${ymd(y).slice(0, 7)}-01`, ymd(y)]];
+          const dom = end.getUTCDate();
+          if (dom > 1 && dom <= (r.refreshPrevDays ?? 0)) {
+            const pe = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth(), 0));
+            ranges.push([`${ymd(pe).slice(0, 7)}-01`, ymd(pe)]);
+          }
+          for (const [s0, e0] of ranges) {
+            const res = await this.db.query(
+              `INSERT INTO platform_connector.jobs(account_id, report_code, report_type, importer, plan_key, data_start, data_end, params)
+               VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (plan_key) DO NOTHING RETURNING id`,
+              [a.id, r.code, r.reportType, r.importer, `${a.id}|${r.code}|${day}|${s0.slice(0, 7)}`, `${s0}T00:00:00Z`, `${e0}T00:00:00Z`, JSON.stringify({ start: s0, end: e0, page: 1 })],
+            );
+            n += res.length;
+          }
+          continue;
+        }
         if (r.mode === 'api') {
           // 每 everyDays 天一轮（按 UTC 日序号分桶），只在店铺有 Customer Feedback API 支持的站点时排
           if (!a.marketplaceIds.some((m) => REVIEW_MARKETPLACES[m])) continue;
@@ -198,6 +227,7 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
     const c = this.creds(a);
     const key = `${a.region}|${a.refreshTokenEnv}`;
     if (j.status === 'pending' && r.mode === 'list') return this.list(j, a, r, c, key);
+    if (r.mode === 'kiosk') return this.kiosk(j, a, r, c, key);
     if (r.mode === 'api') return j.params ? this.callApi(j, a, r, c, key) : this.fanOut(j, a, r);
     if (j.status === 'pending') {
       this.client.take('createReport', key);
@@ -225,6 +255,54 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
       return this.update(j.id, { attempts: polls, next_at: this.later(POLL_MS[Math.min(polls, POLL_MS.length - 1)]) });
     }
     if (j.status === 'done') return this.importDoc(j, a, r, c, key);
+  }
+
+  /**
+   * Data Kiosk 查询：pending → createQuery；requested → getQuery（DONE 有数据文档则下载导入，有下一页则排下一页任务）；done → getDocument 下载导入。
+   * 第一页按“隔离”导入（同月同店铺整体替换，当月累计每天刷新），后续页按“合并”追加。
+   */
+  private async kiosk(j: Job, a: Account, r: SpReport, c: Credentials, key: string): Promise<void> {
+    const p = j.params ?? {};
+    if (j.status === 'pending') {
+      this.client.take('createQuery', key);
+      const query = economicsQuery(p.start!, p.end!, a.marketplaceIds);
+      const { queryId } = await this.client.createQuery(c, a.region, p.paginationToken ? { query, paginationToken: p.paginationToken } : { query });
+      return this.update(j.id, { status: 'requested', report_id: queryId, attempts: 0, error: null, next_at: this.later(POLL_MS[0]) });
+    }
+    if (j.status === 'requested') {
+      this.client.take('getQuery', key);
+      const q = await this.client.getQuery(c, a.region, j.reportId!);
+      if (q.processingStatus === 'DONE' || q.processingStatus === 'FATAL') {
+        if (q.errorDocumentId) {
+          this.client.take('getDocument', key);
+          const doc = await this.client.getDocument(c, a.region, q.errorDocumentId);
+          const text = (await this.client.download({ url: doc.documentUrl })).toString('utf8');
+          return this.update(j.id, { status: 'failed', error: `Data Kiosk 查询出错：${text.slice(0, 300)}` });
+        }
+        if (q.processingStatus === 'FATAL') return this.update(j.id, { status: 'failed', error: 'Data Kiosk 查询失败（FATAL）' });
+        if (q.pagination?.nextToken) {
+          const page = (p.page ?? 1) + 1;
+          await this.db.query(
+            `INSERT INTO platform_connector.jobs(account_id, report_code, report_type, importer, plan_key, data_start, data_end, params)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (plan_key) DO NOTHING`,
+            [a.id, r.code, r.reportType, r.importer, `${a.id}|${r.code}|job${j.id}|p${page}`, j.dataStart, j.dataEnd, JSON.stringify({ ...p, page, paginationToken: q.pagination.nextToken })],
+          );
+        }
+        if (!q.dataDocumentId) return this.update(j.id, { status: 'skipped', rows: 0, error: '查询区间内没有数据' });
+        await this.update(j.id, { status: 'done', document_id: q.dataDocumentId, attempts: 0, next_at: this.later(0) });
+        return this.kiosk({ ...j, status: 'done', documentId: q.dataDocumentId }, a, r, c, key);
+      }
+      if (q.processingStatus === 'CANCELLED') return this.update(j.id, { status: 'skipped', error: 'Data Kiosk 查询被取消' });
+      const polls = j.attempts + 1;
+      return this.update(j.id, { attempts: polls, next_at: this.later(POLL_MS[Math.min(polls, POLL_MS.length - 1)]) });
+    }
+    if (j.status === 'done') {
+      this.client.take('getDocument', key);
+      const doc = await this.client.getDocument(c, a.region, j.documentId!);
+      const content = await this.client.download({ url: doc.documentUrl });
+      const fileName = `economics_${a.shopCode}_${p.start}_${p.end}_p${p.page ?? 1}.jsonl`;
+      return this.importContent(j, r, fileName, content, a.shopCode, (p.page ?? 1) > 1 ? 'merge' : (r.importMode ?? 'merge'));
+    }
   }
 
   /** 结算报告：列出近期已生成的报告，每个文档一个任务（plan_key 按文档去重），本任务记为已处理。 */
@@ -263,7 +341,7 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
   }
 
   private async callApi(j: Job, a: Account, r: SpReport, c: Credentials, key: string) {
-    const { asin, marketplaceId } = j.params!;
+    const { asin, marketplaceId } = j.params as { asin: string; marketplaceId: string };
     this.client.take('customerFeedback', key);
     let body: string;
     try {
@@ -285,8 +363,8 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
     return this.importContent(j, r, fileName, content, a.shopCode);
   }
 
-  /** 文件交给导入器（与手动上传同一引擎）：相同文件跳过，合并模式写入，记审计。 */
-  private async importContent(j: Job, r: SpReport, fileName: string, content: Buffer, label: string) {
+  /** 文件交给导入器（与手动上传同一引擎）：相同文件跳过，按报告的导入模式（缺省合并）写入，记审计。 */
+  private async importContent(j: Job, r: SpReport, fileName: string, content: Buffer, label: string, mode = r.importMode ?? 'merge') {
     const importer = this.ingest.get(r.importer);
     if (!importer) throw new SpApiError(`导入器 ${r.importer} 未登记`, 0, null);
     let p = await prepare(importer, { fileName, content, label });
@@ -295,13 +373,13 @@ export class ConnectorService implements OnModuleInit, OnModuleDestroy {
     if (p.parsed.fatal || !p.parsed.rows.length) return this.update(j.id, { status: 'skipped', rows: 0, error: p.parsed.fatal ?? '报告里没有数据行' });
     const dup = await this.db.query<{ id: string }>(`SELECT id FROM platform_ingest.batches WHERE importer = $1 AND file_sha256 = $2 AND label = $3 AND status = 'active' LIMIT 1`, [importer.code, p.sha256, p.label]);
     if (dup.length) return this.update(j.id, { status: 'imported', batch_id: Number(dup[0].id), rows: 0, error: '与已导入的文件相同，跳过' });
-    const out = await this.db.tx((cl) => commit(cl, importer, p, { fileName, mode: 'merge', userId: null }));
+    const out = await this.db.tx((cl) => commit(cl, importer, p, { fileName, mode, userId: null }));
     await this.audit.record({
       action: 'ingest.batch_committed',
       actorName: 'SP-API 连接器',
       objectType: 'ingest_batch',
       objectId: String(out.batchId),
-      detail: { importer: importer.code, fileName, mode: 'merge', label: p.label, job: j.id, ...out.stats },
+      detail: { importer: importer.code, fileName, mode, label: p.label, job: j.id, ...out.stats },
     });
     await this.update(j.id, { status: 'imported', batch_id: out.batchId, rows: out.stats.inserted, error: null });
   }

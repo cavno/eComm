@@ -95,6 +95,7 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
       'sp_feedback',
       'sp_listings_all',
       'sp_mfn_returns',
+      'sp_orders',
       'sp_reimbursements',
       'sp_review_topics',
       'sp_review_trends',
