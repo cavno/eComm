@@ -4,6 +4,7 @@ import { IngestRegistry } from '../../platform/ingest/ingest.registry';
 import { Caliber, DEFAULT_CALIBER } from '../../platform/metrics/caliber';
 import { FactRow, MetricsRegistry, ParentMonthFacts } from '../../platform/metrics/metrics.registry';
 import { CALIBER_SCOPE, DIM_COLUMNS, NUM_COLUMNS, numericColumn } from './columns';
+import { economicsImporter } from './economics.importer';
 import { salesImporter, shippingSalesImporter } from './sales.importer';
 
 const scopeOf = (c: Caliber = DEFAULT_CALIBER) => CALIBER_SCOPE[c];
@@ -23,6 +24,7 @@ export class SalesService implements OnModuleInit {
   onModuleInit() {
     this.ingest.register(salesImporter);
     this.ingest.register(shippingSalesImporter);
+    this.ingest.register(economicsImporter);
     this.metrics.setFacts({
       periods: (caliber) => this.periods(caliber),
       parentMonth: (periods, measures, caliber) => this.parentMonth(periods, measures, caliber),
