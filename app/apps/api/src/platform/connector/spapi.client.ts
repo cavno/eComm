@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { gunzipSync } from 'node:zlib';
-import { LWA_TOKEN_URL, REGION_ENDPOINT, USAGE_PLAN } from './spapi.reports';
+import { ADS_ENDPOINT, ADS_TOKEN_URL, LWA_TOKEN_URL, REGION_ENDPOINT, USAGE_PLAN } from './spapi.reports';
 
 export type FetchLike = (url: string, init?: { method?: string; headers?: Record<string, string>; body?: string }) => Promise<{
   status: number;
@@ -66,11 +66,11 @@ export class SpApiClient {
     this.tokens.clear();
   }
 
-  async accessToken(c: Credentials): Promise<string> {
+  async accessToken(c: Credentials, tokenUrl = LWA_TOKEN_URL): Promise<string> {
     const hit = this.tokens.get(c.refreshToken);
     if (hit && hit.exp > this.now() + 60_000) return hit.token;
     const body = new URLSearchParams({ grant_type: 'refresh_token', refresh_token: c.refreshToken, client_id: c.clientId, client_secret: c.clientSecret }).toString();
-    const r = await this.fetchImpl(LWA_TOKEN_URL, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body });
+    const r = await this.fetchImpl(tokenUrl, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body });
     const text = await r.text();
     if (r.status !== 200) throw new SpApiError(`LWA 换取 access token 失败（HTTP ${r.status}）：${text.slice(0, 200)}`, r.status, r.status >= 500 ? 60_000 : null);
     const j = JSON.parse(text) as { access_token: string; expires_in: number };
@@ -126,6 +126,58 @@ export class SpApiClient {
 
   getReportDocument(c: Credentials, region: string, documentId: string) {
     return this.call<{ reportDocumentId: string; url: string; compressionAlgorithm?: 'GZIP' }>(c, region, 'GET', `/reports/2021-06-30/documents/${encodeURIComponent(documentId)}`);
+  }
+
+  // ───────── Amazon Ads API（报告 v3） ─────────
+
+  private async adsCall<T>(c: Credentials, region: string, profileId: string | null, method: string, path: string, body?: unknown, contentType = 'application/json'): Promise<T> {
+    const base = ADS_ENDPOINT[region];
+    if (!base) throw new SpApiError(`未知区域：${region}`, 0, null);
+    const token = await this.accessToken(c, ADS_TOKEN_URL[region]);
+    const headers: Record<string, string> = {
+      authorization: `Bearer ${token}`,
+      'amazon-advertising-api-clientid': c.clientId,
+      'content-type': contentType,
+      accept: 'application/json',
+      'user-agent': 'eComm-OS/1.0 (Language=TypeScript)',
+    };
+    if (profileId) headers['amazon-advertising-api-scope'] = profileId;
+    const r = await this.fetchImpl(`${base}${path}`, { method, headers, body: body == null ? undefined : JSON.stringify(body) });
+    const text = await r.text();
+    if (r.status >= 200 && r.status < 300) return (text ? JSON.parse(text) : {}) as T;
+    let msg = text.slice(0, 300);
+    try {
+      const e = JSON.parse(text) as { code?: string; details?: string; message?: string };
+      msg = [e.code, e.details ?? e.message].filter(Boolean).join(': ') || msg;
+    } catch {
+      /* 非 JSON 响应 */
+    }
+    // 425：同样的报告请求还在生成，错误信息里带原报告编号
+    const dup = r.status === 425 ? /([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i.exec(text)?.[1] : undefined;
+    if (dup) return { reportId: dup, status: 'PENDING', duplicate: true } as T;
+    const retry = r.status === 429 || r.status === 425 ? 60_000 : r.status >= 500 ? 120_000 : null;
+    throw new SpApiError(`Ads API ${method} ${path.split('?')[0]} 失败（HTTP ${r.status}）：${msg}`, r.status, retry);
+  }
+
+  /** 广告授权下可用的广告账户（profile）：profileId、国家、币种、卖家 / 供应商、站点 */
+  adsProfiles(c: Credentials, region: string) {
+    return this.adsCall<
+      { profileId: number; countryCode: string; currencyCode: string; timezone: string; accountInfo?: { marketplaceStringId?: string; id?: string; type?: string; name?: string } }[]
+    >(c, region, null, 'GET', '/v2/profiles');
+  }
+
+  adsCreateReport(c: Credentials, region: string, profileId: string, body: unknown) {
+    return this.adsCall<{ reportId: string; status?: string; duplicate?: boolean }>(c, region, profileId, 'POST', '/reporting/reports', body, 'application/vnd.createasyncreportrequest.v3+json');
+  }
+
+  adsGetReport(c: Credentials, region: string, profileId: string, reportId: string) {
+    return this.adsCall<{ reportId: string; status: 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED'; url?: string | null; failureReason?: string | null }>(
+      c,
+      region,
+      profileId,
+      'GET',
+      `/reporting/reports/${encodeURIComponent(reportId)}`,
+    );
   }
 
   // ───────── Data Kiosk API 2023-11-15 ─────────

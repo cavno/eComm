@@ -4,6 +4,7 @@
  *   mode = create：按日请求一个时间窗（lookbackDays 天，重叠部分靠行指纹去重）
  *   mode = list：亚马逊按周期自动生成、不能请求的报告（结算报告），列出近期已生成的逐个下载
  *   mode = api：不是报告而是按 ASIN 查询的接口（Customer Feedback API），按店铺 Listing 的子 ASIN × 站点拆成子任务，everyDays 天一轮
+ *   mode = ads：Amazon Ads API 报告 v3（POST /reporting/reports → GET 状态 → 下载 GZIP_JSON），按店铺登记的广告账户（profile）请求，每天重拉近 lookbackDays 天（归因会回补）
  *   mode = kiosk：Data Kiosk GraphQL 查询（createQuery → getQuery → getDocument），按自然月排：每天查本月 1 日到昨天，月初 refreshPrevDays 天内再查一次上月全月
  */
 export interface SpReport {
@@ -11,7 +12,7 @@ export interface SpReport {
   name: string;
   reportType: string;
   importer: string;
-  mode: 'create' | 'list' | 'api' | 'kiosk';
+  mode: 'create' | 'list' | 'api' | 'kiosk' | 'ads';
   /** 时间窗天数（create）或列出最近多少天生成的报告（list） */
   lookbackDays: number;
   /** 交给导入器的文件扩展名（决定按表格 / JSON / XML 读取） */
@@ -20,6 +21,8 @@ export interface SpReport {
   importMode?: 'merge' | 'replace' | 'isolate';
   /** mode = kiosk：月初多少天内再查一次上月全月（费用晚到） */
   refreshPrevDays?: number;
+  /** mode = ads：报告配置（adProduct、groupBy、columns；timeUnit 固定 DAILY、format 固定 GZIP_JSON） */
+  ads?: { adProduct: 'SPONSORED_PRODUCTS' | 'SPONSORED_DISPLAY' | 'SPONSORED_BRANDS'; groupBy: string[]; columns: string[] };
   /** 不传 dataStartTime / dataEndTime（报告自带固定窗口，如卖家绩效） */
   noWindow?: boolean;
   /** 报告只接受一个站点（全部 Listing 报告）：只传店铺的第一个 marketplaceId */
@@ -45,6 +48,27 @@ export const SP_REPORTS: SpReport[] = [
   { code: 'listings', name: '全部 Listing（变更日志快照）', reportType: 'GET_MERCHANT_LISTINGS_ALL_DATA', importer: 'sp_listings_all', mode: 'create', lookbackDays: 1, ext: '.txt', noWindow: true, singleMarketplace: true },
   { code: 'orders', name: '订单报告（按最后更新）', reportType: 'GET_FLAT_FILE_ALL_ORDERS_DATA_BY_LAST_UPDATE_GENERAL', importer: 'sp_orders', mode: 'create', lookbackDays: 3, ext: '.txt', importMode: 'replace' },
   { code: 'economics', name: 'Data Kiosk 经济数据（按月）', reportType: 'dataKiosk.analytics_economics_2024_03_15', importer: 'sp_economics', mode: 'kiosk', lookbackDays: 1, ext: '.jsonl', importMode: 'isolate', refreshPrevDays: 10 },
+  {
+    code: 'ads_sp_product', name: '商品推广 · 推广商品日报（Ads API）', reportType: 'spAdvertisedProduct', importer: 'ads_api_product', mode: 'ads', lookbackDays: 14, ext: '.json', importMode: 'replace',
+    ads: {
+      adProduct: 'SPONSORED_PRODUCTS', groupBy: ['advertiser'],
+      columns: ['date', 'campaignName', 'campaignId', 'adGroupName', 'adGroupId', 'advertisedSku', 'advertisedAsin', 'impressions', 'clicks', 'cost', 'purchases7d', 'unitsSoldClicks7d', 'sales7d', 'campaignBudgetCurrencyCode'],
+    },
+  },
+  {
+    code: 'ads_sd_product', name: '展示型推广 · 推广商品日报（Ads API）', reportType: 'sdAdvertisedProduct', importer: 'ads_api_product', mode: 'ads', lookbackDays: 14, ext: '.json', importMode: 'replace',
+    ads: {
+      adProduct: 'SPONSORED_DISPLAY', groupBy: ['advertiser'],
+      columns: ['date', 'campaignName', 'campaignId', 'adGroupName', 'adGroupId', 'promotedSku', 'promotedAsin', 'impressions', 'clicks', 'cost', 'purchases', 'unitsSold', 'sales', 'campaignBudgetCurrencyCode'],
+    },
+  },
+  {
+    code: 'ads_sp_search_terms', name: '商品推广 · 搜索词日报（Ads API）', reportType: 'spSearchTerm', importer: 'ads_api_search_terms', mode: 'ads', lookbackDays: 14, ext: '.json', importMode: 'replace',
+    ads: {
+      adProduct: 'SPONSORED_PRODUCTS', groupBy: ['searchTerm'],
+      columns: ['date', 'campaignName', 'campaignId', 'adGroupName', 'adGroupId', 'keywordId', 'keyword', 'targeting', 'matchType', 'keywordType', 'searchTerm', 'impressions', 'clicks', 'cost', 'sales7d', 'purchases7d', 'campaignBudgetCurrencyCode'],
+    },
+  },
   { code: 'review_topics', name: 'Review 主题', reportType: 'customerFeedback.getItemReviewTopics', importer: 'sp_review_topics', mode: 'api', lookbackDays: 7, everyDays: 7, ext: '.json', path: '/customerFeedback/2024-06-01/items/{asin}/reviews/topics', query: { sortBy: 'MENTIONS' } },
   { code: 'review_trends', name: 'Review 主题趋势', reportType: 'customerFeedback.getItemReviewTrends', importer: 'sp_review_trends', mode: 'api', lookbackDays: 7, everyDays: 7, ext: '.json', path: '/customerFeedback/2024-06-01/items/{asin}/reviews/trends' },
 ];
@@ -83,6 +107,18 @@ export const REGION_ENDPOINT: Record<string, string> = {
 
 export const LWA_TOKEN_URL = 'https://api.amazon.com/auth/o2/token';
 
+/** Amazon Ads API 的区域接口地址与 LWA 换 token 地址（广告授权按区域分别签发） */
+export const ADS_ENDPOINT: Record<string, string> = {
+  na: 'https://advertising-api.amazon.com',
+  eu: 'https://advertising-api-eu.amazon.com',
+  fe: 'https://advertising-api-fe.amazon.com',
+};
+export const ADS_TOKEN_URL: Record<string, string> = {
+  na: 'https://api.amazon.com/auth/o2/token',
+  eu: 'https://api.amazon.co.uk/auth/o2/token',
+  fe: 'https://api.amazon.co.jp/auth/o2/token',
+};
+
 /**
  * Reports API 2021-06-30 与 Customer Feedback API 的调用配额（官方 usage plan：每秒速率与突发量）。
  * 用令牌桶在本进程内排队；超出时任务顺延，不在请求里等待。
@@ -98,4 +134,8 @@ export const USAGE_PLAN: Record<string, { rate: number; burst: number }> = {
   createQuery: { rate: 0.0167, burst: 15 },
   getQuery: { rate: 2, burst: 15 },
   getDocument: { rate: 0.0167, burst: 15 },
+  /** Ads API 报告 v3：官方未给固定配额（按账户动态限流，超出返回 429），这里保守排队，429 再退避 */
+  adsCreateReport: { rate: 0.2, burst: 10 },
+  adsGetReport: { rate: 1, burst: 10 },
+  adsProfiles: { rate: 1, burst: 5 },
 };

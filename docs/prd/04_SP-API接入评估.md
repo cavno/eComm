@@ -119,7 +119,7 @@ SP-API 连接器（platform.connector）
 | S2 | SP-API 连接器骨架：凭据、LWA、报告生命周期、调度、节流；先接结算 V2、FBA 发货、S1 四类（已完成，`platform/connector`，离线测试验证，待开发者应用注册后接真实店铺） | 决定 4 |
 | S3 | Review 主题（Customer Feedback API）；FBA 库存 / 库龄（取代 `lx_fba_stock`）；赔偿报告进结算中心；Listing 变更日志 | S2（已完成：`sp_review_topics` / `sp_review_trends`、`sp_fba_inventory`、`sp_reimbursements`（结算中心“FBA 赔偿”页签：逐笔对账 + 待索赔线索）、`sp_listings_all`（`/listing/changes` 变更日志 + 不可售待办）） |
 | S4 | 订单报告 + Data Kiosk 经济数据重建销售明细，成本列取系统成本表 | S2、决定 1（已完成：`sp_economics` 经济数据、`sp_orders` 订单报告导入；结算口径与发货口径 42 列重建、逐列对照、发布可回滚，`/finance/sales-rebuild`；连接器每天拉订单报告、按月跑 Data Kiosk 查询） |
-| S5 | Amazon Ads API：广告日报、搜索词 | 决定 2 |
+| S5 | Amazon Ads API：广告日报、搜索词 | 决定 2（已完成：报告 v3 推广商品日报 `ads_api_product`、搜索词 `ads_api_search_terms` 原格式导入、按结算汇率折人民币；连接器查广告账户（profile）、每天拉近 14 天并替换。注意 v3 报告 2027-06-30 后停用，届时把连接器请求换成 Reporting API v1，导入器不动） |
 
 ---
 

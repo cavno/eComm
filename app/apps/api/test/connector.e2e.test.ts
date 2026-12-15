@@ -9,7 +9,7 @@ import { Pool } from 'pg';
 import request from 'supertest';
 import { createApp } from '../src/bootstrap';
 import { loadConfig } from '../src/config';
-import { importDemoFacts, seedDemo } from '../src/seed/demo-seed';
+import { importDemoFacts, importStage3aDemo, seedDemo } from '../src/seed/demo-seed';
 import { ConnectorService } from '../src/platform/connector/connector.service';
 import { FetchLike, SpApiClient } from '../src/platform/connector/spapi.client';
 import { resetDb } from './helpers';
@@ -45,6 +45,14 @@ function fakeAmazon() {
     topics: JSON.parse(readFileSync(join(STAGE, 'review_topics_2026-12-06.json'), 'utf8')) as { asin: string }[],
     trends: JSON.parse(readFileSync(join(STAGE, 'review_trends_2026-12-06.json'), 'utf8')) as { asin: string }[],
   };
+  // Amazon Ads API（报告 v3）：按报告类型返回 Demo 文件；同样的请求在生成中再发返回 425
+  const adsFiles: Record<string, string> = {
+    spAdvertisedProduct: 'ads_sp_product_toys_2026-11.json',
+    sdAdvertisedProduct: 'ads_sd_product_toys_2026-11.json',
+    spSearchTerm: 'ads_sp_search_terms_toys_2026-11.json',
+  };
+  const adsReports = new Map<string, { type: string; polls: number; name: string }>();
+  let adsFail = '';
   const res = (status: number, body: string | Buffer, ct = 'application/json') => ({
     status,
     headers: { get: (n: string) => (n.toLowerCase() === 'content-type' ? ct : null) },
@@ -69,6 +77,30 @@ function fakeAmazon() {
     if (throttleNext > 0) {
       throttleNext--;
       return res(429, JSON.stringify({ errors: [{ code: 'QuotaExceeded', message: 'You exceeded your quota' }] }));
+    }
+    if (u.host === 'advertising-api.amazon.com') {
+      if (u.pathname === '/v2/profiles')
+        return res(200, JSON.stringify([
+          { profileId: 1234567890123, countryCode: 'US', currencyCode: 'USD', timezone: 'America/Los_Angeles', accountInfo: { marketplaceStringId: 'ATVPDKIKX0DER', id: 'A1SELLER', type: 'seller', name: '玩具店' } },
+          { profileId: 2234567890123, countryCode: 'CA', currencyCode: 'CAD', timezone: 'America/Los_Angeles', accountInfo: { marketplaceStringId: 'A2EUQ1WTGCTBG2', id: 'A1SELLER', type: 'seller', name: '玩具店' } },
+        ]));
+      if (u.pathname === '/reporting/reports' && init.method === 'POST') {
+        const b = JSON.parse(init.body!) as { name: string; configuration: { reportTypeId: string } };
+        const same = [...adsReports.entries()].find(([, r]) => r.name === b.name && r.polls < 2);
+        if (same) return res(425, JSON.stringify({ code: '425', detail: `The Request is a duplicate of : ${same[0]}` }));
+        const id = `00000000-0000-4000-8000-${String(++seq).padStart(12, '0')}`;
+        adsReports.set(id, { type: b.configuration.reportTypeId, polls: 0, name: b.name });
+        return res(200, JSON.stringify({ reportId: id, status: 'PENDING' }));
+      }
+      const m = /^\/reporting\/reports\/([\w-]+)$/.exec(u.pathname);
+      if (m) {
+        const r = adsReports.get(m[1])!;
+        if (++r.polls < 2) return res(200, JSON.stringify({ reportId: m[1], status: 'PROCESSING', url: null }));
+        if (r.type === adsFail) return res(200, JSON.stringify({ reportId: m[1], status: 'FAILED', failureReason: 'Report generation failed' }));
+        docs.set(`A${m[1]}`, { body: readFileSync(join(STAGE, adsFiles[r.type])), gzip: true });
+        return res(200, JSON.stringify({ reportId: m[1], status: 'COMPLETED', url: `https://s3.example/A${m[1]}` }));
+      }
+      return res(404, '{}');
     }
     if (u.pathname === '/reports/2021-06-30/reports' && init.method === 'POST') {
       const b = JSON.parse(init.body!) as { reportType: string };
@@ -128,7 +160,7 @@ function fakeAmazon() {
     }
     return res(404, '{}');
   };
-  return { fetchImpl, calls, throttle: (n: number) => (throttleNext = n) };
+  return { fetchImpl, calls, throttle: (n: number) => (throttleNext = n), failAds: (t: string) => (adsFail = t) };
 }
 
 describe('SP-API 连接器（离线：录制式假接口）：授权店铺 → 排任务 → 请求 / 轮询 / 下载 → 现有导入器', () => {
@@ -187,7 +219,7 @@ describe('SP-API 连接器（离线：录制式假接口）：授权店铺 → �
     assert.equal(st.accounts.length, 1);
     assert.equal(st.accounts[0].tokenPresent, true, '按登记的变量名检查服务器环境');
     assert.equal(JSON.stringify(st).includes('rt-toys'), false);
-    assert.deepEqual(Object.keys(st.credentials).sort(), ['clientId', 'clientSecret', 'enabled']);
+    assert.deepEqual(Object.keys(st.credentials).sort(), ['adsClientId', 'adsClientSecret', 'clientId', 'clientSecret', 'enabled']);
   });
 
   it('排任务 → 请求 → 轮询（生成中）→ 下载解压 → 交给同一导入器；无数据的报告记为跳过', async () => {
@@ -321,6 +353,82 @@ describe('SP-API 连接器（离线：录制式假接口）：授权店铺 → �
     assert.ok(ob.length >= 1 && ob.every((b) => b.mode === 'replace'));
     const cr = fake.calls.filter((c) => c.url.endsWith('/reports/2021-06-30/reports') && c.method === 'POST').map((c) => JSON.parse(c.body!)).find((b) => b.reportType.includes('ALL_ORDERS'));
     assert.equal(cr.dataStartTime, '2026-12-02T00:00:00.000Z', '按最后更新、近 3 天');
+  });
+
+  it('Amazon Ads API：查广告账户、登记 profile；推广商品 / 搜索词报告按 v3 请求、轮询、下载、覆盖导入；没登记广告账户的店铺不排广告报告', async () => {
+    await pool.query(`DELETE FROM platform_connector.jobs`);
+    await importStage3aDemo(pool, STAGE, () => undefined); // 结算对账参数：USD 7.10
+    svc.env = { ...svc.env, ADS_CLIENT_ID: 'amzn1.application-oa2-client.ads', ADS_CLIENT_SECRET: 'ads-secret', ADS_REFRESH_TOKEN_NA: 'rt-ads' };
+    // 查广告账户：变量名校验；返回 profileId（字符串）与站点
+    await request(server()).post('/api/connector/ads-profiles').set(admin).send({ region: 'na', refreshTokenEnv: 'Atzr|xxx' }).expect(400);
+    await request(server()).post('/api/connector/ads-profiles').set(zhang).send({ region: 'na', refreshTokenEnv: 'ADS_REFRESH_TOKEN_NA' }).expect(403);
+    const profiles = (await request(server()).post('/api/connector/ads-profiles').set(admin).send({ region: 'na', refreshTokenEnv: 'ADS_REFRESH_TOKEN_NA' }).expect(201)).body;
+    assert.deepEqual(profiles[0], { profileId: '1234567890123', countryCode: 'US', currencyCode: 'USD', timezone: 'America/Los_Angeles', marketplaceId: 'ATVPDKIKX0DER', type: 'seller', name: '玩具店' });
+    const pcall = fake.calls.find((c) => c.url.endsWith('/v2/profiles'))!;
+    assert.equal(pcall.headers['amazon-advertising-api-clientid'], 'amzn1.application-oa2-client.ads');
+    assert.equal(pcall.headers['amazon-advertising-api-scope'], undefined, '查账户不带 scope');
+    assert.equal(pcall.headers.authorization, 'Bearer at-rt-ads');
+
+    const ads = ['ads_sp_product', 'ads_sd_product', 'ads_sp_search_terms'];
+    // profileId 与变量名要一起填
+    await request(server()).post('/api/connector/accounts').set(admin).send({ shopCode: '玩具店-US', region: 'na', marketplaceIds: ['ATVPDKIKX0DER'], refreshTokenEnv: 'SPAPI_REFRESH_TOKEN_TOYS_US', reports: ads, adsProfileId: '1234567890123' }).expect(400);
+    await request(server()).post('/api/connector/accounts').set(admin).send({ shopCode: '玩具店-US', region: 'na', marketplaceIds: ['ATVPDKIKX0DER'], refreshTokenEnv: 'SPAPI_REFRESH_TOKEN_TOYS_US', reports: ads }).expect(201);
+    assert.equal(await svc.plan(new Date('2026-12-01T08:00:00Z')), 0, '没登记广告账户不排广告报告');
+    await request(server())
+      .post('/api/connector/accounts')
+      .set(admin)
+      .send({ shopCode: '玩具店-US', region: 'na', marketplaceIds: ['ATVPDKIKX0DER'], refreshTokenEnv: 'SPAPI_REFRESH_TOKEN_TOYS_US', reports: ads, adsProfileId: '1234567890123', adsRefreshTokenEnv: 'ADS_REFRESH_TOKEN_NA' })
+      .expect(201);
+    const st = (await request(server()).get('/api/connector/status').set(admin).expect(200)).body;
+    assert.equal(st.accounts[0].adsTokenPresent, true);
+    assert.equal(JSON.stringify(st).includes('rt-ads'), false);
+    assert.equal(await svc.plan(new Date('2026-12-01T08:00:00Z')), 3);
+    fake.failAds('sdAdvertisedProduct');
+    await svc.tick();
+    const creates = fake.calls.filter((c) => c.url === 'https://advertising-api.amazon.com/reporting/reports' && c.method === 'POST');
+    assert.equal(creates.length, 3);
+    const sp = JSON.parse(creates.find((c) => c.body!.includes('spAdvertisedProduct'))!.body!);
+    assert.equal(sp.startDate, '2026-11-17', '近 14 天（归因回补）');
+    assert.equal(sp.endDate, '2026-11-30', '到请求日前一天');
+    assert.deepEqual([sp.configuration.adProduct, sp.configuration.groupBy, sp.configuration.timeUnit, sp.configuration.format], ['SPONSORED_PRODUCTS', ['advertiser'], 'DAILY', 'GZIP_JSON']);
+    assert.ok(sp.configuration.columns.includes('advertisedSku') && sp.configuration.columns.includes('sales7d'));
+    assert.equal(creates[0].headers['content-type'], 'application/vnd.createasyncreportrequest.v3+json');
+    assert.equal(creates[0].headers['amazon-advertising-api-scope'], '1234567890123');
+    // 同样的请求还在生成：425 带原报告编号，接着查那个报告
+    const c = { clientId: 'amzn1.application-oa2-client.ads', clientSecret: 'ads-secret', refreshToken: 'rt-ads' };
+    const dup = await client.adsCreateReport(c, 'na', '1234567890123', sp);
+    assert.equal(dup.duplicate, true);
+    const [{ rid }] = (await pool.query(`SELECT report_id AS rid FROM platform_connector.jobs WHERE report_code = 'ads_sp_product'`)).rows;
+    assert.equal(dup.reportId, rid);
+
+    for (let i = 0; i < 3; i++) await due();
+    const jobs = (await pool.query(`SELECT report_code AS code, status, error, batch_id FROM platform_connector.jobs ORDER BY id`)).rows;
+    const by = (k: string) => jobs.find((j) => j.code === k)!;
+    assert.equal(by('ads_sp_product').status, 'imported', by('ads_sp_product').error);
+    assert.equal(by('ads_sp_search_terms').status, 'imported', by('ads_sp_search_terms').error);
+    assert.equal(by('ads_sd_product').status, 'failed');
+    assert.match(by('ads_sd_product').error, /Report generation failed/);
+    const bm = (await pool.query(`SELECT importer, mode, label FROM platform_ingest.batches WHERE id = ANY($1) ORDER BY importer`, [jobs.filter((j) => j.batch_id).map((j) => j.batch_id)])).rows;
+    assert.deepEqual(bm, [
+      { importer: 'ads_api_product', mode: 'replace', label: '玩具店-US' },
+      { importer: 'ads_api_search_terms', mode: 'replace', label: '玩具店-US' },
+    ]);
+    const [{ n, fx }] = (await pool.query(`SELECT count(*)::int AS n, min(fx_rate)::float8 AS fx FROM l2_ads.ad_daily WHERE active AND source = 'api' AND shop = '玩具店-US'`)).rows;
+    assert.deepEqual([n, fx], [JSON.parse(readFileSync(join(STAGE, 'ads_sp_product_toys_2026-11.json'), 'utf8')).length, 7.1]);
+    const [{ t }] = (await pool.query(`SELECT count(*)::int AS t FROM l2_keywords.search_terms WHERE active AND source = 'api' AND shop = '玩具店-US'`)).rows;
+    assert.ok(t > 0);
+
+    // 缺 Ads 应用凭据：广告任务直接失败，提示缺哪个变量
+    await pool.query(`DELETE FROM platform_connector.jobs`);
+    svc.env = { SPAPI_CLIENT_ID: 'x', SPAPI_CLIENT_SECRET: 'y', SPAPI_REFRESH_TOKEN_TOYS_US: 'rt-toys' };
+    await svc.plan(new Date('2026-12-02T08:00:00Z'));
+    await svc.tick();
+    const f = (await pool.query(`SELECT status, error FROM platform_connector.jobs WHERE report_code = 'ads_sp_product'`)).rows[0];
+    assert.equal(f.status, 'failed');
+    assert.match(f.error, /ADS_CLIENT_ID/);
+    assert.match(f.error, /ADS_REFRESH_TOKEN_NA/);
+    // 还原：后面的用例按订单 / 经济数据店铺排任务
+    await request(server()).post('/api/connector/accounts').set(admin).send({ shopCode: '玩具店-US', region: 'na', marketplaceIds: ['ATVPDKIKX0DER'], refreshTokenEnv: 'SPAPI_REFRESH_TOKEN_TOYS_US', reports: ['orders', 'economics'] }).expect(201);
   });
 
   it('限流 429 顺延重试；缺凭据直接失败并可重试；令牌桶不足时不发请求', async () => {

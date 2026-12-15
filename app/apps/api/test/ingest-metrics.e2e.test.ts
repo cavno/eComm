@@ -64,6 +64,8 @@ describe('M3 导入中心 · 批次台账 · 指标中心', () => {
   it('导入器由各模块登记：销售明细结算 / 发货口径、广告日报、市场与新品周报、结算交易明细（L2）、年度目标 / 考核结果 / 提成输入（L3）', async () => {
     const body = (await request(server()).get('/api/ingest/importers').set(auth).expect(200)).body;
     assert.deepEqual(body.importers.map((i: { code: string }) => i.code).sort(), [
+      'ads_api_product',
+      'ads_api_search_terms',
       'ads_daily',
       'annual_target',
       'demand_monthly',
