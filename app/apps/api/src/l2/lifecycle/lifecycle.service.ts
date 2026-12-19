@@ -84,6 +84,8 @@ interface LaunchRow {
   createdAt: string;
   updatedAt: string;
   closedAt: string | null;
+  /** 来源尽调档案（市场尽调立项后生成的项目） */
+  diligenceId: number | null;
 }
 interface DecisionRow {
   id: number;
@@ -243,7 +245,8 @@ export class LifecycleService implements OnModuleInit {
   private async launchRows(where = 'true', params: unknown[] = []): Promise<LaunchRow[]> {
     return this.db.query<LaunchRow>(
       `SELECT id::int, parent_asin AS "parentAsin", name, start_date::text AS "startDate", params, g0_checks AS "g0Checks", status,
-              created_by AS "createdBy", created_at AS "createdAt", updated_at AS "updatedAt", closed_at AS "closedAt"
+              created_by AS "createdBy", created_at AS "createdAt", updated_at AS "updatedAt", closed_at AS "closedAt",
+              diligence_id::int AS "diligenceId"
          FROM l2_lifecycle.launches WHERE ${where} ORDER BY start_date DESC, id DESC`,
       params,
     );
@@ -461,7 +464,8 @@ export class LifecycleService implements OnModuleInit {
     return { ...l, parentName: par?.name ?? l.parentAsin, buUnit: par?.buUnit ?? null, ...e };
   }
 
-  async createLaunch(user: AuthUser, b: { parentAsin?: string; name?: string; startDate?: string; params?: Partial<LaunchParams> }) {
+  /** 新建发射项目；diligenceId 由市场尽调立项调用时传入（判决书参数来自尽调档案）。 */
+  async createLaunch(user: AuthUser, b: { parentAsin?: string; name?: string; startDate?: string; params?: Partial<LaunchParams> }, diligenceId: number | null = null) {
     const asin = (b.parentAsin ?? '').trim().toUpperCase();
     const parents = await this.mdm.parentList();
     const par = parents.find((p) => p.asin === asin);
@@ -473,10 +477,10 @@ export class LifecycleService implements OnModuleInit {
     if (await this.db.query(`SELECT 1 FROM l2_lifecycle.launches WHERE parent_asin = $1 AND status = 'active'`, [asin]).then((r) => r.length))
       throw new BadRequestException('该父 ASIN 已有进行中的发射项目');
     const [r] = await this.db.query<{ id: number }>(
-      `INSERT INTO l2_lifecycle.launches(parent_asin, name, start_date, params, created_by) VALUES ($1,$2,$3,$4,$5) RETURNING id::int`,
-      [asin, b.name?.trim() || `${par.name} 发射`, b.startDate, JSON.stringify(b.params), user.username],
+      `INSERT INTO l2_lifecycle.launches(parent_asin, name, start_date, params, created_by, diligence_id) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id::int`,
+      [asin, b.name?.trim() || `${par.name} 发射`, b.startDate, JSON.stringify(b.params), user.username, diligenceId],
     );
-    await this.audit.record({ action: 'lifecycle.launch_created', actorId: user.id, actorName: user.username, objectType: 'launch', objectId: String(r.id), detail: { parentAsin: asin, startDate: b.startDate } });
+    await this.audit.record({ action: 'lifecycle.launch_created', actorId: user.id, actorName: user.username, objectType: 'launch', objectId: String(r.id), detail: { parentAsin: asin, startDate: b.startDate, diligenceId } });
     return this.launch(user, r.id);
   }
 

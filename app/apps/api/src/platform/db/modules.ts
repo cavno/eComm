@@ -44,6 +44,7 @@ export function migrationModules(): ModuleMigrations[] {
     { module: 'l2_supply', dir: join(src, 'l2', 'supply', 'migrations') },
     { module: 'l2_cs', dir: join(src, 'l2', 'cs', 'migrations') },
     { module: 'l2_listing', dir: join(src, 'l2', 'listing', 'migrations') },
+    { module: 'l2_diligence', dir: join(src, 'l2', 'diligence', 'migrations') },
     { module: 'l3_planning', dir: join(src, 'l3', 'planning', 'migrations') },
     { module: 'l3_strategy', dir: join(src, 'l3', 'strategy', 'migrations') },
     { module: 'l3_attribution', dir: join(src, 'l3', 'attribution', 'migrations') },

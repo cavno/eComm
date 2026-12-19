@@ -13,6 +13,7 @@ import { CABINS, DEFAULT_AD_STRATEGY } from '../ads/strategy.config';
 import { AdStrategyService } from '../ads/strategy.service';
 import { adsSearchTermImporter } from './keywords.api.importer';
 import { searchTermImporter } from './keywords.importer';
+import { abaImporter } from './aba.importer';
 import {
   Action,
   ACTIONS,
@@ -97,6 +98,7 @@ export class KeywordsService implements OnModuleInit {
   onModuleInit() {
     this.ingest.register(searchTermImporter);
     this.ingest.register(adsSearchTermImporter);
+    this.ingest.register(abaImporter);
     this.configTypes.register({
       code: KEYWORD_RULE_PACK,
       name: '关键词规则包',
