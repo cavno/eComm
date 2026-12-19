@@ -145,7 +145,7 @@ export const CATALOG: DomainManifest[] = [
     description: '机会池、市场尽调、立项评审、开发项目、产品主数据、定价试算',
     prdRef: 'D1',
     apps: [
-      tool('market_diligence_scorecard', '市场尽调记分卡台（S1–S6）', 'market_diligence_scorecard', '五维加权评分与一票否决，输出立项判决书'),
+      { code: 'diligence', name: '市场尽调与立项', kind: 'native', route: '/product/diligence', phase: '阶段 2+', description: '尽调档案（需求 / 结构 / 经济 / 差异化 / 时机五问，记分卡阈值在配置治理中管理）：ABA 前三点击份额按核心词自动取数、经济参数按同品类在售产品带出；提交立项评审（快照冻结，对照战略意图品类姿态与事业部季度开发名额，改判须写理由）；立项后一键生成新品发射项目，发射后回看尽调假设 vs 实际。原「市场尽调记分卡台」的全部功能已并入', permission: 'l2.diligence.view' },
       { code: 'compliance-certs', name: '认证档案与放行检查', kind: 'native', route: '/compliance/certs', phase: '阶段 2', description: 'SKU 认证档案（CPC / ASTM F963 / CPSIA / UL / ETL / FCC…）、必备认证矩阵、到期提醒、发货 / 采购放行检查与总经理特批（PRD §8.4）', permission: 'l2.compliance.view' },
       { code: 'product-master', name: '产品主数据治理', kind: 'native', route: '/products/governance', phase: '阶段 2', description: '数据质量检查（父 ASIN 缺失、SKU 未映射 SPU、销售 / 广告未匹配等，各模块登记）、变更申请与审批、字段级变更日志、品类 → SPU → SKU → Listing 产品树', permission: 'platform.mdm.view' },
       planned('dev-projects', '开发项目', '阶段 3', '打样、包装、认证检测（玩具 CPC / ASTM F963）'),

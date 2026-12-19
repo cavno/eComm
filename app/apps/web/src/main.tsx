@@ -42,6 +42,7 @@ import { LifecycleGears, LifecycleLaunch, LifecycleLaunches } from './pages/Life
 import { Forecast } from './pages/Forecast';
 import { Keywords } from './pages/Keywords';
 import { Marketing } from './pages/Marketing';
+import { Diligence } from './pages/Diligence';
 import { StrategyMap } from './pages/StrategyMap';
 import { ProductGovernance } from './pages/ProductGovernance';
 import { Analysis } from './pages/Analysis';
@@ -98,6 +99,7 @@ function App() {
         <Route path="forecast" element={<Forecast />} />
         <Route path="keywords" element={<Keywords />} />
         <Route path="marketing" element={<Marketing />} />
+        <Route path="product/diligence" element={<Diligence />} />
         <Route path="lifecycle/launches" element={<LifecycleLaunches />} />
         <Route path="lifecycle/launches/:id" element={<LifecycleLaunch />} />
         <Route path="incentive/runs" element={<Incentive />} />

@@ -34,6 +34,8 @@ import { economicsImporter } from '../l2/sales/economics.importer';
 import { ordersImporter } from '../l2/sales/orders.importer';
 import { DEFAULT_LISTING_SETTINGS, LISTING_SETTINGS } from '../l2/listing/listing.config';
 import { DEFAULT_LIFECYCLE_RULES, G0_ITEMS, LaunchParams, LIFECYCLE_RULES } from '../l2/lifecycle/lifecycle.logic';
+import { abaImporter } from '../l2/keywords/aba.importer';
+import { DiligenceInputs } from '../l2/diligence/diligence.logic';
 
 /**
  * M2 种子数据：组织版本 V1（配置基线 V1.1 第 1 节）、19 个岗位与职责落点（PRD v2.0 第 5.3 节）、
@@ -771,4 +773,59 @@ export const DEMO_S4_FILES: [Importer, string, string][] = [
 ];
 export async function importStage4aDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
   await runJobs(pool, dir, DEMO_S4_FILES, log);
+}
+
+/**
+ * 市场尽调 Demo（原「市场尽调记分卡台」的两个演示利基，虚构）：ABA 热门搜索词周报（gen_diligence.py）+ 两份尽调草稿，
+ * 负责人 E401 郑开发、目标事业部一（玩具）。A = 成熟拥挤利基（经济维硬否决），B = 早期成长利基。
+ */
+export const DEMO_DILIGENCE: { code: string; name: string; inputs: DiligenceInputs }[] = [
+  {
+    code: 'DD-2026-901',
+    name: 'lcd writing tablet（成熟拥挤）',
+    inputs: {
+      demand: { sales360: 588000, g360: 0.07, g90: 0.04, priceAvg: 13.5, products: 380, newShare: 0.06, badgeSum: 31000, targetMonthly: 3000 },
+      seedTerms: ['lcd writing tablet', 'writing tablet for kids', 'doodle board', 'drawing tablet for kids', 'kids drawing pad'],
+      abaManual: [],
+      census: [
+        { kw: 'lcd writing tablet', ads: 10, brands: 7, revMed: 2800, revP25: 950, pLo: 6.99, pHi: 25.99, vid: 0.7, aplus: 0.85 },
+        { kw: 'writing tablet for kids', ads: 9, brands: 8, revMed: 2100, revP25: 720, pLo: 7.99, pHi: 22.99, vid: 0.65, aplus: 0.8 },
+        { kw: 'doodle board', ads: 11, brands: 6, revMed: 3400, revP25: 1100, pLo: 5.99, pHi: 29.99, vid: 0.75, aplus: 0.9 },
+      ],
+      econ: { price: 15.99, cogs: 3.2, freight: 0.9, commPct: 0.15, fba: 5.1, other: 0.3, cpcLo: 1.05, cpcHi: 1.45, cvr: 0.1, structAdv: false },
+      diff: { claim: '更大尺寸 + 更多颜色的常规迭代（与现有头部无本质差异）', rating: 2, arch: true, modGap: false, visual: false },
+      timing: { peakMonth: 12, launchMonth: 8, rampWeeks: 10, certWeeks: 4, gated: false, storageRisk: 'high' },
+    },
+  },
+  {
+    code: 'DD-2026-902',
+    name: 'montessori travel busy kit（早期成长）',
+    inputs: {
+      demand: { sales360: 132000, g360: 0.28, g90: 0.41, priceAvg: 24.9, products: 85, newShare: 0.14, badgeSum: 6800, targetMonthly: 1200 },
+      seedTerms: ['montessori travel toys', 'toddler busy kit', 'travel activities for toddlers', 'quiet book alternative'],
+      abaManual: [],
+      census: [
+        { kw: 'montessori travel toys', ads: 6, brands: 10, revMed: 210, revP25: 90, pLo: 14.99, pHi: 34.99, vid: 0.45, aplus: 0.55 },
+        { kw: 'toddler busy kit', ads: 5, brands: 9, revMed: 260, revP25: 105, pLo: 16.99, pHi: 32.99, vid: 0.4, aplus: 0.5 },
+        { kw: 'travel activities for toddlers', ads: 7, brands: 11, revMed: 180, revP25: 75, pLo: 12.99, pHi: 29.99, vid: 0.35, aplus: 0.45 },
+      ],
+      econ: { price: 26.99, cogs: 5.8, freight: 1.6, commPct: 0.15, fba: 6.4, other: 0.4, cpcLo: 0.55, cpcHi: 0.85, cvr: 0.13, structAdv: true },
+      diff: { claim: '唯一按 12–36 月龄分阶换件的旅行忙碌板：磁吸模块可单独补购，解决差评榜首"三天玩腻"', rating: 4, arch: true, modGap: true, visual: true },
+      timing: { peakMonth: 12, launchMonth: 6, rampWeeks: 10, certWeeks: 3, gated: false, storageRisk: 'low' },
+    },
+  },
+];
+
+export async function importDiligenceDemo(pool: Pool, dir: string, log: (m: string) => void = console.log) {
+  await runJobs(pool, dir, [[abaImporter, 'aba_search_terms_US_2026-11-28.csv', 'US 2026-11-28 WEEK']], log);
+  const { rows: emp } = await pool.query<{ id: string }>(`SELECT id FROM platform_org.employees WHERE emp_no = 'E401'`);
+  if (!emp.length) return;
+  for (const d of DEMO_DILIGENCE) {
+    const { rowCount } = await pool.query(
+      `INSERT INTO l2_diligence.dossiers(code, name, category, marketplace, currency, bu_unit, owner_id, inputs, created_by)
+       VALUES ($1, $2, '玩具', 'US', 'USD', 'ORG-OPS-BU1', $3, $4, 'system') ON CONFLICT (code) DO NOTHING`,
+      [d.code, d.name, emp[0].id, JSON.stringify(d.inputs)],
+    );
+    if (rowCount) log(`[seed] 已写入尽调档案 ${d.code} ${d.name}`);
+  }
 }

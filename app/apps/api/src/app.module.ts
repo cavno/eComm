@@ -27,6 +27,7 @@ import { FinanceModule } from './l2/finance/finance.module';
 import { SupplyModule } from './l2/supply/supply.module';
 import { CsModule } from './l2/cs/cs.module';
 import { ListingModule } from './l2/listing/listing.module';
+import { DiligenceModule } from './l2/diligence/diligence.module';
 import { ConnectorModule } from './platform/connector/connector.module';
 import { PlanningModule } from './l3/planning/planning.module';
 import { StrategyModule } from './l3/strategy/strategy.module';
@@ -73,6 +74,7 @@ export class AppModule {
         SupplyModule,
         CsModule,
         ListingModule,
+        DiligenceModule,
         ConnectorModule,
         PlanningModule,
         StrategyModule,
